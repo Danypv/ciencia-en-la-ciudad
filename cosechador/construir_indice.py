@@ -30,6 +30,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from . import configuracion
+from . import editorial
 from .almacen import Almacen
 from . import indexacion as indexacion_revistas
 from . import subareas as subareas_mod
@@ -214,6 +215,10 @@ async def escribir_indice(fichas: list[dict], salida: Path, openalex: dict[str, 
 
     if salida.exists():
         shutil.rmtree(salida)
+    if not fichas:
+        salida.mkdir(parents=True, exist_ok=True)
+        (salida / 'pagefind.js').write_text('export async function options(){}; export async function filters(){return {}}; export async function search(){return {results:[],unfilteredResultCount:0}}; export const debouncedSearch=search;')
+        return
     config = IndexConfig(output_path=str(salida))
     caida: list[RuntimeError] = []
     try:
@@ -440,12 +445,15 @@ def revistas_sin_publicaciones(estado: dict, cosechadas: list[dict], fichas: lis
 
 
 def construir(carpeta_datos: Path, carpeta_sitio: Path, proyecto: dict | None = None,
-              carpeta_indexacion: Path | None = None, ruta_subareas: Path | None = None) -> dict:
+              carpeta_indexacion: Path | None = None, ruta_subareas: Path | None = None, portales: list | None = None) -> dict:
     descartes, motivos_openalex = Counter(), Counter()
     almacen = Almacen(carpeta_datos)
     cosechadas = almacen.todos()
-    fichas = publicables(cosechadas, descartes)
-    vacias = revistas_sin_publicaciones(almacen.estado(), cosechadas, fichas)
+    reglas_editoriales = editorial.cargar() if portales is not None else {}
+    seleccionadas = editorial.seleccionar(cosechadas, portales, reglas_editoriales) if portales is not None else cosechadas
+    fichas = publicables(seleccionadas, descartes)
+    editorial.actualizar_textos(carpeta_sitio, reglas_editoriales)
+    vacias = revistas_sin_publicaciones({} if portales is not None else almacen.estado(), seleccionadas, fichas)
     openalex = datos_openalex(carpeta_datos, fichas, motivos_openalex)
     listas = indexacion_revistas.cargar(carpeta_indexacion or configuracion.RAIZ / "config" / "indexacion")
     indexaciones = {clave_ficha(f): listas.de_ficha(f) for f in fichas} if listas else {}
@@ -526,13 +534,13 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Construye el índice de búsqueda y las tendencias.")
     p.add_argument("--proyecto", type=Path, help="ruta de proyecto.toml")
     args = p.parse_args(argv)
-    proyecto, _ = configuracion.leer(args.proyecto)
+    proyecto, portales = configuracion.leer(args.proyecto)
     raiz = configuracion.RAIZ
     datos = Path(proyecto.get("cosecha", {}).get("carpeta_datos", "datos"))
     sitio = Path(proyecto.get("sitio", {}).get("carpeta", "sitio"))
     datos = datos if datos.is_absolute() else raiz / datos
     sitio = sitio if sitio.is_absolute() else raiz / sitio
-    resumen = construir(datos, sitio, proyecto)
+    resumen = construir(datos, sitio, proyecto, portales=portales)
     print(f"Índice listo: {resumen['publicaciones']} publicaciones de {resumen['revistas']} revistas "
           f"en {sitio / 'pagefind'}")
     if resumen["en_openalex"]:

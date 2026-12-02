@@ -1,0 +1,128 @@
+content:
+- name: editorial
+  label: Buscador · Textos y selección
+  type: file
+  path: config/editorial.json
+  format: json
+  fields:
+  - name: description
+    label: Texto de presentación
+    type: text
+  - name: exclude_portals
+    label: Portales retirados
+    type: string
+    list: true
+    description: Identificadores de fuentes.toml.
+  - name: exclude_journals
+    label: Revistas retiradas
+    type: string
+    list: true
+    description: Usa portal/ruta de revista, por ejemplo udea/iatreia.
+  - name: exclude_articles
+    label: Artículos retirados
+    type: string
+    list: true
+    description: DOI, enlace completo o portal/identificador OAI. Una exclusión se
+      aplica a todas las salidas.
+  - name: articles
+    label: Artículos añadidos por el editor
+    type: object
+    list: true
+    fields:
+    - name: id
+      label: Identificador estable
+      type: string
+      required: true
+    - name: enabled
+      label: Incluir
+      type: boolean
+      default: true
+    - name: title
+      label: Título
+      type: string
+      required: true
+    - name: url
+      label: Enlace HTTPS
+      type: string
+      required: true
+    - name: doi
+      label: DOI
+      type: string
+    - name: authors
+      label: Autores
+      type: string
+      list: true
+    - name: year
+      label: Año
+      type: number
+    - name: journal
+      label: Revista
+      type: string
+    - name: institution
+      label: Institución
+      type: string
+    - name: municipality
+      label: Municipio
+      type: string
+    - name: abstract
+      label: Resumen
+      type: text
+    - name: keywords
+      label: Palabras clave
+      type: string
+      list: true
+- name: fuentes
+  label: Buscador · Portales y revistas
+  type: file
+  path: config/fuentes.toml
+  format: toml
+  fields:
+  - name: portal
+    label: Portales
+    type: object
+    list: true
+    fields:
+    - name: id
+      label: Identificador estable
+      type: string
+      required: true
+    - name: institucion
+      label: Institución
+      type: string
+      required: true
+    - name: municipio
+      label: Municipio
+      type: string
+    - name: oai
+      label: Dirección OAI-PMH
+      type: string
+      required: true
+    - name: activo
+      label: Incluir y cosechar
+      type: boolean
+      default: true
+    - name: modo
+      label: Selección
+      type: select
+      options:
+        values:
+        - todo
+        - sets
+    - name: sets
+      label: Revistas incluidas en modo sets
+      type: string
+      list: true
+    - name: excluir
+      label: Revistas excluidas
+      type: string
+      list: true
+    - name: alternativas
+      label: Direcciones alternativas
+      type: string
+      list: true
+    - name: nota
+      label: Notas
+      type: text
+settings:
+  content:
+    merge: true

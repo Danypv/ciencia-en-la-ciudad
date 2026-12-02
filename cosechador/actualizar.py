@@ -116,7 +116,7 @@ def main(argv: list[str] | None = None) -> int:
 
     # 3. Índice
     print("Construyendo el índice…", flush=True)
-    resumen = construir(datos, sitio, proyecto)
+    resumen = construir(datos, sitio, proyecto, portales=portales)
     print(f"  → {resumen['publicaciones']} publicaciones de {resumen['revistas']} revistas "
           f"y {resumen['instituciones']} instituciones.", flush=True)
 
