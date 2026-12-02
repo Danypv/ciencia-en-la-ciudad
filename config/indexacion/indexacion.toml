@@ -1,0 +1,12 @@
+# Fuentes de las listas de indexación. Lo escribe herramientas/preparar_indexacion.py.
+
+[publindex]
+archivo = "publindex.csv"
+fuente = "Minciencias, Publindex: convocatoria 977 de 2026"
+etiqueta = "2026"
+desde = 2026
+
+[scimago]
+archivo = "scimago.csv"
+fuente = "SCImago Journal Rank 2025, con datos de Scopus"
+edicion = "2025"

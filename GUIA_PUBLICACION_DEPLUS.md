@@ -1,0 +1,63 @@
+# Publicación de La ciencia en la ciudad
+
+El repositorio `Danypv/ciencia-en-la-ciudad` es público y usa GitHub Free.
+El código está en `main` y la cosecha en una rama independiente llamada `datos`.
+GitHub Pages publica la carpeta `sitio/` construida a partir de esa cosecha.
+
+La cosecha recibida contiene 68.301 registros brutos de 14 portales. Las reglas del buscador
+dejan 67.233 publicaciones de 137 revistas y 14 instituciones. Se excluyen registros
+borrados, duplicados y material preliminar. Los textos completos permanecen en las revistas.
+
+## Importación inicial
+
+El archivo de la UdeA se transfiere por fragmentos debido al límite de tamaño de la conexión.
+`herramientas/restaurar_cosecha.py` los une y verifica los 19 archivos originales con SHA-256.
+La primera ejecución de publicación guarda en la rama `datos` la cosecha completa,
+sin fragmentos ni manifiesto temporal. Las siguientes ejecuciones leen los archivos originales.
+
+## Primera publicación
+
+El flujo `Publicar buscador` reconstruye el índice al cambiar el código en `main`.
+Usa los datos guardados, sin volver a consultar los portales ni OpenAlex. Conserva durante
+un día el artefacto necesario y lo despliega en Pages. En Settings → Pages → Source debe
+estar seleccionado GitHub Actions. La dirección configurada es
+`https://danypv.github.io/ciencia-en-la-ciudad/`; debe concordar con la dirección devuelta
+por GitHub. El botón de DE+Lab puede enlazar a ese sitio cuando esté publicado.
+
+## Actualización de los domingos
+
+El flujo `Actualización semanal` está programado para los domingos a las 11:17 p. m.,
+hora de Colombia. Lee la rama `datos`, cosecha novedades, completa los DOI con OpenAlex,
+reconstruye el índice, actualiza la instantánea de la cosecha y publica el sitio.
+
+`OPENALEX_API_KEY` se configura en Settings → Secrets and variables → Actions.
+No se incluye ninguna clave en el código. La primera publicación puede usar los datos
+ya guardados de OpenAlex; para consultar novedades hay que configurar la clave propia.
+
+La rama `datos` conserva una instantánea actual sin historial. Mantener también el ZIP
+completo como copia independiente. Los artefactos temporales de Actions no sustituyen
+la cosecha guardada en la rama `datos`.
+
+## Validación
+
+En la entrega gráfica pasaron 73 pruebas de Python y 20 de JavaScript. Se comprobó la
+interfaz de escritorio y de móvil con una muestra real de 686 publicaciones. La muestra
+no sustituye la cosecha completa. Pagefind se cerró al escribir el índice completo en el
+entorno de revisión local; la primera ejecución en GitHub validará la construcción completa.
+
+## Visibilidad futura
+
+Con GitHub Pro se puede valorar pasar el repositorio a privado y mantener Pages.
+Las copias que terceros ya hayan descargado del repositorio público pueden seguir existiendo.
+
+## Construcción local
+
+Con Python 3.11 o posterior, colocar la cosecha en `datos/` y ejecutar:
+
+```bash
+python3 -m pip install -r requirements.txt
+python3 -m cosechador.construir_indice
+```
+
+El resultado se escribe en `sitio/pagefind/` y `sitio/datos/`. Se sirve `sitio/` por HTTP;
+no basta con abrir `index.html` mediante doble clic.

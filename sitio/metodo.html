@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cómo se hizo este buscador · La ciencia en la ciudad</title>
+  <meta name="description" content="Qué revistas incluye La ciencia en la ciudad, cómo se reúnen sus datos, qué añade OpenAlex, cómo se ordenan los resultados y cuáles son sus límites.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="marca/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="marca/icono-180.png">
+  <link rel="preload" as="font" type="font/woff2" href="fuentes/montserrat-extrabold.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fuentes/roboto-regular.woff2" crossorigin>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body class="pagina-metodo">
+  <a class="salto" href="#contenido">Ir al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor navegacion">
+      <a class="marca" href="https://somosdemas.com/lab/" aria-label="DE+Lab, ir al laboratorio">
+        <img src="marca/isotipo-blanco-amarillo.svg" alt="DE+" width="62" height="49">
+        <span class="laboratorio">Lab</span>
+      </a>
+      <button class="boton-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+        <span class="barra"></span><span class="barra"></span><span class="barra"></span>
+      </button>
+      <nav class="menu" id="menu-principal" aria-label="Navegación principal">
+        <a href="./">Buscador</a>
+        <a href="metodo.html" aria-current="page">Cómo se hizo</a>
+        <a href="metodo.html#revistas">Revistas</a>
+        <a href="https://somosdemas.com/lab/">Volver a DE+Lab</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="introduccion" aria-labelledby="titulo">
+    <div class="contenedor introduccion-interior">
+      <div>
+        <p class="volver"><a href="./">Volver al buscador</a></p>
+        <p class="etiqueta">La ciencia en la ciudad · Método</p>
+        <h1 id="titulo">Cómo se hizo<br><span>este buscador</span></h1>
+      </div>
+      <div>
+        <p class="bajada">Qué revistas reúne, de dónde salen sus datos, qué puede decir y qué no.</p>
+        <p class="cifras" id="cifras" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <main class="contenedor texto" id="contenido">
+    <nav class="indice-metodo" aria-label="En esta página">
+      <ol>
+        <li><a href="#proposito">Para qué sirve</a></li>
+        <li><a href="#corpus">Qué revistas están</a></li>
+        <li><a href="#cosecha">Cómo se reúnen los datos</a></li>
+        <li><a href="#registros">Qué tiene cada registro</a></li>
+        <li><a href="#openalex">Lo que añade OpenAlex</a></li>
+        <li><a href="#procedencia">De dónde son los autores</a></li>
+        <li><a href="#indexacion">Revistas en Publindex y en Scopus</a></li>
+        <li><a href="#orden">Cómo se buscan y ordenan los resultados</a></li>
+        <li><a href="#limites">Lo que el buscador no ve</a></li>
+        <li><a href="#referencias">Citas, referencias y registro de la búsqueda</a></li>
+        <li><a href="#privacidad">Privacidad</a></li>
+        <li><a href="#licencias">Licencias</a></li>
+        <li><a href="#citar">Cómo citar este buscador</a></li>
+        <li><a href="#correcciones">Pedir una inclusión o una corrección</a></li>
+        <li><a href="#revistas">Revistas incluidas</a></li>
+        <li><a href="#version">Versión y responsable</a></li>
+      </ol>
+    </nav>
+
+    <section id="proposito">
+      <h2>Para qué sirve</h2>
+      <p>Medellín y los municipios que la rodean publican cada año cientos de artículos en revistas académicas propias.
+        Esas revistas están en acceso abierto, pero repartidas en más de una decena de portales, cada uno con su
+        buscador y su manera de ordenar las cosas. Saber qué se ha escrito en la ciudad sobre la calidad del aire,
+        la memoria del conflicto o la salud mental de los estudiantes exige hoy recorrerlos uno por uno.</p>
+      <p>La ciencia en la ciudad reúne esos artículos en un solo lugar. Quien escribe un concepto ve lo que las revistas
+        de la ciudad han publicado sobre él, cómo se reparte en el tiempo y entre instituciones, y puede llevarse las
+        referencias a su gestor bibliográfico. Sirve para tomarle el pulso a lo que se investiga, para advertir temas
+        que crecen o se apagan, y para empezar una revisión de literatura con lo que se ha publicado aquí.</p>
+      <p>No es un ranking ni una evaluación. Ninguna institución, revista o autor recibe un lugar preferente, y los
+        conteos describen lo publicado, no su calidad.</p>
+    </section>
+
+    <section id="corpus">
+      <h2>Qué revistas están</h2>
+      <p>Están las revistas académicas de acceso abierto que publican, con la plataforma Open Journal Systems (OJS),
+        las instituciones de educación superior acreditadas con sede en Medellín y sus alrededores. Por alrededores se
+        entienden los municipios del Valle de Aburrá y Rionegro.</p>
+      <p>El conjunto se define por la revista y no por quien firma. Entra todo lo que esas revistas publican, aunque sus
+        autores trabajen en Bogotá, en Lima o en Lisboa, porque lo que se quiere observar es la agenda que las revistas de
+        la ciudad construyen y acogen. Por la misma razón no entran los artículos de investigadores de Medellín
+        publicados en revistas de otros lugares. Esa es otra pregunta, legítima, que este buscador no responde.</p>
+      <p>Quedan fuera las publicaciones de los portales que no son revistas académicas (colecciones de libros, memorias de
+        eventos, repositorios de trabajos de grado, agendas culturales),
+        las revistas descontinuadas que la institución ya no mantiene en línea y las de los portales que impiden la
+        consulta automática. La lista completa, con los años que abarca cada revista, está al final de esta página.</p>
+    </section>
+
+    <section id="cosecha">
+      <h2>Cómo se reúnen los datos</h2>
+      <p>Las revistas en OJS ofrecen sus metadatos por un protocolo abierto, OAI-PMH, pensado justamente para que
+        bibliotecas, repositorios y buscadores académicos los recojan. Por ese canal, cada portal entrega la ficha de
+        cada artículo en Dublin Core, un formato común que incluye título, autores, resumen, palabras clave, fecha,
+        identificadores y licencia. A esa recolección se le llama cosecha.</p>
+      <p>El cosechador de este proyecto procura ser un visitante discreto. Se presenta en cada consulta con su nombre,
+        la dirección de este sitio y un correo de contacto, para que quien administra un portal sepa quién pregunta.
+        Respeta lo que cada portal indica en su archivo robots.txt, espera dos segundos entre una consulta y la
+        siguiente, y si el servidor pide una pausa la cumple. Solo recoge metadatos. Los textos completos se quedan
+        en cada revista, que es donde se leen.</p>
+      <p>Después de la primera cosecha, las siguientes piden solo lo que cambió desde la anterior, de modo que una
+        actualización le cuesta poco a cada portal. La fecha de la última actualización del índice aparece en la
+        portada del buscador.</p>
+    </section>
+
+    <section id="registros">
+      <h2>Qué tiene cada registro</h2>
+      <p>Cada resultado conserva lo que la revista declara del artículo. El título y el resumen en todos los idiomas en
+        que se publicaron, los autores, las palabras clave, la revista con su volumen, número y páginas, la fecha, el
+        DOI, el ISSN, el idioma, la licencia y el enlace a la página del artículo en su revista.</p>
+      <p>Los datos no se corrigen a mano. Si una revista registró mal un nombre o dejó un resumen en blanco, así aparece
+        aquí, y la corrección debe hacerse en la revista, de donde la recogerá la siguiente cosecha. Cuando el mismo
+        texto aparece dos veces, por tener el mismo DOI o el mismo título, primer autor y número de la misma revista,
+        se muestra una sola. Las páginas de un número que no son textos para leer ni citar (créditos, tabla de
+        contenido, página legal, número completo) no se incluyen; los editoriales, presentaciones y reseñas sí.</p>
+      <p>Las palabras clave son las que eligió cada autor o cada revista. No están normalizadas entre revistas, así que
+        «calidad del aire» y «contaminación atmosférica» cuentan como términos distintos aunque hablen de lo mismo.</p>
+    </section>
+
+    <section id="openalex">
+      <h2>Lo que añade OpenAlex</h2>
+      <p><a href="https://openalex.org/">OpenAlex</a> es un catálogo abierto de la producción científica mundial que
+        mantiene la organización sin ánimo de lucro OurResearch, con datos de dominio público. Cuando un artículo tiene
+        DOI, el buscador lo consulta allí y añade cuatro cosas que las revistas no declaran o declaran de maneras
+        incompatibles entre sí.</p>
+      <p>La primera es el área. OpenAlex clasifica cada artículo con un modelo automático en una taxonomía de cuatro
+        dominios, veintiséis campos y unos cuatro mil quinientos temas. Al usar una sola clasificación para todas las
+        revistas, las tendencias por área se pueden comparar, algo que las palabras clave de cada revista no permiten.
+        Como toda clasificación automática, se equivoca a veces, sobre todo con artículos interdisciplinares o de
+        humanidades.</p>
+      <p id="subareas">Artes y humanidades es un campo muy amplio, así que se divide en subáreas: Filosofía,
+        Teología, Historia, Literatura, Música, Artes visuales y escénicas y Otras humanidades (lingüística,
+        arqueología, estudios clásicos, museología). Salen del subcampo y del tema que OpenAlex asigna a cada
+        artículo; Teología reúne los estudios religiosos, y algunos temas que OpenAlex pone en filosofía, como los
+        estudios agustinianos, pasan a Teología. Los artículos sin datos de OpenAlex (casi siempre porque la revista
+        no publica DOI, como las de la Universidad de Antioquia) toman el área y la subárea de su revista cuando la
+        revista es de un solo tema: <em>Estudios de Filosofía</em> va a Filosofía y <em>Cuestiones Teológicas</em> a
+        Teología, por ejemplo. Cada resultado dice si su área viene de OpenAlex o de la revista. Las revistas
+        multidisciplinarias no se clasifican así: sus artículos sin DOI quedan sin área.</p>
+      <p>La segunda es el número de citas que OpenAlex le cuenta a cada artículo. Ese número depende de lo que OpenAlex
+        logra indexar y suele quedarse corto para revistas en español. Sirve para orientarse en una revisión, para
+        encontrar los trabajos que más se han discutido, pero no mide la calidad de un artículo. Por eso los resultados
+        nunca se ordenan por citas a menos que quien busca lo pida.</p>
+      <p>La tercera es la retractación. Si OpenAlex registra que un artículo fue retractado, con datos que incluyen los
+        de Retraction Watch, el resultado lo advierte de forma visible. Conviene confirmar la nota de retractación en la
+        revista antes de citarlo.</p>
+      <p>La cuarta es la procedencia de los autores, que se explica enseguida. OpenAlex se consulta solo por DOI, sin
+        intentar emparejar títulos, porque un emparejamiento aproximado puede atribuirle a un artículo los datos de
+        otro. Por la misma razón, antes de unir los datos se comprueba que la obra que OpenAlex tiene con ese DOI sea el
+        mismo artículo, por la revista o por el título: si una revista registró mal un DOI, el artículo queda sin datos
+        de OpenAlex en lugar de recibir los de otra obra. Los artículos sin DOI, o que OpenAlex aún no tiene, quedan sin
+        estos datos, y el panorama de cada búsqueda
+        dice sobre cuántos resultados se calculan. Los datos de OpenAlex se renuevan cuando tienen más de un mes, para
+        que las citas no envejezcan.</p>
+    </section>
+
+    <section id="procedencia">
+      <h2>De dónde son los autores</h2>
+      <p>OpenAlex identifica, cuando puede, la institución a la que cada autor estaba afiliado al publicar, con su ciudad
+        y su país. Con esa información cada artículo se marca en una o varias de estas categorías.</p>
+      <dl class="definiciones">
+        <dt>Medellín y alrededores</dt>
+        <dd>Al menos un autor con afiliación en Medellín, Bello, Itagüí, Envigado, Sabaneta, La Estrella, Caldas,
+          Copacabana, Girardota, Barbosa o Rionegro.</dd>
+        <dt>Otras regiones de Colombia</dt>
+        <dd>Al menos un autor con afiliación en otra ciudad del país.</dd>
+        <dt>Colombia (ciudad sin dato)</dt>
+        <dd>Al menos un autor con afiliación en Colombia cuya ciudad OpenAlex no registra.</dd>
+        <dt>Exterior</dt>
+        <dd>Al menos un autor con afiliación fuera de Colombia.</dd>
+        <dt>Sin dato de afiliación</dt>
+        <dd>OpenAlex tiene el artículo pero no logró identificar ninguna afiliación.</dd>
+      </dl>
+      <p>Un artículo escrito entre una autora de Medellín y otra de Lisboa cuenta en dos categorías, así que las cifras
+        de procedencia no suman el total de resultados. La afiliación describe dónde trabajaba cada autor al publicar,
+        no su nacionalidad ni su lugar de origen. Las revistas en español suelen registrar las afiliaciones de forma
+        incompleta, y esa es la principal razón de los artículos sin dato.</p>
+    </section>
+
+    <section id="indexacion">
+      <h2>Revistas en Publindex y en Scopus</h2>
+      <p>Cada resultado puede llevar una o dos etiquetas sobre la revista que lo publicó: su categoría en Publindex, el
+        índice de revistas científicas de Minciencias, y su presencia en Scopus, con el cuartil que le asigna SCImago
+        Journal Rank (SJR). Sirven para filtrar y para tener el dato a mano; describen la revista, no califican el
+        artículo. Se cruzan por ISSN con estas listas:</p>
+      <dl class="definiciones">
+        <dt>Publindex</dt>
+        <dd><span id="fuente-publindex">El listado de revistas indexadas y reconocidas de la convocatoria vigente, que
+          publica Minciencias</span>. Categorías A1, A2, B y C para las revistas indexadas, y Reconocida.</dd>
+        <dt>Scopus</dt>
+        <dd><span id="fuente-scopus">SCImago Journal Rank, que se calcula con datos de Scopus</span>. Da el mejor
+          cuartil de la revista (de Q1 a Q4) en el año de la lista y los años en que Scopus la ha cubierto.</dd>
+      </dl>
+      <p>Las revistas entran y salen de estas listas, y suben o bajan de categoría. Por eso las etiquetas describen la
+        revista en la fecha de cada lista y llevan ese año: «Publindex B · 2026» es la categoría que obtuvo en la
+        convocatoria de 2026, no necesariamente la que tenía cuando publicó un artículo de 2019.</p>
+      <p>Con Scopus se puede decir algo más, porque SCImago registra los años de cobertura de cada revista. Si un
+        artículo salió antes de que su revista entrara a Scopus, o en un año en que no estaba, la etiqueta no muestra
+        el cuartil sino desde cuándo o en qué años ha estado, con borde punteado: «Scopus desde 2019». El filtro «Scopus cuando se publicó» deja
+        solo los artículos de años en que su revista estaba en Scopus. Para los artículos posteriores al último año de
+        la lista (de 2026, con el SJR 2025) eso todavía no se puede saber, y la etiqueta muestra la situación de hoy.</p>
+      <p>El cuartil es el mejor que tiene la revista entre sus categorías temáticas en el año de la lista: una revista
+        puede ser Q2 en una categoría y Q3 en otra. Las categorías de Publindex y los cuartiles de años anteriores
+        todavía no están en el buscador.</p>
+      <p>Una revista que no está en ninguna de las dos listas puede tener otras indexaciones (SciELO, Redalyc,
+        Latindex, DOAJ, ERIH PLUS, Web of Science…), que el buscador no registra. Si el ISSN que la revista declara en
+        su portal no coincide con el de la lista, la etiqueta puede faltar; en ese caso conviene
+        <a href="#correcciones">avisar</a>.</p>
+    </section>
+
+    <section id="orden">
+      <h2>Cómo se buscan y ordenan los resultados</h2>
+      <p>La búsqueda recorre los títulos y resúmenes en todos sus idiomas, las palabras clave, los autores, la revista y
+        la institución. Cuando se escriben varias palabras, aparecen los artículos que las contienen todas. El motor
+        reconoce las variantes de una misma palabra en español, de modo que «ciudades» encuentra también «ciudad».
+        Las búsquedas en inglés funcionan, aunque con menos precisión en esas variantes: el plural y el singular de
+        una palabra inglesa pueden dar resultados distintos. Con la opción «Ver en: inglés», los resultados muestran
+        el título y el resumen en inglés cuando la revista los publicó.</p>
+      <p>La búsqueda avanzada admite frases entre comillas («"calidad del aire"» exige esas palabras seguidas),
+        los operadores O (OR), Y (AND) y NO (NOT) en mayúsculas, el signo menos para excluir una palabra, paréntesis
+        para agrupar y el asterisco al final de una palabra para buscar las que empiezan así. Como el motor no trae
+        operadores, el buscador resuelve cada parte de la consulta por separado y combina los resultados: une los de
+        O, cruza los de Y y resta los de NO. El panorama, el orden y la exportación funcionan igual que en una
+        búsqueda corriente, y el registro de la búsqueda anota cómo se interpretó la consulta.</p>
+      <p>Por defecto, los resultados se ordenan por fecha de publicación, del más reciente al más antiguo; los pocos
+        registros sin fecha quedan al final. También se pueden ordenar del más antiguo al más reciente, por pertinencia
+        (que el motor calcula según cuántas veces y con qué peso aparecen las palabras buscadas en cada registro) y,
+        cuando hay datos de OpenAlex, por número de citas. Ningún orden favorece a una institución o a una revista.</p>
+      <p>El motor de búsqueda es <a href="https://pagefind.app/">Pagefind</a>. El índice se construye una vez, cuando
+        se actualizan los datos, y la búsqueda se resuelve dentro del navegador de quien consulta, sin servidores de
+        búsqueda de por medio.</p>
+    </section>
+
+    <section id="limites">
+      <h2>Lo que el buscador no ve</h2>
+      <p>Que un tema no aparezca aquí no significa que no se investigue en la ciudad. Puede estar en revistas de otros
+        lugares, en libros, en tesis o en informes técnicos, que este buscador no incluye. También puede estar en una
+        revista cuyo portal impide la consulta automática o que no publica con OJS.</p>
+      <p>Los números antiguos que las revistas no han cargado en su portal no existen para la cosecha. Los conteos por
+        año reflejan, entonces, tanto la producción de cada época como el esfuerzo de cada revista por digitalizar su
+        archivo.</p>
+      <p>El buscador lee los metadatos, no el texto completo. Un concepto que solo aparece en el cuerpo de un artículo,
+        y no en su título, su resumen o sus palabras clave, no se encuentra.</p>
+      <p>Las cifras del panorama describen lo publicado en las revistas incluidas. Son un buen punto de partida para
+        preguntarse por las agendas de investigación de la ciudad, pero no reemplazan un estudio bibliométrico con un
+        corpus diseñado para la pregunta que se quiera responder.</p>
+    </section>
+
+    <section id="referencias">
+      <h2>Citas, referencias y registro de la búsqueda</h2>
+      <p>Cada resultado puede citarse en APA 7.ª (en su versión oficial y en una adaptación al español que usa «y» en
+        lugar de «&amp;»), Vancouver, Chicago autor-fecha, IEEE y MLA, en español o en inglés. Las referencias las
+        produce <a href="https://github.com/Juris-M/citeproc-js">citeproc-js</a>, el mismo motor de Zotero y Mendeley,
+        con los estilos oficiales del proyecto Citation Style Language.</p>
+      <p>Hay detalles que la máquina no resuelve y que conviene revisar. La adaptación al español no cambia «y» por «e»
+        ante palabras que empiezan por i o hi, y conserva la coma antes de «y» cuando el último autor es una entidad.
+        Vancouver e IEEE piden el título abreviado de la revista y aquí aparece completo. No hay estilo ICONTEC, porque
+        no existe una versión mantenida en el formato que usa el motor. Y como las referencias se arman con los
+        metadatos de cada revista, un error en ellos pasa a la referencia.</p>
+      <p>Las referencias se descargan en RIS, BibTeX, CSL-JSON y CSV, de una en una, de la selección propia o de todos
+        los resultados de una búsqueda. Las páginas de resultados también las reconoce el conector de Zotero.</p>
+      <p>Para quien hace una revisión sistemática, el registro de la búsqueda guarda la fecha y la hora, los términos,
+        los filtros, el número de resultados, la versión del índice y la dirección que permite repetirla. Como el
+        índice crece con cada actualización, repetir una búsqueda meses después puede dar más resultados. El registro
+        deja constancia del estado del índice en el momento en que se hizo.</p>
+    </section>
+
+    <section id="privacidad">
+      <h2>Privacidad</h2>
+      <p>El buscador no usa cookies ni herramientas de analítica, no pide cuentas y no registra lo que cada persona
+        busca. La selección de referencias, las preferencias de estilo de cita y el idioma en que se prefiere ver los
+        resultados se guardan solo en el navegador de quien los usa, y desaparecen si se borran los datos del sitio.
+        Las tipografías van con la página: no se descargan de servicios externos. Como cualquier página web, el servidor que la aloja
+        registra qué archivos se descargan, incluidos los fragmentos del índice.</p>
+    </section>
+
+    <section id="licencias">
+      <h2>Licencias</h2>
+      <p>Los títulos, resúmenes y demás metadatos pertenecen a sus autores y revistas, y se muestran bajo la licencia que
+        cada revista declara, visible en cada resultado. Los datos que vienen de OpenAlex son de dominio público (CC0).
+        Los estilos de citación del proyecto CSL tienen licencia CC BY-SA 3.0, y citeproc-js, licencia CPAL 1.0 o
+        AGPL 3.0. La marca y los logos son de DE+. Las tipografías Montserrat, Roboto y Roboto Condensed tienen
+        licencias libres (SIL Open Font License 1.1; las versiones anteriores de Roboto, Apache 2.0).</p>
+      <p class="por-definir">Por definir antes de publicar: la licencia del código del buscador y la de los conteos que
+        produce (por ejemplo, el archivo de tendencias).</p>
+    </section>
+
+    <section id="citar">
+      <h2>Cómo citar este buscador</h2>
+      <p>Si el buscador te sirvió en un trabajo, puedes citarlo como base de datos e incluir la fecha de consulta.</p>
+      <p class="cita-ejemplo" id="cita-buscador">La referencia aparece cuando el índice está construido.</p>
+      <p>Los artículos, en cambio, se citan siempre en su revista, con su DOI cuando lo tienen.</p>
+    </section>
+
+    <section id="correcciones">
+      <h2>Pedir una inclusión o una corrección</h2>
+      <p>Si un dato está mal, lo mejor es corregirlo en la revista, porque de ahí lo toma el buscador en la siguiente
+        actualización. Si la revista ya lo corrigió y aquí sigue igual, o si una revista que cumple los criterios no
+        aparece, escribe <span id="contacto">al responsable del buscador</span> con el enlace al portal o al artículo.</p>
+      <p>Una revista que prefiera no estar puede pedirlo por el mismo medio, o indicarlo en el archivo robots.txt de su
+        portal, que el cosechador respeta.</p>
+    </section>
+
+    <section id="revistas">
+      <h2>Revistas incluidas</h2>
+      <p id="revistas-resumen">La lista aparece cuando el índice está construido.</p>
+      <div class="tabla-desplazable" role="region" aria-label="Tabla de revistas incluidas, desplazable en pantallas pequeñas" tabindex="0">
+        <table class="tabla-revistas" id="tabla-revistas" hidden>
+          <thead>
+            <tr><th scope="col">Revista</th><th scope="col">Institución</th><th scope="col">Municipio</th>
+              <th scope="col">Años</th><th scope="col" class="n">Artículos</th><th scope="col" class="n">Con DOI</th>
+              <th scope="col">Publindex</th><th scope="col">Scopus</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p><a href="datos/revistas.json">Descargar la lista en JSON</a> · <a href="datos/tendencias.json">Conteos por año, área y procedencia</a></p>
+    </section>
+
+    <section id="version">
+      <h2>Versión y responsable</h2>
+      <dl class="definiciones" id="datos-version">
+        <dt>Versión</dt><dd id="v-version">—</dd>
+        <dt>Índice actualizado</dt><dd id="v-actualizado">—</dd>
+        <dt>Datos de OpenAlex</dt><dd id="v-openalex">—</dd>
+        <dt>Responsable</dt><dd id="v-responsable">—</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="pie-pagina">
+    <div class="contenedor">
+      <div class="pie-superior">
+        <a class="pie-marca" href="https://somosdemas.com/"><img src="marca/logo-blanco-amarillo.svg" alt="DE+ · Aprender con propósito" width="150" height="118"></a>
+        <nav class="pie-nav" aria-label="Navegación al pie">
+          <a href="./">Buscador</a><a href="https://somosdemas.com/blog/">Blog</a><a href="https://somosdemas.com/ensayos/">Ensayos</a><a href="https://somosdemas.com/lecturas/">Lecturas selectas</a><a href="https://somosdemas.com/#sobre">Sobre DE+</a>
+        </nav>
+      </div>
+      <div class="pie-inferior">
+        <p>© 2026 DE+ · La ciencia en la ciudad es un proyecto de DE+ Lab</p>
+        <a href="#titulo">Volver arriba</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="marca.js" defer></script>
+  <script type="module" src="metodo.js"></script>
+</body>
+</html>

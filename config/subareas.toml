@@ -1,0 +1,58 @@
+# Subáreas dentro de un área del buscador.
+#
+# El área de cada artículo viene de OpenAlex («campo» de su clasificación) y está en español en
+# cosechador/openalex.py. Aquí se reparte un área en subáreas, como pidió Daniel para Artes y
+# humanidades: Filosofía, Teología, Historia, Literatura, Música… Lo usa cosechador/subareas.py.
+#
+# Para cada área:
+#   orden      el orden en que se ofrecen las subáreas en la página
+#   otras      la subárea de lo que no aparece en «subcampos»
+#   subcampos  subcampo de OpenAlex (en inglés, tal como lo da OpenAlex) → subárea
+#   temas      tema de OpenAlex que va a otra subárea que la de su subcampo
+#   revistas   respaldo para los artículos sin datos de OpenAlex (sin DOI, o que OpenAlex no tiene):
+#              heredan el área y la subárea de su revista. Solo revistas enteramente de un tema;
+#              las multidisciplinarias (Co-herencia, Revista Universidad de Antioquia…) no van aquí.
+#              El nombre debe ser el de la revista tal como aparece en el buscador.
+#
+# Si se cambia este archivo, hay que rehacer el índice (no hace falta volver a cosechar).
+
+["Artes y humanidades"]
+orden = ["Filosofía", "Teología", "Historia", "Literatura", "Música", "Artes visuales y escénicas",
+         "Otras humanidades"]
+otras = "Otras humanidades"
+
+["Artes y humanidades".subcampos]
+"Philosophy" = "Filosofía"
+"History and Philosophy of Science" = "Filosofía"
+"Religious studies" = "Teología"
+"History" = "Historia"
+"Literature and Literary Theory" = "Literatura"
+"Music" = "Música"
+"Visual Arts and Performing Arts" = "Artes visuales y escénicas"
+# Lingüística, arqueología, estudios clásicos, museología y conservación: «Otras humanidades».
+
+["Artes y humanidades".temas]
+# OpenAlex los pone en Philosophy, pero son de teología.
+"Augustinian Studies and Theology" = "Teología"
+"Karl Barth and Christian Theology" = "Teología"
+"Reformed Theology and Governance" = "Teología"
+
+["Artes y humanidades".revistas]
+# Propuesta para revisar con Daniel (1 dic 2026).
+"Estudios de Filosofía" = "Filosofía"
+"Versiones. Revista de Filosofía" = "Filosofía"
+"Revista Pensamiento Humanista" = "Filosofía"
+"Escritos" = "Filosofía"
+"Cuestiones Teológicas" = "Teología"
+"Kénosis" = "Teología"
+"HiSTOReLo. Revista de Historia Regional y Local" = "Historia"
+"Historia y sociedad" = "Historia"
+"Trashumante. Revista Americana de Historia Social" = "Historia"
+"Pensar Historia" = "Historia"
+"TEMPUS Revista en Historia General" = "Historia"
+"Estudios de Literatura Colombiana" = "Literatura"
+"Lingüística y Literatura" = "Literatura"
+"Ricercare" = "Música"
+"Artes La Revista" = "Artes visuales y escénicas"
+"Revista Colombiana de Pensamiento Estético e Historia del Arte" = "Artes visuales y escénicas"
+"Mutatis Mutandis. Revista Latinoamericana de Traducción" = "Otras humanidades"

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La ciencia en la ciudad · DE+ Lab</title>
+  <meta name="description" content="Busca un tema y mira qué se ha publicado sobre él en las revistas académicas de Medellín y sus alrededores. Un proyecto de ciencia abierta de DE+.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="La ciencia en la ciudad · DE+ Lab">
+  <meta property="og:description" content="Lo que se ha publicado en las revistas académicas de Medellín y sus alrededores, en un solo buscador.">
+  <meta property="og:image" content="marca/de-mas-compartir.png">
+  <link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="marca/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="marca/icono-180.png">
+  <link rel="preload" as="font" type="font/woff2" href="fuentes/montserrat-extrabold.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fuentes/roboto-regular.woff2" crossorigin>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <a class="salto" href="#q">Ir al buscador</a>
+
+  <header class="cabecera">
+    <div class="contenedor navegacion">
+      <a class="marca" href="https://somosdemas.com/lab/" aria-label="DE+Lab, ir al laboratorio">
+        <img src="marca/isotipo-blanco-amarillo.svg" alt="DE+" width="62" height="49">
+        <span class="laboratorio">Lab</span>
+      </a>
+      <button class="boton-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+        <span class="barra"></span><span class="barra"></span><span class="barra"></span>
+      </button>
+      <nav class="menu" id="menu-principal" aria-label="Navegación principal">
+        <a href="./" aria-current="page">Buscador</a>
+        <a href="metodo.html">Cómo se hizo</a>
+        <a href="metodo.html#revistas">Revistas</a>
+        <a href="https://somosdemas.com/lab/">Volver a DE+Lab</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="introduccion" aria-labelledby="titulo">
+    <div class="contenedor introduccion-interior">
+      <div>
+        <p class="etiqueta">DE+Lab · Conocimiento abierto</p>
+        <h1 id="titulo">La ciencia<br><span>en la ciudad</span></h1>
+      </div>
+      <div>
+        <p class="bajada">Busca un tema y mira qué se ha publicado sobre él en las revistas académicas de Medellín y sus alrededores.</p>
+        <p class="cifras" id="cifras" aria-live="polite"></p>
+        <p class="enlace-metodo"><a href="metodo.html">Qué revistas incluye y cómo se hizo</a></p>
+      </div>
+    </div>
+  </section>
+
+  <main class="contenedor">
+    <form class="busqueda" id="formulario" role="search">
+      <div class="busqueda-cabecera">
+        <h2>Explora las publicaciones</h2>
+        <a href="metodo.html#corpus">Acerca de la colección</a>
+      </div>
+      <div class="principal">
+        <label class="rotulo" for="q">Tema, concepto o palabra, en español o en inglés</label>
+        <div class="busqueda-campo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5" stroke-linecap="round"/></svg>
+          <input type="search" id="q" name="q" placeholder='Prueba con &quot;salud mental&quot; o educación' autocomplete="off" spellcheck="false" enterkeyhint="search">
+          <button class="boton-buscar" type="submit">Buscar</button>
+        </div>
+      </div>
+
+      <details class="ayuda-busqueda">
+        <summary>Ayuda para buscar</summary>
+        <div class="ayuda-contenido">
+          <dl class="sintaxis">
+            <dt><code>calidad del aire</code></dt><dd>Registros que tengan todas esas palabras, en cualquier orden.</dd>
+            <dt><code>"calidad del aire"</code></dt><dd>Esas palabras seguidas, como frase.</dd>
+            <dt><code>movilidad O transporte</code></dt><dd>Cualquiera de las dos. También <code>OR</code>.</dd>
+            <dt><code>salud NO mental</code></dt><dd>Sin esa palabra. También <code>NOT</code> o <code>salud -mental</code>.</dd>
+            <dt><code>ciudad Y memoria</code></dt><dd>Las dos, igual que escribirlas seguidas. También <code>AND</code>.</dd>
+            <dt><code>(metro O cable) Y ladera</code></dt><dd>Los paréntesis agrupan.</dd>
+            <dt><code>educa*</code></dt><dd>Palabras que empiezan así: educación, educativo, educar…</dd>
+          </dl>
+          <p>Los operadores van en mayúsculas. En minúsculas, «y», «o» y «no» son palabras corrientes, para que una búsqueda como <code>violencia no letal</code> no cambie de sentido.</p>
+          <p>Los títulos, resúmenes y palabras clave en inglés también están en el índice: puedes buscar <code>"public policy"</code> o <code>entrepreneurship</code>. En inglés, el plural y el singular pueden dar resultados distintos; si te importa, búscalos juntos: <code>policy O policies</code>. Con «Ver en: inglés» ves los títulos y resúmenes en inglés cuando la revista los publicó.</p>
+        </div>
+      </details>
+
+      <fieldset class="filtros">
+        <legend>Afina tu búsqueda</legend>
+        <label>Institución <select id="f-institucion"><option value="">Todas</option></select></label>
+        <label>Revista <select id="f-revista"><option value="">Todas</option></select></label>
+        <label hidden>Área <select id="f-area"><option value="">Todas</option></select></label>
+        <label hidden>Subárea <select id="f-subarea"><option value="">Todas</option></select></label>
+        <label hidden>Autores de <select id="f-procedencia"><option value="">Cualquier lugar</option></select></label>
+        <label hidden>Indexación <select id="f-indexacion"><option value="">Cualquiera</option></select></label>
+        <label>Desde <select id="f-desde"><option value="">—</option></select></label>
+        <label>Hasta <select id="f-hasta"><option value="">—</option></select></label>
+        <label>Orden
+          <select id="orden">
+            <option value="recientes" selected>Más recientes</option>
+            <option value="relevancia">Más pertinentes</option>
+            <option value="antiguas">Más antiguas</option>
+          </select>
+        </label>
+        <label>Ver en
+          <select id="vista">
+            <option value="es">Español</option>
+            <option value="en">Inglés</option>
+          </select>
+        </label>
+      </fieldset>
+    </form>
+
+    <section class="panorama" id="panorama" hidden aria-label="Panorama de los resultados" tabindex="-1">
+      <p class="total" id="total" aria-live="polite"></p>
+      <p class="interpretacion" id="interpretacion" hidden></p>
+      <div class="graficas">
+        <figure>
+          <figcaption>Publicaciones por año</figcaption>
+          <div class="barras" id="por-anio"></div>
+        </figure>
+        <figure>
+          <figcaption>Por institución</figcaption>
+          <ol class="lista-conteo" id="por-institucion"></ol>
+        </figure>
+      </div>
+      <div class="graficas graficas-indexacion" id="graficas-indexacion" hidden>
+        <figure>
+          <figcaption>Revista en Scopus <span class="fuente-dato" id="nota-scopus"></span></figcaption>
+          <ol class="lista-conteo lista-indexacion" id="por-scopus"></ol>
+        </figure>
+        <figure>
+          <figcaption>Revista en Publindex <span class="fuente-dato" id="nota-publindex"></span></figcaption>
+          <ol class="lista-conteo lista-indexacion" id="por-publindex"></ol>
+        </figure>
+        <p class="fuente-dato nota-indexacion"><span id="sin-indexacion"></span>
+          La indexación es la de la revista según esas listas, no un juicio sobre cada artículo.
+          <a class="fuente-dato" href="metodo.html#indexacion">¿Cómo se marca?</a></p>
+      </div>
+      <div class="graficas graficas-openalex" id="graficas-openalex" hidden>
+        <figure id="figura-area">
+          <figcaption>Por área <span class="fuente-dato" id="nota-area"></span></figcaption>
+          <ol class="lista-conteo" id="por-area"></ol>
+        </figure>
+        <figure id="figura-subarea" hidden>
+          <figcaption>Por subárea <span class="fuente-dato" id="nota-subarea"></span></figcaption>
+          <ol class="lista-conteo" id="por-subarea"></ol>
+        </figure>
+        <figure id="figura-procedencia">
+          <figcaption>Dónde trabajan los autores <a class="fuente-dato" href="metodo.html#procedencia">¿cómo se calcula?</a></figcaption>
+          <ol class="lista-conteo" id="por-procedencia"></ol>
+        </figure>
+      </div>
+      <div class="exportar">
+        <span>Exportar resultados</span>
+        <button type="button" data-exportar="ris" title="Zotero, Mendeley, EndNote, Rayyan">RIS</button>
+        <button type="button" data-exportar="bib" title="LaTeX, JabRef, Zotero">BibTeX</button>
+        <button type="button" data-exportar="json" title="Formato de los gestores basados en CSL">CSL-JSON</button>
+        <button type="button" data-exportar="csv" title="Hoja de cálculo">CSV</button>
+        <button type="button" data-exportar="registro" title="Para documentar la búsqueda en una revisión">Registro de la búsqueda</button>
+        <span class="progreso" id="progreso" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <ol class="resultados" id="resultados" aria-label="Resultados de la búsqueda"></ol>
+    <button type="button" class="mas" id="mas" hidden>Ver más resultados</button>
+  </main>
+
+  <!-- Barra fija de «Mi selección»: aparece cuando hay al menos una referencia marcada. -->
+  <div class="barra-seleccion" id="barra-seleccion" hidden>
+    <button type="button" id="abrir-seleccion">Mi selección: <strong id="n-seleccion">0</strong> referencias</button>
+  </div>
+
+  <dialog class="dialogo-seleccion" id="dialogo-seleccion" aria-labelledby="titulo-seleccion">
+    <form method="dialog" class="cerrar"><button aria-label="Cerrar">×</button></form>
+    <h2 id="titulo-seleccion">Mi selección</h2>
+    <p class="nota">Se guarda solo en este navegador.</p>
+    <div class="cita-controles">
+      <label>Estilo <select id="sel-estilo"></select></label>
+      <label>Idioma <select id="sel-idioma"></select></label>
+    </div>
+    <ol class="bibliografia" id="bibliografia"></ol>
+    <div class="exportar">
+      <button type="button" id="copiar-bibliografia">Copiar bibliografía</button>
+      <button type="button" data-seleccion="ris">RIS</button>
+      <button type="button" data-seleccion="bib">BibTeX</button>
+      <button type="button" data-seleccion="json">CSL-JSON</button>
+      <button type="button" data-seleccion="csv">CSV</button>
+      <button type="button" id="vaciar-seleccion" class="discreto">Vaciar selección</button>
+      <span class="progreso" id="aviso-seleccion" aria-live="polite"></span>
+    </div>
+  </dialog>
+
+  <section class="franja-datos" aria-label="Sobre los datos">
+    <div class="contenedor franja-datos-interior">
+      <div>
+        <p class="etiqueta">Sobre los datos</p>
+        <p>Los datos vienen de los portales de las revistas, que los publican en acceso abierto, y se completan con
+          <a href="https://openalex.org/">OpenAlex</a>. Cada resultado lleva al artículo en su revista.</p>
+        <p class="enlaces"><a href="metodo.html">Cómo se hizo este buscador</a> <a href="metodo.html#revistas">Revistas incluidas</a>
+          <a href="metodo.html#correcciones">Pedir una inclusión o una corrección</a></p>
+      </div>
+      <div>
+        <p id="como-citar" hidden><strong>Cómo citar este buscador:</strong> <span id="cita-buscador"></span></p>
+        <p class="creditos">Referencias generadas con <a href="https://github.com/Juris-M/citeproc-js">citeproc-js</a> y estilos del
+          <a href="https://citationstyles.org/">proyecto Citation Style Language</a> (CC BY-SA 3.0). Revisa siempre la referencia contra la norma que te pidan.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pie-pagina">
+    <div class="contenedor">
+      <div class="pie-superior">
+        <a class="pie-marca" href="https://somosdemas.com/"><img src="marca/logo-blanco-amarillo.svg" alt="DE+ · Aprender con propósito" width="150" height="118"></a>
+        <nav class="pie-nav" aria-label="Navegación al pie">
+          <a href="https://somosdemas.com/blog/">Blog</a><a href="https://somosdemas.com/ensayos/">Ensayos</a><a href="https://somosdemas.com/lecturas/">Lecturas selectas</a><a href="https://somosdemas.com/podcast/">Podcast</a><a href="https://somosdemas.com/videos/">Video</a><a href="https://somosdemas.com/#sobre">Sobre DE+</a>
+        </nav>
+      </div>
+      <div class="pie-inferior">
+        <p>© 2026 DE+ · La ciencia en la ciudad es un proyecto de DE+ Lab</p>
+        <a href="#titulo">Volver arriba</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="marca.js" defer></script>
+  <script type="module" src="buscador.js"></script>
+</body>
+</html>

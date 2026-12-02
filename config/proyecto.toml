@@ -1,0 +1,42 @@
+# Configuración general de «La ciencia en la ciudad».
+# El cosechador se presenta ante cada portal con el sitio y el correo de contacto,
+# y no arranca si siguen con los valores de ejemplo.
+
+[proyecto]
+nombre = "La ciencia en la ciudad"
+version = "0.9.1"
+
+# Dirección pública del proyecto. Cuando el buscador tenga su dirección propia en DE+,
+# conviene ponerla aquí (por ejemplo, https://somosdemas.com/ciencia-en-la-ciudad/).
+sitio = "https://danypv.github.io/ciencia-en-la-ciudad/"
+
+# Correo al que un administrador de portal puede escribir si algo le molesta.
+# También aparece en la página de método, en «Pedir una inclusión o una corrección».
+contacto = "cienciaenlaciudad@somosdemas.com"
+
+# Quién responde por el buscador. Aparece en «Cómo citar este buscador».
+# Puede ser una persona («Apellido, Inicial.») o un grupo o entidad. Vacío: no se muestra autor.
+responsable = "Pérez Valencia, D."
+
+[cosecha]
+# Segundos de espera entre una petición y la siguiente al mismo portal.
+pausa_segundos = 2.0
+
+# Cuántas veces se reintenta una petición que falla por un problema pasajero.
+intentos = 3
+
+# Espera base antes de reintentar (se multiplica por el número de intento).
+espera_reintento_segundos = 10.0
+
+# Tiempo máximo de espera por respuesta.
+tiempo_espera_segundos = 60
+
+# Formato de metadatos. Dublin Core (oai_dc) lo ofrecen todos los OJS.
+formato = "oai_dc"
+
+# Dónde se guardan los registros cosechados y el estado de cada portal.
+carpeta_datos = "datos"
+
+[sitio]
+# Carpeta de la página de búsqueda. El índice se escribe en sitio/pagefind y sitio/datos.
+carpeta = "sitio"

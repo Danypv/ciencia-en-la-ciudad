@@ -1,0 +1,112 @@
+# Actualiza el buscador cada domingo en la noche (hora de Colombia) y lo publica en GitHub Pages.
+#
+# Qué hace, en orden:
+#   1. Trae de la rama «datos» lo cosechado hasta ahora (registros, estado de cada revista, OpenAlex).
+#   2. Cosecha lo nuevo de cada portal, completa con OpenAlex y reconstruye el índice
+#      (python -m cosechador.actualizar).
+#   3. Guarda lo cosechado otra vez en la rama «datos» (una sola versión, sin historial, para que el
+#      repositorio no crezca cada semana).
+#   4. Publica la página con el índice nuevo.
+# El informe de cada semana se ve en la pestaña Actions, en la página de cada ejecución, y queda
+# guardado en datos/informes/ de la rama «datos».
+#
+# Lo que hay que configurar una sola vez (README, «Actualización automática»):
+#   · Settings → Pages → Build and deployment → Source: «GitHub Actions».
+#   · Settings → Secrets and variables → Actions → New repository secret: OPENALEX_API_KEY.
+#   · La rama «datos» con la primera cosecha. Si no existe, la primera ejecución cosecha todo desde
+#     cero, lo que puede tardar varias horas.
+
+name: Actualización semanal
+
+on:
+  schedule:
+    # Lunes 04:17 UTC = domingo 11:17 p. m. en Colombia (UTC−5 todo el año).
+    # GitHub puede retrasar unos minutos las ejecuciones programadas.
+    - cron: "17 4 * * 1"
+  workflow_dispatch: {} # botón «Run workflow», para correrla a mano
+
+permissions:
+  contents: write # guardar lo cosechado en la rama «datos»
+  pages: write # publicar la página
+  id-token: write # lo exige la publicación en Pages
+  actions: write # mantener activa la programación (último paso)
+
+concurrency:
+  group: actualizacion-semanal
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - name: Traer el código
+        uses: actions/checkout@v6
+
+      - name: Traer lo cosechado hasta ahora (rama «datos»)
+        run: |
+          mkdir -p datos
+          if git ls-remote --exit-code --heads origin datos > /dev/null; then
+            git fetch --depth=1 origin datos
+            GIT_INDEX_FILE="$RUNNER_TEMP/indice-datos" git --work-tree=datos checkout FETCH_HEAD -- .
+            python herramientas/restaurar_cosecha.py datos
+            du -sh datos/registros
+          else
+            echo "::warning::No existe la rama «datos»: esta vez se cosecha todo desde cero (puede tardar varias horas)."
+          fi
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar Pagefind
+        run: python -m pip install -r requirements.txt
+
+      - name: Cosechar, completar con OpenAlex y reconstruir el índice
+        id: actualizar
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: python -m cosechador.actualizar
+
+      - name: Guardar lo cosechado en la rama «datos»
+        run: |
+          export GIT_INDEX_FILE="$RUNNER_TEMP/indice-datos-nuevo"
+          git --work-tree=datos add -A
+          arbol=$(git write-tree)
+          commit=$(git -c user.name="github-actions[bot]" \
+                       -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+                       commit-tree "$arbol" -m "Cosecha del $(TZ=America/Bogota date +%Y-%m-%d)")
+          git push --force origin "$commit:refs/heads/datos"
+
+      - name: Preparar la página
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: sitio
+          retention-days: 1
+
+      - name: Publicar la página
+        id: publicar
+        uses: actions/deploy-pages@v5
+
+      # GitHub apaga las tareas programadas de un repositorio público tras 60 días sin actividad en
+      # la rama principal. Volver a activarla en cada ejecución reinicia esa cuenta.
+      - name: Mantener activa la programación
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method PUT "repos/${{ github.repository }}/actions/workflows/actualizar.yml/enable"
+
+      # Si más de la mitad de los portales no respondió, la ejecución termina en rojo (después de
+      # publicar lo que sí se pudo) y GitHub avisa por correo al dueño del repositorio.
+      - name: Avisar si muchos portales no respondieron
+        if: steps.actualizar.outputs.alerta != ''
+        env:
+          ALERTA: ${{ steps.actualizar.outputs.alerta }}
+        run: |
+          echo "::error::$ALERTA"
+          exit 1

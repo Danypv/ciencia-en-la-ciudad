@@ -1,0 +1,204 @@
+# Portales OJS que cosecha «La ciencia en la ciudad».
+# Sale del inventario de revistas (hoja «La ciencia en la ciudad — Inventario de revistas»,
+# 27 nov 2026). Solo entran las revistas marcadas «Sí» en esa hoja.
+#
+# Campos de cada portal:
+#   id           nombre corto, sin espacios (se usa para archivos y para --solo)
+#   institucion  nombre que verá el público junto a cada resultado (no se usan logos)
+#   municipio    Medellín, Envigado, Caldas, Rionegro...
+#   oai          dirección OAI-PMH del portal completo
+#   alternativas otras direcciones OAI que se prueban si la primera no responde
+#   activo       false = no se cosecha (queda documentado por qué en «nota»)
+#   modo         "todo": todas las revistas del portal menos las de «excluir»
+#                "sets": solo las revistas de «sets» (portales con revistas de otras sedes)
+#   sets         rutas OJS de las revistas que se cosechan en modo "sets"
+#   excluir      rutas OJS que no se cosechan en modo "todo"
+#   nota         observaciones para quien mantenga el cosechador
+#
+# Fuera del piloto por decisión del proyecto: Institución Universitaria Pascual Bravo.
+# Sin portal de revistas identificado todavía: Colegio Mayor de Antioquia (incluido por decisión
+# del proyecto, nov 2026), Universidad Santo Tomás (sede Medellín) y CEIPA.
+
+[[portal]]
+id = "udea"
+institucion = "Universidad de Antioquia"
+municipio = "Medellín"
+oai = "https://revistas.udea.edu.co/index.php/index/oai"
+activo = true
+modo = "todo"
+excluir = ["ginecologia_y_obstetricia", "iner", "Trabajos de Grado Contaduría UdeA", "Fondo Editorial Biogénesis",
+           "Expomotricidad", "Agenda Cultural Alma Máter"]
+nota = "Prueba real del 28 nov 2026: responde, 60 revistas. Se incluye la Revista Facultad Nacional de Salud Pública (fnsp), excluida por error en el inventario. Excluidas por no ser revistas académicas (decisión del 28 nov 2026): trabajos de grado, colección de libros, memorias de evento y agenda cultural; también memorias de un curso y documentos de trabajo."
+
+[[portal]]
+id = "unal"
+institucion = "Universidad Nacional de Colombia, sede Medellín"
+municipio = "Medellín"
+oai = "https://revistas.unal.edu.co/index.php/index/oai"
+activo = true
+modo = "sets"
+sets = ["dyna", "refame", "hisysoc", "rbct", "rfc", "ede", "historelo", "forum", "estetica"]
+nota = "Portal nacional: solo revistas de la sede Medellín. Confirmadas de Medellín (30 nov 2026): Ensayos de Economía (ede), HiSTOReLo (historelo), Forum (forum) y Revista Colombiana de Pensamiento Estético e Historia del Arte (estetica), todas de la Facultad de Ciencias Humanas y Económicas. Gestión y Ambiente (gestion) no entra: la edita el IDEA de la sede Bogotá."
+
+[[portal]]
+id = "unal-fche"
+institucion = "Universidad Nacional de Colombia, sede Medellín"
+municipio = "Medellín"
+oai = "http://revistafche.medellin.unal.edu.co/ojs/index.php/index/oai"
+alternativas = ["https://revistafche.medellin.unal.edu.co/ojs/index.php/index/oai"]
+activo = true
+modo = "sets"
+sets = ["quiron", "intercambio", "ainkaa"]
+nota = "OJS aparte de la Facultad de Ciencias Humanas y Económicas. En la prueba del 30 nov 2026 no respondió en 25 s. Las revistas principales de la facultad (ede, historelo, forum, estetica, hisysoc) están en el portal nacional; verificar si este portal sigue activo."
+
+[[portal]]
+id = "upb"
+institucion = "Universidad Pontificia Bolivariana"
+municipio = "Medellín"
+oai = "https://revistas.upb.edu.co/index.php/index/oai"
+activo = true
+modo = "todo"
+excluir = []
+nota = "Prueba real del 28 nov 2026: responde, 13 revistas. Las cuatro rutas que se excluían (atribuidas a la UPB por OpenAlex) no existen en el portal."
+
+[[portal]]
+id = "eafit"
+institucion = "Universidad EAFIT"
+municipio = "Medellín"
+oai = "https://publicaciones.eafit.edu.co/index.php/index/oai"
+activo = true
+modo = "todo"
+excluir = ["cuadernos-investigacion"]
+nota = "Gobernar se publica en el portal de Binghamton University y no se cosecha aquí. Cuadernos de Investigación (informes técnicos) queda pendiente de revisar."
+
+[[portal]]
+id = "udem"
+institucion = "Universidad de Medellín"
+municipio = "Medellín"
+oai = "https://revistas.udem.edu.co/index.php/index/oai"
+activo = true
+modo = "todo"
+excluir = ["libros", "bppc"]
+nota = "«libros» no es una revista. «bppc» queda pendiente de revisar."
+
+[[portal]]
+id = "ces"
+institucion = "Universidad CES"
+municipio = "Medellín"
+oai = "https://revistas.ces.edu.co/index.php/index/oai"
+activo = true
+modo = "todo"
+excluir = []
+nota = "En la prueba del 27 nov 2026 el robots.txt impedía la lectura automática: el cosechador lo respeta y no entra hasta que lo permitan."
+
+[[portal]]
+id = "eia"
+institucion = "Universidad EIA"
+municipio = "Envigado"
+oai = "https://revistas.eia.edu.co/index.php/index/oai"
+activo = true
+modo = "todo"
+excluir = []
+nota = "Revista Ingeniería Biomédica es coeditada con la CES: el índice quita los duplicados por DOI."
+
+[[portal]]
+id = "itm"
+institucion = "Instituto Tecnológico Metropolitano"
+municipio = "Medellín"
+oai = "https://revistas.itm.edu.co/index.php/index/oai"
+activo = true
+modo = "todo"
+excluir = []
+nota = ""
+
+[[portal]]
+id = "unilasallista"
+institucion = "Unilasallista Corporación Universitaria"
+municipio = "Caldas"
+oai = "https://revistas.unilasallista.edu.co/index.php/index/oai"
+activo = true
+modo = "todo"
+excluir = []
+nota = "El portal tenía un filtro anti-bots (BunkerWeb) el 27 nov 2026: pedir que pongan al cosechador en su lista blanca."
+
+[[portal]]
+id = "unaula"
+institucion = "Universidad Autónoma Latinoamericana"
+municipio = "Medellín"
+oai = "https://publicaciones.unaula.edu.co/index.php/index/oai"
+activo = true
+modo = "todo"
+excluir = ["teu"]
+nota = "«teu» es un conjunto sin nombre ni descripción en el OAI del portal, con una sola sección «Artículos»: parece una revista de prueba o en construcción (30 nov 2026). Círculo de Humanidades (circulodehumanidades) entra por decisión del proyecto (30 nov 2026)."
+
+[[portal]]
+id = "elpoli"
+institucion = "Politécnico Colombiano Jaime Isaza Cadavid"
+municipio = "Medellín"
+oai = "https://revistas.elpoli.edu.co/index.php/index/oai"
+activo = true
+modo = "todo"
+excluir = []
+nota = ""
+
+[[portal]]
+id = "tdea"
+institucion = "Tecnológico de Antioquia"
+municipio = "Medellín"
+oai = "https://ojs.tdea.edu.co/index.php/index/oai"
+activo = true
+modo = "todo"
+excluir = []
+nota = ""
+
+[[portal]]
+id = "ucc"
+institucion = "Universidad Cooperativa de Colombia"
+municipio = "Medellín"
+oai = "https://revistas.ucc.edu.co/index.php/index/oai"
+activo = false
+modo = "sets"
+sets = []
+nota = "Portal nacional. Activar cuando se confirme qué revistas se editan en Medellín y ponerlas en «sets»."
+
+[[portal]]
+id = "usb"
+institucion = "Universidad de San Buenaventura, seccional Medellín"
+municipio = "Medellín"
+oai = "https://revistas.usb.edu.co/index.php/index/oai"
+activo = true
+modo = "sets"
+sets = ["IngUSBmed", "Agora", "IJPR"]
+nota = "Portal multicampus con filtro anti-bots. El Ágora USB (Agora) e International Journal of Psychological Research (IJPR, Facultad de Psicología) son de la seccional Medellín (confirmado el 30 nov 2026)."
+
+[[portal]]
+id = "iue"
+institucion = "Institución Universitaria de Envigado"
+municipio = "Envigado"
+oai = "https://revistas.iue.edu.co/index.php/index/oai"
+activo = true
+modo = "todo"
+excluir = []
+nota = "Katharsis es un archivo histórico (ya no recibe artículos)."
+
+[[portal]]
+id = "ucn"
+institucion = "Católica del Norte Fundación Universitaria"
+municipio = "Medellín"
+oai = "https://revistavirtual.ucn.edu.co/index.php/index/oai"
+alternativas = ["https://revistavirtual.ucn.edu.co/index.php/RevistaUCN/oai"]
+activo = true
+modo = "todo"
+excluir = []
+nota = "Incluida por decisión del proyecto (nov 2026). Institución virtual; su Revista Virtual Universidad Católica del Norte se edita en Medellín (edificio Coltejer). Sin probar todavía: el diagnóstico dirá si el portal responde y qué revistas tiene."
+
+[[portal]]
+id = "uco"
+institucion = "Universidad Católica de Oriente"
+municipio = "Rionegro"
+oai = "https://revistas.uco.edu.co/index/oai"
+alternativas = ["https://revistas.uco.edu.co/index.php/index/oai"]
+activo = true
+modo = "todo"
+excluir = []
+nota = "El portal usa direcciones sin index.php; por eso hay una dirección alternativa."

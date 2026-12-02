@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+*.tmp
+
+# Generados por construir_indice: se rehacen en cada publicación
+sitio/pagefind/
+sitio/datos/
+
+# Datos cosechados: dónde se guardan entre cosechas se decide en la fase de publicación
+datos/
+
+# Entorno aislado que crea herramientas/probar_en_mi_computador.py
+.venv/
+
+# Archivos locales y credenciales
+.DS_Store
+._*
+.env
+.env.*

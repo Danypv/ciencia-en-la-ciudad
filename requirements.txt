@@ -1,0 +1,3 @@
+# El cosechador solo usa la biblioteca estándar de Python (3.11 o posterior).
+# Pagefind se usa únicamente para construir el índice de búsqueda.
+pagefind[extended]>=1.6,<2

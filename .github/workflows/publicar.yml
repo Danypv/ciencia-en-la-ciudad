@@ -1,0 +1,85 @@
+name: Publicar buscador
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'sitio/**'
+      - 'cosechador/**'
+      - 'herramientas/restaurar_cosecha.py'
+      - 'config/**'
+      - 'requirements.txt'
+      - '.github/workflows/publicar.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar-buscador
+  cancel-in-progress: true
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Traer el código
+        uses: actions/checkout@v6
+      - name: Recuperar la cosecha guardada
+        run: |
+          mkdir -p datos
+          git fetch --depth=1 origin datos
+          GIT_INDEX_FILE="$RUNNER_TEMP/indice-datos" git --work-tree=datos checkout FETCH_HEAD -- .
+          if [ -f datos/importacion.json ]; then
+            anterior=$(git rev-parse FETCH_HEAD)
+            python herramientas/restaurar_cosecha.py datos
+            export GIT_INDEX_FILE="$RUNNER_TEMP/indice-datos-restaurados"
+            git --work-tree=datos add -A
+            arbol=$(git write-tree)
+            commit=$(git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit-tree "$arbol" -m "Conservar la cosecha original completa")
+            git push --force-with-lease="refs/heads/datos:$anterior" origin "$commit:refs/heads/datos"
+          fi
+          test -f datos/estado.json
+          du -sh datos/registros
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Instalar Pagefind
+        run: python -m pip install -r requirements.txt
+      - name: Construir el índice completo sin volver a cosechar
+        run: python -u -m cosechador.construir_indice
+      - name: Resumir la construcción
+        run: |
+          python - <<'PYTHON'
+          import json, os
+          from pathlib import Path
+          r = json.loads(Path('sitio/datos/resumen.json').read_text())
+          texto = (f"## Índice construido\n\n{r['publicaciones']:,} publicaciones de "
+                   f"{r['revistas']} revistas y {r['instituciones']} instituciones.\n")
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+              f.write(texto)
+          PYTHON
+      - name: Preparar la página
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: sitio
+          retention-days: 1
+
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.desplegar.outputs.page_url }}
+    steps:
+      - name: Comprobar la configuración de Pages
+        uses: actions/configure-pages@v5
+      - name: Publicar el buscador
+        id: desplegar
+        uses: actions/deploy-pages@v5
