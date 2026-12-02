@@ -20,9 +20,11 @@ ni manifiesto temporal. Las siguientes ejecuciones leen los archivos originales.
 El flujo `Publicar buscador` reconstruye el índice al cambiar el código en `main`.
 Usa los datos guardados, sin volver a consultar los portales ni OpenAlex. Conserva durante
 un día el artefacto necesario y lo despliega en Pages. En Settings → Pages → Source debe
-estar seleccionado GitHub Actions. La dirección configurada es
-`https://danypv.github.io/ciencia-en-la-ciudad/`; debe concordar con la dirección devuelta
-por GitHub. El botón de DE+Lab puede enlazar a ese sitio cuando esté publicado.
+estar seleccionado GitHub Actions. La dirección pública oficial es
+`https://somosdemas.com/lab/ciencia-en-la-ciudad/`. El repositorio principal de DE+
+integra el sitio completo y comprueba cada hora los cambios en código y cosecha.
+La tarjeta de DE+Lab enlaza a esa ruta. GitHub Pages del repositorio del buscador
+se conserva como respaldo técnico; no se usa como dirección pública de la marca.
 
 ## Actualización de los domingos
 
@@ -48,7 +50,7 @@ La construcción terminó con 67.233 publicaciones de 137 revistas y 14 instituc
 OpenAlex aporta datos a 11.313 de los 11.396 artículos con DOI. El paquete web generado
 ocupa 179.862.450 bytes y su artefacto temporal se conserva durante un día.
 
-La publicación inicial está completada en [La ciencia en la ciudad](https://danypv.github.io/ciencia-en-la-ciudad/).
+La publicación inicial está completada en [La ciencia en la ciudad](https://somosdemas.com/lab/ciencia-en-la-ciudad/).
 Se comprobó la búsqueda real de la frase «salud mental», que devolvió 444 publicaciones,
 y la generación de una referencia APA. La portada muestra el corpus completo de 67.233
 publicaciones de 137 revistas y 14 instituciones.
