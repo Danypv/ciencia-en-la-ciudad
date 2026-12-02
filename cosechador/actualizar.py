@@ -24,6 +24,7 @@ import re
 import sys
 from pathlib import Path
 
+from . import editorial
 from . import configuracion, cosechar, openalex
 from .almacen import Almacen
 from .construir_indice import construir
@@ -116,7 +117,7 @@ def main(argv: list[str] | None = None) -> int:
 
     # 3. Índice
     print("Construyendo el índice…", flush=True)
-    resumen = construir(datos, sitio, proyecto, portales=portales)
+    resumen = construir(datos, sitio, proyecto, portales=portales, reglas_editoriales=editorial.cargar(args.proyecto))
     print(f"  → {resumen['publicaciones']} publicaciones de {resumen['revistas']} revistas "
           f"y {resumen['instituciones']} instituciones.", flush=True)
 

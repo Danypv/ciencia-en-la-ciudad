@@ -445,11 +445,11 @@ def revistas_sin_publicaciones(estado: dict, cosechadas: list[dict], fichas: lis
 
 
 def construir(carpeta_datos: Path, carpeta_sitio: Path, proyecto: dict | None = None,
-              carpeta_indexacion: Path | None = None, ruta_subareas: Path | None = None, portales: list | None = None) -> dict:
+              carpeta_indexacion: Path | None = None, ruta_subareas: Path | None = None, portales: list | None = None, reglas_editoriales: dict | None = None) -> dict:
     descartes, motivos_openalex = Counter(), Counter()
     almacen = Almacen(carpeta_datos)
     cosechadas = almacen.todos()
-    reglas_editoriales = editorial.cargar() if portales is not None else {}
+    reglas_editoriales = reglas_editoriales or {}
     seleccionadas = editorial.seleccionar(cosechadas, portales, reglas_editoriales) if portales is not None else cosechadas
     fichas = publicables(seleccionadas, descartes)
     editorial.actualizar_textos(carpeta_sitio, reglas_editoriales)
@@ -540,7 +540,7 @@ def main(argv: list[str] | None = None) -> int:
     sitio = Path(proyecto.get("sitio", {}).get("carpeta", "sitio"))
     datos = datos if datos.is_absolute() else raiz / datos
     sitio = sitio if sitio.is_absolute() else raiz / sitio
-    resumen = construir(datos, sitio, proyecto, portales=portales)
+    resumen = construir(datos, sitio, proyecto, portales=portales, reglas_editoriales=editorial.cargar(args.proyecto))
     print(f"Índice listo: {resumen['publicaciones']} publicaciones de {resumen['revistas']} revistas "
           f"en {sitio / 'pagefind'}")
     if resumen["en_openalex"]:

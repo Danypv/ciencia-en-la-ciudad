@@ -27,9 +27,9 @@ def seleccionar(fichas, portales, reglas):
     return salida
 
 
-def cargar():
-    path=configuracion.RAIZ/'config/editorial.json'
-    return json.loads(path.read_text()) if path.exists() else {'withdraw_all':True}
+def cargar(ruta_proyecto=None):
+    path=Path(ruta_proyecto).parent/'editorial.json' if ruta_proyecto is not None else configuracion.RAIZ/'config/editorial.json'
+    return json.loads(path.read_text()) if path.exists() else ({} if ruta_proyecto is not None else {'withdraw_all':True})
 
 
 def actualizar_textos(sitio, reglas):
