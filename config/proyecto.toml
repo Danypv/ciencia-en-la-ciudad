@@ -6,9 +6,8 @@
 nombre = "La ciencia en la ciudad"
 version = "0.9.1"
 
-# Dirección pública del proyecto. Cuando el buscador tenga su dirección propia en DE+,
-# conviene ponerla aquí (por ejemplo, https://somosdemas.com/ciencia-en-la-ciudad/).
-sitio = "https://danypv.github.io/ciencia-en-la-ciudad/"
+# Dirección pública oficial dentro de DE+Lab.
+sitio = "https://somosdemas.com/lab/ciencia-en-la-ciudad/"
 
 # Correo al que un administrador de portal puede escribir si algo le molesta.
 # También aparece en la página de método, en «Pedir una inclusión o una corrección».
