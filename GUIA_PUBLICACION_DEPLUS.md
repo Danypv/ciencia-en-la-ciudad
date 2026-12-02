@@ -77,13 +77,13 @@ no basta con abrir `index.html` mediante doble clic.
 
 ## Editar «Sobre el buscador» desde Pages CMS
 
-Abre `Danypv/ciencia-en-la-ciudad` en Pages CMS y entra en **Buscador · Sobre el buscador**. El formulario permite cambiar el nombre de los enlaces, el título, la etiqueta, la introducción, la nota al pie y los apartados de la página. Los textos admiten formato sin escribir HTML.
+Abre `Danypv/somosdemas-borradores` en Pages CMS y entra en **Ciencia en la ciudad · Sobre el buscador**. El formulario permite cambiar el nombre de los enlaces, el título, la etiqueta, la introducción, la nota al pie y los apartados de la página. Los textos admiten formato sin escribir HTML.
 
 Cada apartado permite editar su subtítulo y texto, reordenarlo, ocultarlo o eliminarlo. El índice de navegación se construye con esos mismos subtítulos. Al retirar un apartado también se retiran los enlaces internos que apuntaban a él. Vaciar un texto lo elimina sin recuperar una versión anterior. Las cifras, la tabla de revistas, la versión y la referencia para citar el buscador siguen proviniendo de los datos automáticos; se pueden ocultar retirando su apartado. El correo de contacto se administra en la configuración general.
 
 Guarda los cambios para iniciar la construcción. La integración con somosdemas.com comprueba las novedades cada hora; la publicación y el buscador global se regeneran juntos. El cambio no es instantáneo. Se conservan la dirección oficial, el diseño y la recolección de los domingos a las 23:17 de Colombia.
 
-La fuente de estos textos es `config/sobre.json`. Los archivos en `plantillas/` contienen la estructura y los bloques automáticos. La construcción genera las páginas antes de indexarlas; no edites los textos en copias HTML por separado.
+La fuente editorial de estos textos es `content/settings/buscador-sobre.json` en el Pages de DE+. La publicación integrada la copia a `config/sobre.json` antes de construir. Los archivos en `plantillas/` contienen la estructura y los bloques automáticos. La construcción genera las páginas antes de indexarlas; no edites los textos en copias HTML por separado.
 
 ### Textos y presentación de «Revistas incluidas»
 

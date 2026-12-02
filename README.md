@@ -525,3 +525,9 @@ norma exigida, y hay detalles que conviene conocer:
 - **Licencia del proyecto.** La página de método la marca «por definir»: falta elegir la licencia
   del código y la de los conteos que produce.
 - **Dirección oficial.** `https://somosdemas.com/lab/ciencia-en-la-ciudad/`. La publicación integrada de DE+Lab conserva esa ruta y la dirección para citar. GitHub Pages del repositorio queda como respaldo técnico.
+
+### Editar «Sobre el buscador»
+
+La edición de los textos completos de Ciencia en la ciudad se realiza en el Pages CMS de `Danypv/somosdemas-borradores`, entrada **Ciencia en la ciudad · Sobre el buscador** (`buscador_sobre`). Incluye los 16 apartados y sus editores visuales, además de las opciones de presentación de la tabla de revistas. El archivo editorial es `content/settings/buscador-sobre.json`.
+
+El publicador copia esa fuente completa al repositorio principal `de-mas-aprender-con-proposito`. La construcción integrada la aplica antes de generar la página de método y el buscador global. Los vaciados y eliminaciones se publican sin recuperar textos del repositorio del colector. Las cifras y las filas de revistas siguen siendo automáticas; la recolección del domingo a las 23:17 de Colombia conserva su configuración. El archivo de textos del repositorio del colector solo es una base técnica para su construcción independiente, cuya dirección pública remite a DE+.
