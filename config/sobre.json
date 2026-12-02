@@ -108,7 +108,8 @@
       "enabled": true,
       "title": "Revistas incluidas",
       "body": "",
-      "continuation": ""
+      "continuation": "<p><a href=\"datos/revistas.json\">Descargar la lista en JSON</a> · <a href=\"datos/tendencias.json\">Conteos por año, área y procedencia</a></p>",
+      "automatic_enabled": true
     },
     {
       "id": "version",
@@ -117,5 +118,19 @@
       "body": "",
       "continuation": ""
     }
-  ]
+  ],
+  "journals": {
+    "show_summary": true,
+    "show_table": true,
+    "columns": {
+      "journal": "Revista",
+      "institution": "Institución",
+      "city": "Municipio",
+      "years": "Años",
+      "articles": "Artículos",
+      "doi": "Con DOI",
+      "publindex": "Publindex",
+      "scopus": "Scopus"
+    }
+  }
 }

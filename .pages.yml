@@ -54,17 +54,64 @@ content:
       label: Mostrar este apartado
       type: boolean
       default: true
+    - name: automatic_enabled
+      label: Mostrar el bloque de datos automáticos
+      type: boolean
+      default: true
+      description: Solo afecta a los apartados con cifras, tabla, cita o versión. No cambia la recolección.
     - name: title
       label: Subtítulo
       type: string
     - name: body
-      label: Texto principal
+      label: Texto editable antes de los datos automáticos
       type: rich-text
       options: *id001
     - name: continuation
-      label: Texto después del bloque automático (opcional)
+      label: Texto editable después de los datos (incluye enlaces)
       type: rich-text
       options: *id001
+  - name: journals
+    label: Revistas incluidas · Presentación de los datos
+    type: object
+    description: Los textos se editan en el apartado Revistas incluidas de la lista anterior. Estos controles solo cambian su presentación; la lista y las cifras siguen actualizándose.
+    fields:
+    - name: show_summary
+      label: Mostrar el resumen numérico automático
+      type: boolean
+      default: true
+      description: Puedes ocultarlo y escribir tu propia explicación en el texto editable del apartado.
+    - name: show_table
+      label: Mostrar la tabla automática de revistas
+      type: boolean
+      default: true
+    - name: columns
+      label: Encabezados de la tabla
+      type: object
+      fields:
+      - name: journal
+        label: Revista
+        type: string
+      - name: institution
+        label: Institución
+        type: string
+      - name: city
+        label: Municipio
+        type: string
+      - name: years
+        label: Años
+        type: string
+      - name: articles
+        label: Artículos
+        type: string
+      - name: doi
+        label: Con DOI
+        type: string
+      - name: publindex
+        label: Publindex
+        type: string
+      - name: scopus
+        label: Scopus
+        type: string
 - name: editorial
   label: Buscador · Textos y selección
   type: file

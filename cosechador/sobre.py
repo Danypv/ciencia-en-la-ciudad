@@ -60,7 +60,21 @@ def render(sitio, data=None):
             key=re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFKD',title).encode('ascii','ignore').decode().lower()).strip('-')
         if not key:continue
         if not re.fullmatch(r'[a-z][a-z0-9-]*',key) or key in seen:raise ValueError('Sobre el buscador: identificador de apartado inválido o repetido')
-        seen.add(key);before=limpiar(section.get('body'));after=limpiar(section.get('continuation'));dynamic=automatic.get(key,'')
+        seen.add(key);before=limpiar(section.get('body'));after=limpiar(section.get('continuation'));dynamic=automatic.get(key,'') if section.get('automatic_enabled',True) is not False else ''
+        if key=='revistas' and dynamic:
+            options=data.get('journals') or {}
+            if options.get('show_summary',True) is False:
+                dynamic=re.sub(r'<p id="revistas-resumen">[\s\S]*?</p>','',dynamic)
+            if options.get('show_table',True) is False:
+                dynamic=re.sub(r'<div class="tabla-desplazable"[\s\S]*?</div>','',dynamic)
+            columns=options.get('columns') or {}
+            keys=iter(['journal','institution','city','years','articles','doi','publindex','scopus'])
+            def column(match):
+                field=next(keys)
+                value=columns[field] if field in columns else match[2]
+                return match[1]+html.escape(str(value or ''))+'</th>'
+            dynamic=re.sub(r'(<th\b[^>]*>)([^<]*)</th>',column,dynamic)
+        dynamic=dynamic.strip()
         if not before and not after and not dynamic:continue
         sections.append(f'<section id="{key}">'+(f'<h2>{html.escape(title)}</h2>' if title else '')+before+dynamic+after+'</section>')
         if title:contents.append(f'<li><a href="#{key}">{html.escape(title)}</a></li>')

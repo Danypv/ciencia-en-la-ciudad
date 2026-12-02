@@ -84,3 +84,11 @@ Cada apartado permite editar su subtítulo y texto, reordenarlo, ocultarlo o eli
 Guarda los cambios para iniciar la construcción. La integración con somosdemas.com comprueba las novedades cada hora; la publicación y el buscador global se regeneran juntos. El cambio no es instantáneo. Se conservan la dirección oficial, el diseño y la recolección de los domingos a las 23:17 de Colombia.
 
 La fuente de estos textos es `config/sobre.json`. Los archivos en `plantillas/` contienen la estructura y los bloques automáticos. La construcción genera las páginas antes de indexarlas; no edites los textos en copias HTML por separado.
+
+### Textos y presentación de «Revistas incluidas»
+
+En **Apartados de la página**, abre **Revistas incluidas**. Puedes editar el subtítulo, escribir antes de la tabla y reeditar o borrar el texto posterior, incluidos los enlaces de descarga. Los enlaces existentes se muestran en el editor visual. Si vacías ese texto, no reaparecerá en la siguiente actualización.
+
+En **Revistas incluidas · Presentación de los datos** puedes cambiar los encabezados de las columnas y mostrar u ocultar el resumen numérico y la tabla por separado. Si prefieres una explicación propia, oculta el resumen numérico y escribe el texto en el apartado. La tabla seguirá actualizándose. El control **Mostrar el bloque de datos automáticos** permite ocultar el bloque completo de un apartado conservando sus textos.
+
+Estos controles afectan a la página de presentación. Para incluir o retirar revistas o artículos de la colección completa, usa **Buscador · Textos y selección**; esas reglas se aplican al índice, los filtros, los conteos y las descargas. Ocultar una tabla no retira sus revistas de la colección.
