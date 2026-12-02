@@ -6,14 +6,15 @@ revistas de la ciudad, cómo se reparte por año y por institución, y puede cit
 exportar las referencias con el rigor que pide un trabajo académico.
 
 **Estado: versión 0.9.1, con revisión gráfica DE+Lab.** Repositorio público de DE+Lab.
-La primera publicación web está en preparación. La primera cosecha
+El índice completo está validado en GitHub con 67.233 publicaciones de 137 revistas y
+14 instituciones. La publicación web está pendiente de habilitar GitHub Pages. La primera cosecha
 real (29 y 30 de noviembre de 2026, versión 0.4.4) reunió 57 296 registros de 12 instituciones;
 la 0.5 corrige lo que esa cosecha mostró, la 0.6 añade la búsqueda avanzada y la imagen de DE+ y
 la 0.7 marca las revistas que están en Publindex y en Scopus.
 
-La revisión visual se comprobó con una muestra de artículos reales y pasaron las 93 pruebas
-incluidas. La construcción del índice completo quedó pendiente de validar por un cierre
-forzado de Pagefind en este entorno. Ver `GUIA_PUBLICACION_DEPLUS.md`.
+La revisión visual se comprobó en escritorio y móvil. Pasaron las 93 pruebas incluidas
+y la ejecución de pruebas en GitHub. El índice completo se construyó en GitHub el
+1 de diciembre de 2026, hora de Colombia. Ver `GUIA_PUBLICACION_DEPLUS.md`.
 
 ## Repositorio y publicación
 

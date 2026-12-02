@@ -10,10 +10,10 @@ borrados, duplicados y material preliminar. Los textos completos permanecen en l
 
 ## Importación inicial
 
-El archivo de la UdeA se transfiere por fragmentos debido al límite de tamaño de la conexión.
-`herramientas/restaurar_cosecha.py` los une y verifica los 19 archivos originales con SHA-256.
-La primera ejecución de publicación guarda en la rama `datos` la cosecha completa,
-sin fragmentos ni manifiesto temporal. Las siguientes ejecuciones leen los archivos originales.
+La importación inicial transfirió el archivo de la UdeA por fragmentos debido al límite de
+tamaño de la conexión. `herramientas/restaurar_cosecha.py` ya los unió y verificó los 19
+archivos originales con SHA-256. La rama `datos` conserva la cosecha completa, sin fragmentos
+ni manifiesto temporal. Las siguientes ejecuciones leen los archivos originales.
 
 ## Primera publicación
 
@@ -40,10 +40,18 @@ la cosecha guardada en la rama `datos`.
 
 ## Validación
 
-En la entrega gráfica pasaron 73 pruebas de Python y 20 de JavaScript. Se comprobó la
-interfaz de escritorio y de móvil con una muestra real de 686 publicaciones. La muestra
-no sustituye la cosecha completa. Pagefind se cerró al escribir el índice completo en el
-entorno de revisión local; la primera ejecución en GitHub validará la construcción completa.
+En la entrega gráfica pasaron 73 pruebas de Python y 20 de JavaScript. Las pruebas también
+pasaron en GitHub. Se comprobó la interfaz de escritorio y móvil con una muestra real y
+se validó la construcción del índice completo en el ejecutor estándar de GitHub.
+
+La construcción terminó con 67.233 publicaciones de 137 revistas y 14 instituciones.
+OpenAlex aporta datos a 11.313 de los 11.396 artículos con DOI. El paquete web generado
+ocupa 179.862.450 bytes y su artefacto temporal se conserva durante un día.
+
+La publicación se detuvo por la configuración inicial de Pages. Para habilitarla, seleccionar
+GitHub Actions en Settings → Pages → Build and deployment → Source y volver a ejecutar
+el trabajo de publicación. No hace falta volver a cosechar ni reconstruir el índice
+mientras siga disponible el artefacto de esta ejecución.
 
 ## Visibilidad futura
 
