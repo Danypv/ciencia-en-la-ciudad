@@ -7,7 +7,7 @@ exportar las referencias con el rigor que pide un trabajo académico.
 
 **Estado: versión 0.9.1, con revisión gráfica DE+Lab.** Repositorio público de DE+Lab.
 El índice completo está validado en GitHub con 67.233 publicaciones de 137 revistas y
-14 instituciones. La publicación web está pendiente de habilitar GitHub Pages. La primera cosecha
+14 instituciones. El buscador está publicado en [La ciencia en la ciudad](https://danypv.github.io/ciencia-en-la-ciudad/). La primera cosecha
 real (29 y 30 de noviembre de 2026, versión 0.4.4) reunió 57 296 registros de 12 instituciones;
 la 0.5 corrige lo que esa cosecha mostró, la 0.6 añade la búsqueda avanzada y la imagen de DE+ y
 la 0.7 marca las revistas que están en Publindex y en Scopus.

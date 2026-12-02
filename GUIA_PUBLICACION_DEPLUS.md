@@ -48,10 +48,13 @@ La construcción terminó con 67.233 publicaciones de 137 revistas y 14 instituc
 OpenAlex aporta datos a 11.313 de los 11.396 artículos con DOI. El paquete web generado
 ocupa 179.862.450 bytes y su artefacto temporal se conserva durante un día.
 
-La publicación se detuvo por la configuración inicial de Pages. Para habilitarla, seleccionar
-GitHub Actions en Settings → Pages → Build and deployment → Source y volver a ejecutar
-el trabajo de publicación. No hace falta volver a cosechar ni reconstruir el índice
-mientras siga disponible el artefacto de esta ejecución.
+La publicación inicial está completada en [La ciencia en la ciudad](https://danypv.github.io/ciencia-en-la-ciudad/).
+Se comprobó la búsqueda real de la frase «salud mental», que devolvió 444 publicaciones,
+y la generación de una referencia APA. La portada muestra el corpus completo de 67.233
+publicaciones de 137 revistas y 14 instituciones.
+
+El origen de Pages está configurado en GitHub Actions. El flujo de los domingos conserva
+su programación de las 11:17 p. m., hora de Colombia.
 
 ## Visibilidad futura
 
