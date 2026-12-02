@@ -2,6 +2,7 @@
 // a partir de los archivos que escribe construir_indice (datos/resumen.json y datos/revistas.json).
 
 const $ = (id) => document.getElementById(id);
+function poner(id, texto) { const nodo = $(id); if (nodo) nodo.textContent = texto; }
 const numero = (n) => new Intl.NumberFormat("es-CO").format(n);
 const porcentaje = (parte, total) => (total ? `${Math.round((parte / total) * 100)} %` : "—");
 
@@ -20,36 +21,39 @@ function citaDelBuscador(resumen) {
 }
 
 function llenarResumen(resumen) {
-  $("cifras").textContent =
+  poner("cifras",
     `${numero(resumen.publicaciones)} publicaciones de ${numero(resumen.revistas)} revistas ` +
-    `de ${numero(resumen.instituciones)} instituciones · actualizado el ${resumen.actualizado}`;
-  if (resumen.sitio) $("cita-buscador").textContent = citaDelBuscador(resumen);
+    `de ${numero(resumen.instituciones)} instituciones · actualizado el ${resumen.actualizado}`);
+  if (resumen.sitio) poner("cita-buscador", citaDelBuscador(resumen));
   if (resumen.contacto) {
     const enlace = Object.assign(document.createElement("a"), {
       href: `mailto:${resumen.contacto}`, textContent: resumen.contacto,
     });
-    $("contacto").replaceChildren("a ", enlace);
+    if ($("contacto")?.tagName === "A") {
+      $("contacto").href = `mailto:${resumen.contacto}`;
+      $("contacto").textContent = resumen.contacto;
+    } else if ($("contacto")) $("contacto").replaceChildren("a ", enlace);
   }
-  $("v-version").textContent = resumen.version || "—";
-  $("v-actualizado").textContent = resumen.actualizado || "—";
-  $("v-responsable").textContent = resumen.responsable || "—";
-  $("v-openalex").textContent = resumen.en_openalex
+  poner("v-version", resumen.version || "—");
+  poner("v-actualizado", resumen.actualizado || "—");
+  poner("v-responsable", resumen.responsable || "—");
+  poner("v-openalex", resumen.en_openalex
     ? `${numero(resumen.en_openalex)} de ${numero(resumen.con_doi)} artículos con DOI ` +
       `(${porcentaje(resumen.en_openalex, resumen.publicaciones)} del total), consulta del ${resumen.openalex_consultado}`
-    : "Todavía no se han consultado.";
+    : "Todavía no se han consultado.");
 }
 
 function llenarRevistas(revistas, resumen) {
   const instituciones = new Set(revistas.map((r) => r.institucion));
   const conDoi = revistas.reduce((s, r) => s + (r.con_doi || 0), 0);
   const total = revistas.reduce((s, r) => s + r.registros, 0);
-  $("revistas-resumen").textContent =
+  poner("revistas-resumen",
     `${numero(revistas.length)} revistas de ${numero(instituciones.size)} instituciones, con ${numero(total)} artículos. ` +
     `El ${porcentaje(conDoi, total)} tiene DOI.` +
     (resumen?.indexacion?.publindex
       ? ` ${numero(resumen.revistas_en_publindex)} están en Publindex (${resumen.indexacion.publindex.replace(/^.*?:\s*/, "")})` +
         ` y ${numero(resumen.revistas_en_scopus)} en Scopus (SJR ${resumen.indexacion.scopus_edicion}).`
-      : "");
+      : ""));
 
   const ordenadas = [...revistas].sort((a, b) =>
     a.institucion.localeCompare(b.institucion, "es") || a.revista.localeCompare(b.revista, "es"));
@@ -66,18 +70,18 @@ function llenarRevistas(revistas, resumen) {
     }
     return tr;
   });
-  $("tabla-revistas").tBodies[0].replaceChildren(...filas);
-  $("tabla-revistas").hidden = false;
+  if ($("tabla-revistas")) $("tabla-revistas").tBodies[0].replaceChildren(...filas);
+  if ($("tabla-revistas")) $("tabla-revistas").hidden = false;
 }
 
 /** Las listas de indexación con que se construyó el índice, en la sección «Revistas en Publindex y en Scopus». */
 function llenarIndexacion(resumen) {
   const ix = resumen.indexacion || {};
   if (ix.publindex) {
-    $("fuente-publindex").textContent =
-      `El listado de revistas indexadas y reconocidas de la ${ix.publindex.replace(/^.*?:\s*/, "")}, que publica Minciencias`;
+    poner("fuente-publindex",
+      `El listado de revistas indexadas y reconocidas de la ${ix.publindex.replace(/^.*?:\s*/, "")}, que publica Minciencias`);
   }
-  if (ix.scopus) $("fuente-scopus").textContent = ix.scopus;
+  if (ix.scopus) poner("fuente-scopus", ix.scopus);
 }
 
 async function iniciar() {

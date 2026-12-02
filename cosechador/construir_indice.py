@@ -31,6 +31,7 @@ from pathlib import Path
 
 from . import configuracion
 from . import editorial
+from . import sobre
 from .almacen import Almacen
 from . import indexacion as indexacion_revistas
 from . import subareas as subareas_mod
@@ -452,6 +453,7 @@ def construir(carpeta_datos: Path, carpeta_sitio: Path, proyecto: dict | None = 
     reglas_editoriales = reglas_editoriales or {}
     seleccionadas = editorial.seleccionar(cosechadas, portales, reglas_editoriales) if portales is not None else cosechadas
     fichas = publicables(seleccionadas, descartes)
+    sobre.render(carpeta_sitio)
     editorial.actualizar_textos(carpeta_sitio, reglas_editoriales)
     vacias = revistas_sin_publicaciones({} if portales is not None else almacen.estado(), seleccionadas, fichas)
     openalex = datos_openalex(carpeta_datos, fichas, motivos_openalex)

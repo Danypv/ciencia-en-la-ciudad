@@ -1,4 +1,70 @@
 content:
+- name: sobre
+  label: Buscador · Sobre el buscador
+  type: file
+  path: config/sobre.json
+  format: json
+  fields:
+  - name: navigation_label
+    label: Nombre de los enlaces
+    type: string
+    description: Se usa en el menú superior, la presentación y el pie. Vacío retira
+      esos enlaces.
+  - name: title
+    label: Título de la página
+    type: text
+    description: Un salto de línea destaca la segunda parte en amarillo. También actualiza
+      el título del navegador.
+  - name: eyebrow
+    label: Etiqueta sobre el título
+    type: string
+  - name: intro
+    label: Introducción
+    type: text
+    description: Se comparte con la descripción que utilizan los buscadores.
+  - name: footer_note
+    label: Texto informativo al pie del buscador
+    type: rich-text
+    options: &id001
+      format: html
+      switcher: false
+      media: false
+      html:
+        keep:
+        - dl
+        - div
+        - details
+        - summary
+  - name: sections
+    label: Apartados de la página
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.title}'
+    description: Puedes editar, reordenar, ocultar o eliminar apartados. Las cifras,
+      la tabla de revistas y la referencia del buscador son automáticas. El correo
+      de contacto se toma de la configuración general.
+    fields:
+    - name: id
+      label: Identificador interno
+      type: string
+      hidden: true
+    - name: enabled
+      label: Mostrar este apartado
+      type: boolean
+      default: true
+    - name: title
+      label: Subtítulo
+      type: string
+    - name: body
+      label: Texto principal
+      type: rich-text
+      options: *id001
+    - name: continuation
+      label: Texto después del bloque automático (opcional)
+      type: rich-text
+      options: *id001
 - name: editorial
   label: Buscador · Textos y selección
   type: file

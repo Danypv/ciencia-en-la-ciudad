@@ -8,6 +8,7 @@ on:
       - 'cosechador/**'
       - 'herramientas/restaurar_cosecha.py'
       - 'config/**'
+      - 'plantillas/**'
       - 'requirements.txt'
       - '.github/workflows/publicar.yml'
   workflow_dispatch:

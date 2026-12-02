@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <script>if(location.hostname.endsWith("github.io")) location.replace("https://somosdemas.com/lab/ciencia-en-la-ciudad/metodo.html"+location.search+location.hash);</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@@DOCUMENT_TITLE@@</title>
+  <meta name="description" content="@@DESCRIPTION@@">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="marca/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="marca/icono-180.png">
+  <link rel="preload" as="font" type="font/woff2" href="fuentes/montserrat-extrabold.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fuentes/roboto-regular.woff2" crossorigin>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body class="pagina-metodo">
+  <a class="salto" href="#contenido">Ir al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor navegacion">
+      <a class="marca" href="https://somosdemas.com/lab/" aria-label="DE+Lab, ir al laboratorio">
+        <img src="marca/isotipo-blanco-amarillo.svg" alt="DE+" width="62" height="49">
+        <span class="laboratorio">Lab</span>
+      </a>
+      <button class="boton-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+        <span class="barra"></span><span class="barra"></span><span class="barra"></span>
+      </button>
+      <nav class="menu" id="menu-principal" aria-label="Navegación principal">
+        <a href="./">Buscador</a>
+        <a href="metodo.html" aria-current="page">Sobre el buscador</a>
+        <a href="metodo.html#revistas">Revistas</a>
+        <a href="https://somosdemas.com/lab/">Volver a DE+Lab</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="introduccion" aria-labelledby="titulo">
+    <div class="contenedor introduccion-interior">
+      <div>
+        <p class="volver"><a href="./">Volver al buscador</a></p>
+        @@EYEBROW@@
+        @@TITLE@@
+      </div>
+      <div>
+        @@INTRO@@
+        <p class="cifras" id="cifras" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <main class="contenedor texto" id="contenido">
+@@CONTENTS@@
+@@SECTIONS@@
+  </main>
+
+  <footer class="pie-pagina">
+    <div class="contenedor">
+      <div class="pie-superior">
+        <a class="pie-marca" href="https://somosdemas.com/"><img src="marca/logo-blanco-amarillo.svg" alt="DE+ · Aprender con propósito" width="150" height="118"></a>
+        <nav class="pie-nav" aria-label="Navegación al pie">
+          <a href="./">Buscador</a><a href="https://somosdemas.com/blog/">Blog</a><a href="https://somosdemas.com/ensayos/">Ensayos</a><a href="https://somosdemas.com/lecturas/">Lecturas selectas</a><a href="https://somosdemas.com/#sobre">Sobre DE+</a>
+        </nav>
+      </div>
+      <div class="pie-inferior">
+        <p>© 2026 DE+ · La ciencia en la ciudad es un proyecto de DE+ Lab</p>
+        <a href="#titulo">Volver arriba</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="marca.js" defer></script>
+  <script type="module" src="metodo.js"></script>
+</body>
+</html>
