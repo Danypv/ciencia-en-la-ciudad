@@ -23,3 +23,6 @@ class Editorial(unittest.TestCase):
    root=Path(d); result=construir(root/'datos',root/'sitio',portales=[])
    self.assertEqual(result['publicaciones'],0)
    self.assertTrue((root/'sitio/pagefind/pagefind.js').exists())
+
+ def test_campos_vaciados_en_el_editor(self):
+  self.assertEqual(seleccionar([],[],{'exclude_portals':None,'exclude_journals':None,'exclude_articles':None,'articles':None}),[])
