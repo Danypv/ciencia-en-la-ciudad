@@ -21,3 +21,11 @@ Fuentes: https://hecaa.mineducacion.gov.co/consultaspublicas/ies ; https://tdea.
 | Santo Tomás Medellín | Pendiente evidencia editorial local |
 
 Contrastar con fuentes.toml para las IES ya configuradas. Ausencia de revista identificada no significa inexistencia. No contar portales configurados como cosechados.
+
+## Revisión documental adicional
+
+- Débora Arango: Estesis, OJS confirmado por https://www.editorial.deboraarango.edu.co/ ; configurada, OAI pendiente.
+- CEIPA: RPE y Lupa Empresarial confirmadas por https://ceipa.edu.co/investigaciones/fondo-editorial-ceipa/ ; localizar OAI.
+- Bellas Artes Medellín: Progresivo, ISSN 2256-4160, https://progresivo.bellasartesmed.edu.co/ ; OJS no confirmado.
+- UNIMINUTO: portal OJS nacional https://www.uniminuto.edu/medios-educativos/portal-de-revistas-academicas ; no activar sin evidencia de sede editora local.
+- Salazar y Herrera, María Cano, Visión de las Américas, Marco Fidel Suárez, Colegiatura y Americana: revisión inconclusa; no inferir inexistencia de revistas.
