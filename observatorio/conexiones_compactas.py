@@ -1,0 +1,35 @@
+"""Formato experimental fragmentado, sin dependencia del DOI."""
+import json
+from pathlib import Path
+from observatorio.conectado import Conectado
+from observatorio.precalcular import identificador
+
+def generar_compacto(fichas,destino,version,limite_documentos=100,umbral=0.15):
+    destino=Path(destino)
+    destino.mkdir(parents=True,exist_ok=True)
+    motor=Conectado(fichas)
+    claves=sorted(motor.fichas)
+    ids={k:identificador(k) for k in claves}
+    catalogo={}
+    redes={}
+    elegidas=claves if limite_documentos is None else claves[:limite_documentos]
+    def registrar(k):
+        i=ids[k]
+        f=motor.fichas[k]
+        catalogo.setdefault(i[:2],{})[i]={campo:f.get(campo) for campo in ("titulo","anio","revista","institucion","url","autores")}
+    for k in elegidas:
+        i=ids[k]
+        relaciones=motor.relacionados(k,umbral=umbral)
+        if not relaciones: continue
+        registrar(k)
+        for r in relaciones: registrar(r["id"])
+        redes.setdefault(i[:2],{})[i]=[[ids[r["id"]],r["similitud"],r["terminos_compartidos"]] for r in relaciones]
+    def guardar(ruta,d):
+        ruta.parent.mkdir(parents=True,exist_ok=True)
+        ruta.write_text(json.dumps(d,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
+    for tipo,grupos in (("catalogo",catalogo),("redes",redes)):
+        for prefijo,d in grupos.items():
+            guardar(destino/tipo/(prefijo+".json"),{"version_documental":version,"datos":d})
+    informe={"esquema":1,"version_documental":version,"metodo":"tfidf-coseno-v1","umbral":umbral,"maximo":15,"universo":len(claves),"evaluadas":len(elegidas),"con_conexiones":sum(map(len,redes.values())),"completo":len(elegidas)==len(claves),"fragmentos_redes":sorted(redes),"fragmentos_catalogo":sorted(catalogo),"bytes":sum(p.stat().st_size for p in destino.rglob("*.json") if p.name!="manifest.json")}
+    guardar(destino/"manifest.json",informe)
+    return informe
