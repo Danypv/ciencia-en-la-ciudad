@@ -1,0 +1,17 @@
+.obs {padding-block: 36px 64px}
+.obs-volver {color:white;text-decoration:none;font-weight:500}
+.obs-volver:hover {color:var(--amarillo)}
+.obs label {display:block;font-weight:500}
+.obs select {max-width:100%;width:100%;font:inherit;padding:12px;border:1px solid var(--linea);border-radius:12px;background:white;color:black}
+.obs-cifras {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0}
+.obs-cifras div {border:1px solid var(--linea);border-radius:16px;padding:20px}
+.obs-cifras strong {display:block;font-family:var(--marca);font-size:clamp(1.4rem,3vw,2.4rem);line-height:1.2}
+.obs-cifras span,.obs-nota {color:var(--gris);font-size:.95rem}
+.obs-serie {display:grid;gap:6px;margin:24px 0}
+.obs-fila {display:grid;grid-template-columns:3.5rem minmax(0,1fr) 4rem;gap:10px;align-items:center;text-decoration:none;padding:5px 0}
+.obs-fila:hover {text-decoration:underline}
+.obs-pista {background:var(--hueso);height:16px;border-radius:3px}
+.obs-barra {display:block;background:var(--amarillo);height:100%;border-radius:3px}
+.obs table {width:100%;border-collapse:collapse}
+.obs th,.obs td {text-align:left;padding:8px;border-bottom:1px solid var(--linea)}
+@media(max-width:600px){.obs-cifras{grid-template-columns:1fr;gap:8px}.obs-cifras div{padding:14px}}
