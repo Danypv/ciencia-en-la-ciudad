@@ -1,0 +1,44 @@
+name: Cosecha experimental
+on:
+  push:
+    branches: [observatorio-v2]
+    paths: ['.github/workflows/cosecha-experimental.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cosecha:
+    if: github.ref == 'refs/heads/observatorio-v2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s pruebas -t .
+      - name: Cosechar fuentes independientemente
+        run: |
+          mkdir -p informe-experimental
+          for portal in unac ucc amigo remington colmayor escolme iudigital debora; do
+            echo "=== $portal ==="
+            timeout 300 python -m cosechador.cosechar --completo --solo "$portal" > "informe-experimental/$portal.log" 2>&1
+            codigo=$?
+            echo "$portal: salida $codigo" >> informe-experimental/ejecuciones.txt
+          done
+        shell: bash {0}
+      - name: Auditar registros recuperados
+        if: always()
+        run: |
+          if compgen -G 'datos/registros/*.gz' > /dev/null; then
+            python -m observatorio.auditoria --datos datos --salida informe-experimental/auditoria
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cosecha-experimental-informe
+          path: informe-experimental/
+          retention-days: 3
