@@ -1,0 +1,31 @@
+name: Demostración Conocimiento conectado
+on:
+  push:
+    branches: [observatorio-v2]
+    paths: ['.github/workflows/demo-conectado.yml','observatorio/demo_conectado.py','sitio/conectado.*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  demo:
+    if: github.ref == 'refs/heads/observatorio-v2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/checkout@v6
+        with:
+          ref: datos
+          path: corpus-demo
+      - run: node --check sitio/conectado.js
+      - run: python -m observatorio.demo_conectado --datos corpus-demo --salida demo --version "$(git -C corpus-demo rev-parse HEAD)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demo-conectado
+          path: demo/
+          retention-days: 3
+          if-no-files-found: error
