@@ -7,7 +7,7 @@ from observatorio.conectado import Conectado
 def identificador(clave):
     return hashlib.sha256(clave.encode("utf-8")).hexdigest()
 
-def generar(fichas, destino, version, limite_documentos=100, limite=20):
+def generar(fichas, destino, version, limite_documentos=100, limite=15):
     destino=Path(destino)
     destino.mkdir(parents=True,exist_ok=True)
     motor=Conectado(fichas)
