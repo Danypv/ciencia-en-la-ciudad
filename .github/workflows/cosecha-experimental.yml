@@ -40,6 +40,17 @@ jobs:
           else
             echo "No se recuperaron archivos de registros" | tee -a "$GITHUB_STEP_SUMMARY"
           fi
+      - uses: actions/checkout@v6
+        with:
+          ref: datos
+          path: corpus-base
+          persist-credentials: false
+      - name: Comparar con corpus de referencia
+        run: |
+          if compgen -G 'datos/registros/*.gz' > /dev/null; then
+            python -m observatorio.integracion --base corpus-base --experimental datos --salida informe-experimental/integracion.json
+            git -C corpus-base rev-parse HEAD > informe-experimental/revision-base.txt
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
