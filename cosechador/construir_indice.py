@@ -550,6 +550,24 @@ def construir(carpeta_datos: Path, carpeta_sitio: Path, proyecto: dict | None = 
     escribir("tendencias.json", tendencias(fichas, openalex, areas))
     from observatorio.validar import validar
     escribir("estado-observatorio.json", validar(datos))
+    # Activación explícita mientras se valida el coste del cálculo completo.
+    import os
+    if os.environ.get("DEMAS_CONEXIONES_COMPLETAS") == "1":
+        from observatorio.conexiones_compactas import generar_compacto
+        from observatorio.validar_conexiones import validar as validar_redes
+        destino = datos / "conexiones"
+        temporal = datos / "conexiones-temporal"
+        shutil.rmtree(destino, ignore_errors=True)
+        shutil.rmtree(temporal, ignore_errors=True)
+        try:
+            generar_compacto(fichas, temporal, version["version_sha256"], limite_documentos=None)
+            validar_redes(temporal)
+            temporal.rename(destino)
+        except Exception as exc:
+            shutil.rmtree(temporal, ignore_errors=True)
+            print(f"Conexiones no disponibles para esta versión: {exc}")
+    else:
+        shutil.rmtree(datos / "conexiones", ignore_errors=True)
     return resumen
 
 
