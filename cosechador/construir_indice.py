@@ -547,6 +547,8 @@ def construir(carpeta_datos: Path, carpeta_sitio: Path, proyecto: dict | None = 
     escribir("resumen.json", resumen)
     escribir("revistas.json", lista_revistas)
     escribir("tendencias.json", tendencias(fichas, openalex, areas))
+    from observatorio.validar import validar
+    escribir("estado-observatorio.json", validar(datos))
     return resumen
 
 
