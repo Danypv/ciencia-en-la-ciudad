@@ -245,7 +245,7 @@ async function buscar(conPausa = false) {
   }
   if (busqueda === null || turno !== estado.turno) return; // la superó una búsqueda más reciente
 
-  Object.assign(estado, { busqueda, mostrados: 0, consulta, filtros, orden });
+  Object.assign(estado, { busqueda, mostrados: 0, consulta, filtros, orden, fechaConsulta: new Date().toISOString(), direccionConsulta: location.href });
   $("resultados").replaceChildren();
   mostrarPanorama(busqueda);
   await mostrarMas();
@@ -672,17 +672,24 @@ function registroDeBusqueda() {
     `${resumen.nombre || "La ciencia en la ciudad"} — registro de búsqueda`,
     `Base de datos: ${resumen.nombre || "La ciencia en la ciudad"}${resumen.version ? `, versión ${resumen.version}` : ""}${resumen.sitio ? ` (${resumen.sitio})` : ""}`,
     `Cobertura: ${resumen.publicaciones ?? "?"} publicaciones de ${resumen.revistas ?? "?"} revistas; índice actualizado el ${resumen.actualizado ?? "?"}`,
-    `Fecha y hora de la búsqueda: ${new Date().toLocaleString("es-CO")}`,
+    `Fecha y hora de la búsqueda (UTC): ${estado.fechaConsulta || "no registrada"}`,
+    `Fecha de exportación (UTC): ${new Date().toISOString()}`,
+    `Versión documental: ${resumen.version_documental?.version_sha256 || "no disponible"}`,
+    `Huella del índice: ${resumen.version_documental?.indice_sha256 || "no disponible"}`,
+    `Huella de facetas: ${resumen.version_documental?.facetas_sha256 || "no disponible"}`,
     `Búsqueda: ${estado.consulta ? `"${estado.consulta}"` : "(sin texto, solo filtros)"}`,
     ...(estado.busqueda.avanzada ? [`Interpretada como: ${estado.busqueda.interpretacion} (operadores de búsqueda avanzada)`] : []),
     `Campos: título, resumen y palabras clave (en todos los idiomas publicados), autores, revista e institución`,
     `Filtros: ${descripcionBusqueda()}`,
-    `Orden: ${$("orden").selectedOptions[0].textContent}`,
+    `Orden: ${estado.orden}`,
+    `Filtros efectivos (JSON): ${JSON.stringify(estado.filtros)}`,
     `Resultados: ${estado.busqueda.results.length}`,
     ...(resumen.indexacion?.publindex || resumen.indexacion?.scopus
       ? [`Indexación de las revistas: ${[resumen.indexacion.publindex, resumen.indexacion.scopus].filter(Boolean).join("; ")}`] : []),
     ...(resumen.en_openalex ? [`Datos de OpenAlex: ${resumen.en_openalex} de ${resumen.publicaciones} publicaciones del índice (consulta hasta ${resumen.openalex_consultado || "?"})`] : []),
-    `Dirección para repetirla: ${location.href}`,
+    `Dirección para repetirla: ${estado.direccionConsulta || location.href}`,
+    "La dirección repite la consulta sobre el índice disponible; no recupera una versión histórica.",
+    `Límite de exportación bibliográfica: ${MAX_EXPORTAR} registros por operación.`,
     "",
   ].join("\r\n");
 }
