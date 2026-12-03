@@ -739,7 +739,7 @@ async function activarConexiones(contenedor) {
   const m=await datosConexiones("manifest.json");
   if(!m || !m.completo || !Array.isArray(m.fragmentos_redes))return;
   const resumen=await fetch("./datos/resumen.json").then(r=>r.ok?r.json():null).catch(()=>null);
-  if(!resumen || !resumen.version || !resumen.version.version_sha256 || m.version_documental!==resumen.version.version_sha256)return;
+  if(!resumen || !resumen.version_documental || !resumen.version_documental.version_sha256 || m.version_documental!==resumen.version_documental.version_sha256)return;
   await Promise.all(enlaces.map(async a=>{
     const id=a.dataset.conexion,p=id.slice(0,2);
     if(!m.fragmentos_redes.includes(p))return;
