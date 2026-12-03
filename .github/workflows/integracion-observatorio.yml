@@ -1,0 +1,35 @@
+name: Integración del observatorio
+on:
+  push:
+    branches: [observatorio-v2]
+    paths: ['.github/workflows/integracion-observatorio.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integrar:
+    if: github.ref == 'refs/heads/observatorio-v2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/checkout@v6
+        with:
+          ref: datos
+          path: datos
+      - run: python herramientas/restaurar_cosecha.py datos
+      - run: python -m unittest discover -s pruebas -t .
+      - run: node --test
+      - run: python -m cosechador.construir_indice
+      - run: cat sitio/datos/estado-observatorio.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: informe-integracion
+          path: |
+            sitio/datos/estado-observatorio.json
+            sitio/datos/resumen.json
+          retention-days: 3
