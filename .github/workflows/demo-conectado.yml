@@ -2,7 +2,7 @@ name: Demostración Conocimiento conectado
 on:
   push:
     branches: [observatorio-v2]
-    paths: ['.github/workflows/demo-conectado.yml','observatorio/demo_conectado.py','sitio/conectado.*']
+    paths: ['.github/workflows/demo-conectado.yml','observatorio/demo_conectado.py','sitio/conectado.*','observatorio/prueba_navegador.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,6 +24,15 @@ jobs:
       - run: node --check sitio/conectado.js
       - run: python -m observatorio.demo_conectado --datos corpus-demo --salida demo --version "$(git -C corpus-demo rev-parse HEAD)"
       - run: python -m observatorio.validar_conexiones demo/datos/conexiones
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m observatorio.prueba_navegador
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas-conectado
+          path: capturas/
+          retention-days: 3
       - uses: actions/upload-artifact@v4
         with:
           name: demo-conectado
