@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trayectorias editoriales · Ciencia en la ciudad</title><link rel="stylesheet" href="estilo.css"><link rel="stylesheet" href="observatorio.css"><link rel="icon" href="marca/favicon.svg" type="image/svg+xml"></head>
+<body><a class="salto" href="#comparar">Ir al comparador</a>
+<header class="cabecera"><div class="contenedor navegacion"><a class="marca" href="https://somosdemas.com/lab/"><img src="marca/isotipo-blanco-amarillo.svg" alt="DE+" width="62" height="49"><span class="laboratorio">Lab</span></a><a class="obs-volver" href="observatorio.html">Explorar el conocimiento</a></div></header>
+<section class="introduccion"><div class="contenedor introduccion-interior"><div><p class="etiqueta">Ciencia en la ciudad · Observatorio</p><h1>Trayectorias <span>editoriales</span></h1></div><p class="bajada">Conoce las revistas y publicaciones recuperadas de cada institución editora.</p></div></section>
+<main class="contenedor obs" id="comparar"><p id="estado" role="status">Cargando datos…</p><section id="panel" hidden>
+<div class="obs-comparacion"><div><label for="a">Primera institución</label><select id="a"><option value="">Seleccionar</option></select></div><div><label for="b">Segunda institución</label><select id="b"><option value="">Seleccionar</option></select></div></div>
+<div id="perfiles" class="obs-comparacion" aria-live="polite"></div>
+<h2>Publicaciones por año</h2><p>Escala común para las instituciones seleccionadas. Selecciona una cifra para consultar los documentos.</p><div id="series"></div>
+<p class="obs-nota">Los datos representan revistas del corpus editorial observado, no la producción científica total ni la calidad de una institución. Un año sin registros recuperados no equivale a ausencia de actividad. Se incluyen publicaciones con y sin DOI.</p><p id="version" class="obs-nota"></p><a href="./">Volver al buscador</a></section></main><script type="module" src="comparar.js"></script></body></html>
