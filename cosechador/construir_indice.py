@@ -526,6 +526,14 @@ def construir(carpeta_datos: Path, carpeta_sitio: Path, proyecto: dict | None = 
     }
     escribir = lambda nombre, contenido: (datos / nombre).write_text(
         json.dumps(contenido, ensure_ascii=False, indent=1), encoding="utf-8")
+    from observatorio.versionado import versionar, huella
+    version = versionar(fichas, openalex, portales or [], reglas_editoriales)
+    version["facetas_sha256"] = hashlib.sha256((datos / "facetas.json").read_bytes()).hexdigest()
+    version["indice_sha256"] = huella([
+        (str(p.relative_to(carpeta_sitio / "pagefind")), hashlib.sha256(p.read_bytes()).hexdigest())
+        for p in sorted((carpeta_sitio / "pagefind").rglob("*")) if p.is_file()
+    ])
+    resumen["version_documental"] = version
     escribir("resumen.json", resumen)
     escribir("revistas.json", lista_revistas)
     escribir("tendencias.json", tendencias(fichas, openalex, areas))
