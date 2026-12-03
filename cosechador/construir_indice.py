@@ -536,6 +536,8 @@ def construir(carpeta_datos: Path, carpeta_sitio: Path, proyecto: dict | None = 
     resumen["version_documental"] = version
     from observatorio.indicadores import construir_indicadores
     indicadores = construir_indicadores(fichas)
+    from observatorio.campos import construir_campos
+    indicadores["campos"] = construir_campos(fichas, areas)
     indicadores["version_documental"] = version
     escribir("observatorio.json", indicadores)
     escribir("resumen.json", resumen)
