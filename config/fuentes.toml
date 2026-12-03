@@ -282,3 +282,13 @@ activo = false
 modo = "sets"
 sets = ["cintex"]
 nota = "CINTEX, ISSN 0122-350X / 2422-2208. OJS y sede confirmados en https://revistas.pascualbravo.edu.co/index.php/cintex/about/contact . Mantener exclusión anterior hasta confirmar cambio de decisión; revisar números de memorias."
+
+[[portal]]
+id = "debora"
+institucion = "Tecnológico de Artes Débora Arango"
+municipio = "Envigado"
+oai = "https://revistaestesis.edu.co/index.php/revista/oai"
+activo = true
+modo = "todo"
+excluir = []
+nota = "Estesis, ISSN 2539-3995 / 2539-3987. OJS confirmado por https://www.editorial.deboraarango.edu.co/ y ruta histórica documentada en https://www.deboraarango.edu.co/inicio/talento-humano/recursos-digitales-de-acceso-publico/ . Endpoint inferido pendiente de prueba."
