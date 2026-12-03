@@ -238,6 +238,7 @@ async def escribir_indice(fichas: list[dict], salida: Path, openalex: dict[str, 
                 resumen_en = f.get("resumen", {}).get("en", "")[:MAX_RESUMEN]
                 meta = {
                     "title": titulo,
+                    "conexion_id": __import__("hashlib").sha256(clave_ficha(f).encode("utf-8")).hexdigest(),
                     # Para la opción de ver títulos y resúmenes en inglés (solo si difieren de los principales).
                     "titulo_en": titulo_en if titulo_en != titulo else "",
                     "resumen_en": resumen_en if resumen_en != resumen else "",
