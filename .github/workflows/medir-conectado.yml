@@ -2,7 +2,7 @@ name: Rendimiento Conocimiento conectado
 on:
   push:
     branches: [observatorio-v2]
-    paths: ['.github/workflows/medir-conectado.yml']
+    paths: ['.github/workflows/medir-conectado.yml', 'observatorio/medir_conectado.py', 'observatorio/conectado.py', 'pruebas/test_conectado.py']
   workflow_dispatch:
 permissions:
   contents: read
