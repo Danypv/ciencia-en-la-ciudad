@@ -534,6 +534,10 @@ def construir(carpeta_datos: Path, carpeta_sitio: Path, proyecto: dict | None = 
         for p in sorted((carpeta_sitio / "pagefind").rglob("*")) if p.is_file()
     ])
     resumen["version_documental"] = version
+    from observatorio.indicadores import construir_indicadores
+    indicadores = construir_indicadores(fichas)
+    indicadores["version_documental"] = version
+    escribir("observatorio.json", indicadores)
     escribir("resumen.json", resumen)
     escribir("revistas.json", lista_revistas)
     escribir("tendencias.json", tendencias(fichas, openalex, areas))
