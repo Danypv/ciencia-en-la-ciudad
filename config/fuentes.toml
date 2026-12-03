@@ -156,10 +156,10 @@ id = "ucc"
 institucion = "Universidad Cooperativa de Colombia"
 municipio = "Medellín"
 oai = "https://revistas.ucc.edu.co/index.php/index/oai"
-activo = false
+activo = true
 modo = "sets"
-sets = []
-nota = "Portal nacional. Activar cuando se confirme qué revistas se editan en Medellín y ponerlas en «sets»."
+sets = ["pe"]
+nota = "Solo Pensando Psicología: Facultad de Psicología campus Medellín-Envigado y registro ISSN 2382-3984 con lugar Medellín; editorial central en Bogotá. Ruta OJS pe; set OAI pendiente de diagnóstico. Evidencia: https://ucc.edu.co/campus-medellin-envigado/nuestro-campus/facultad-de-psicologia ; https://portal.issn.org/resource/ISSN/2382-3984 . Revisión 2026-12-03."
 
 [[portal]]
 id = "usb"
