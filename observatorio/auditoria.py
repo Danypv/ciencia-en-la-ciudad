@@ -12,6 +12,8 @@ from cosechador import configuracion, editorial
 from cosechador.almacen import Almacen
 from cosechador.construir_indice import publicables, datos_openalex, clave_ficha
 
+from observatorio.indicadores import construir_indicadores
+
 CAMPOS = ("titulo", "autores", "resumen", "palabras_clave", "doi", "url",
           "anio", "idioma", "tipo", "issn", "licencia", "volumen", "numero",
           "paginas", "revista", "institucion")
@@ -65,7 +67,7 @@ def auditar(datos, portales, reglas):
         grupos[f.get("institucion") or "Sin dato"].append(f)
         revistas[(f.get("portal", ""), f.get("revista_ruta", ""), f.get("revista", ""))].append(f)
     return {
-        "esquema": 2, "generado_utc": datetime.now(timezone.utc).isoformat(),
+        "esquema": 3, "indicadores": construir_indicadores(fichas), "generado_utc": datetime.now(timezone.utc).isoformat(),
         "universo": {"cosechados": len(crudos), "seleccion_editorial": len(seleccion),
                      "borrados_en_seleccion": sum(bool(f.get("borrado")) for f in seleccion),
                      "descartes": dict(descartes), "publicables": len(fichas)},
@@ -89,6 +91,7 @@ def main():
     informe = auditar(args.datos, portales, editorial.cargar())
     args.salida.mkdir(parents=True, exist_ok=True)
     (args.salida/"auditoria.json").write_text(json.dumps(informe, ensure_ascii=False, indent=2), encoding="utf-8")
+    (args.salida/"indicadores.json").write_text(json.dumps(informe["indicadores"], ensure_ascii=False, indent=2), encoding="utf-8")
     lineas = ["# Auditoría documental", "", f"Publicaciones: {informe['global']['publicaciones']}", "",
               "| Campo | Presentes | Ausentes | % |", "|---|---:|---:|---:|"]
     for k,v in informe["global"]["campos"].items():
