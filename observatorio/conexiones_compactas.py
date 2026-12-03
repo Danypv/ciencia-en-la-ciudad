@@ -4,15 +4,15 @@ from pathlib import Path
 from observatorio.conectado import Conectado
 from observatorio.precalcular import identificador
 
-def generar_compacto(fichas,destino,version,limite_documentos=100,umbral=0.15):
+def generar_compacto(fichas,destino,version,limite_documentos=100,umbral=0.15, muestra=None, motor=None):
     destino=Path(destino)
     destino.mkdir(parents=True,exist_ok=True)
-    motor=Conectado(fichas)
+    motor=motor if motor is not None else Conectado(fichas)
     claves=sorted(motor.fichas)
     ids={k:identificador(k) for k in claves}
     catalogo={}
     redes={}
-    elegidas=claves if limite_documentos is None else claves[:limite_documentos]
+    elegidas=sorted(muestra) if muestra is not None else claves if limite_documentos is None else claves[:limite_documentos]
     def registrar(k):
         i=ids[k]
         f=motor.fichas[k]
