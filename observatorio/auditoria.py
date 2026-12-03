@@ -1,0 +1,88 @@
+"""Auditoría de solo lectura del corpus; no cosecha ni publica."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+
+from cosechador import configuracion, editorial
+from cosechador.almacen import Almacen
+from cosechador.construir_indice import publicables, datos_openalex, clave_ficha
+
+CAMPOS = ("titulo", "autores", "resumen", "palabras_clave", "doi", "url",
+          "anio", "idioma", "tipo", "issn", "licencia", "volumen", "numero",
+          "paginas", "revista", "institucion")
+
+def presente(valor):
+    if isinstance(valor, dict):
+        return any(presente(v) for v in valor.values())
+    if isinstance(valor, (list, tuple)):
+        return any(presente(v) for v in valor)
+    if isinstance(valor, str):
+        return bool(valor.strip())
+    return valor is not None and valor is not False
+
+def perfil(fichas, oa):
+    n = len(fichas)
+    campos = {}
+    for campo in CAMPOS:
+        cantidad = sum(presente(f.get(campo)) for f in fichas)
+        campos[campo] = {"presentes": cantidad, "ausentes": n-cantidad,
+                         "porcentaje": round(100*cantidad/n, 2) if n else None}
+    return {"publicaciones": n, "campos": campos,
+            "openalex_coincidente": sum(clave_ficha(f) in oa for f in fichas),
+            "por_anio": dict(sorted(Counter(str(f.get("anio") or "sin dato") for f in fichas).items())),
+            "por_idioma": dict(sorted(Counter(f.get("idioma") or "sin dato" for f in fichas).items()))}
+
+def auditar(datos, portales, reglas):
+    datos = Path(datos)
+    archivos = sorted((datos / "registros").glob("*.jsonl.gz"))
+    if not archivos:
+        raise ValueError("No hay archivos de registros; no se puede auditar.")
+    crudos = Almacen(datos).todos()
+    seleccion = editorial.seleccionar(crudos, portales, reglas)
+    descartes, motivos = Counter(), Counter()
+    fichas = publicables(seleccion, descartes)
+    oa = datos_openalex(datos, fichas, motivos)
+    grupos, revistas = defaultdict(list), defaultdict(list)
+    for f in fichas:
+        grupos[f.get("institucion") or "Sin dato"].append(f)
+        revistas[(f.get("portal", ""), f.get("revista_ruta", ""), f.get("revista", ""))].append(f)
+    return {
+        "esquema": 1, "generado_utc": datetime.now(timezone.utc).isoformat(),
+        "universo": {"cosechados": len(crudos), "seleccion_editorial": len(seleccion),
+                     "borrados_en_seleccion": sum(bool(f.get("borrado")) for f in seleccion),
+                     "descartes": dict(descartes), "publicables": len(fichas)},
+        "global": perfil(fichas, oa),
+        "instituciones_editoras": {k: perfil(v, oa) for k,v in sorted(grupos.items())},
+        "revistas": [{"portal": k[0], "ruta": k[1], "revista": k[2], **perfil(v, oa)}
+                     for k,v in sorted(revistas.items())],
+        "motivos_openalex": dict(motivos),
+        "archivos": [{"ruta": str(p.relative_to(datos)), "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
+                     for p in archivos + sorted((datos/"openalex").glob("*.gz"))],
+        "reglas_editoriales_sha256": hashlib.sha256(json.dumps(reglas, sort_keys=True).encode()).hexdigest(),
+        "portales_sha256": hashlib.sha256(json.dumps(portales, sort_keys=True, default=str).encode()).hexdigest(),
+    }
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--datos", type=Path, required=True)
+    p.add_argument("--salida", type=Path, required=True)
+    args = p.parse_args()
+    _, portales = configuracion.leer()
+    informe = auditar(args.datos, portales, editorial.cargar())
+    args.salida.mkdir(parents=True, exist_ok=True)
+    (args.salida/"auditoria.json").write_text(json.dumps(informe, ensure_ascii=False, indent=2), encoding="utf-8")
+    lineas = ["# Auditoría documental", "", f"Publicaciones: {informe['global']['publicaciones']}", "",
+              "| Campo | Presentes | Ausentes | % |", "|---|---:|---:|---:|"]
+    for k,v in informe["global"]["campos"].items():
+        lineas.append(f"| {k} | {v['presentes']} | {v['ausentes']} | {v['porcentaje']} |")
+    texto = "\n".join(lineas)+"\n"
+    (args.salida/"auditoria.md").write_text(texto, encoding="utf-8")
+    print(texto)
+
+if __name__ == "__main__":
+    main()
