@@ -32,7 +32,7 @@ class Conectado:
             self.vectores[k]=v
             for t,x in v.items(): self.postings[t].append((k,x))
 
-    def relacionados(self,clave,desde=None,hasta=None,limite=20):
+    def relacionados(self,clave,desde=None,hasta=None,limite=15):
         scores=defaultdict(float)
         for t,x in self.vectores[clave].items():
             for k,y in self.postings[t]:
