@@ -252,3 +252,13 @@ activo = true
 modo = "todo"
 excluir = []
 nota = "Portal candidato con evidencia editorial https://www.escolme.edu.co/cies/; endpoint OAI inferido, pendiente de diagnóstico y revisión de conjuntos académicos antes de publicación."
+
+[[portal]]
+id = "sena-antioquia"
+institucion = "Servicio Nacional de Aprendizaje (SENA), regional Antioquia"
+municipio = "Medellín"
+oai = "https://revistas.sena.edu.co/index.php/index/oai"
+activo = false
+modo = "sets"
+sets = ["Re_Mo", "CITEISA", "Encuentro"]
+nota = "Candidato: MODUM, CITEISA y Encuentro SENNOVA Oriente Antioqueño. Verificar adscripción editorial, naturaleza de revista académica, relación con educación superior, municipio por revista (Encuentro: Rionegro) y conjuntos OAI antes de activar. No incorporar portal nacional completo."
