@@ -14,6 +14,7 @@ from cosechador.construir_indice import publicables, datos_openalex, clave_ficha
 
 from observatorio.indicadores import construir_indicadores
 from observatorio.versionado import versionar
+from observatorio.calidad import evaluar
 
 CAMPOS = ("titulo", "autores", "resumen", "palabras_clave", "doi", "url",
           "anio", "idioma", "tipo", "issn", "licencia", "volumen", "numero",
@@ -68,7 +69,7 @@ def auditar(datos, portales, reglas):
         grupos[f.get("institucion") or "Sin dato"].append(f)
         revistas[(f.get("portal", ""), f.get("revista_ruta", ""), f.get("revista", ""))].append(f)
     return {
-        "esquema": 4, "version": versionar(fichas, oa, portales, reglas), "indicadores": construir_indicadores(fichas), "generado_utc": datetime.now(timezone.utc).isoformat(),
+        "esquema": 5, "calidad": evaluar(fichas), "version": versionar(fichas, oa, portales, reglas), "indicadores": construir_indicadores(fichas), "generado_utc": datetime.now(timezone.utc).isoformat(),
         "universo": {"cosechados": len(crudos), "seleccion_editorial": len(seleccion),
                      "borrados_en_seleccion": sum(bool(f.get("borrado")) for f in seleccion),
                      "descartes": dict(descartes), "publicables": len(fichas)},
