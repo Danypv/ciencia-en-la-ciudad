@@ -15,6 +15,7 @@ from cosechador.construir_indice import publicables, datos_openalex, clave_ficha
 from observatorio.indicadores import construir_indicadores
 from observatorio.versionado import versionar
 from observatorio.calidad import evaluar
+from observatorio.afiliaciones import indicadores_afiliacion
 
 CAMPOS = ("titulo", "autores", "resumen", "palabras_clave", "doi", "url",
           "anio", "idioma", "tipo", "issn", "licencia", "volumen", "numero",
@@ -69,7 +70,7 @@ def auditar(datos, portales, reglas):
         grupos[f.get("institucion") or "Sin dato"].append(f)
         revistas[(f.get("portal", ""), f.get("revista_ruta", ""), f.get("revista", ""))].append(f)
     return {
-        "esquema": 5, "calidad": evaluar(fichas), "version": versionar(fichas, oa, portales, reglas), "indicadores": construir_indicadores(fichas), "generado_utc": datetime.now(timezone.utc).isoformat(),
+        "esquema": 6, "afiliaciones": indicadores_afiliacion(fichas, oa), "calidad": evaluar(fichas), "version": versionar(fichas, oa, portales, reglas), "indicadores": construir_indicadores(fichas), "generado_utc": datetime.now(timezone.utc).isoformat(),
         "universo": {"cosechados": len(crudos), "seleccion_editorial": len(seleccion),
                      "borrados_en_seleccion": sum(bool(f.get("borrado")) for f in seleccion),
                      "descartes": dict(descartes), "publicables": len(fichas)},
@@ -94,6 +95,7 @@ def main():
     args.salida.mkdir(parents=True, exist_ok=True)
     (args.salida/"auditoria.json").write_text(json.dumps(informe, ensure_ascii=False, indent=2), encoding="utf-8")
     (args.salida/"indicadores.json").write_text(json.dumps(informe["indicadores"], ensure_ascii=False, indent=2), encoding="utf-8")
+    (args.salida/"afiliaciones.json").write_text(json.dumps(informe["afiliaciones"], ensure_ascii=False, indent=2), encoding="utf-8")
     (args.salida/"version.json").write_text(json.dumps(informe["version"], ensure_ascii=False, indent=2), encoding="utf-8")
     lineas = ["# Auditoría documental", "", f"Publicaciones: {informe['global']['publicaciones']}", "",
               "| Campo | Presentes | Ausentes | % |", "|---|---:|---:|---:|"]
