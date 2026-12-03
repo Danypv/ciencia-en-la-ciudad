@@ -56,6 +56,18 @@ def main():
         informe["calibracion"][nombre]=resultados
     args.salida.parent.mkdir(parents=True,exist_ok=True)
     (args.salida.parent/"muestra_revision.json").write_text(json.dumps(ejemplos,ensure_ascii=False,indent=2),encoding="utf-8")
+    import tempfile
+    from observatorio.precalcular import generar
+    from observatorio.conexiones_compactas import generar_compacto
+    muestra=random.Random(2026).sample(claves,min(1000,len(claves)))
+    with tempfile.TemporaryDirectory() as tmp:
+        informe["almacenamiento"]={}
+        for nombre,funcion in (("individual",generar),("compacto",generar_compacto)):
+            destino=Path(tmp)/nombre
+            inicio=time.perf_counter()
+            funcion(fichas,destino,{"experimental":True},muestra=muestra,motor=motor,umbral=0.15)
+            archivos=list(destino.rglob("*.json"))
+            informe["almacenamiento"][nombre]={"muestra":len(muestra),"bytes":sum(p.stat().st_size for p in archivos),"archivos":len(archivos),"segundos":time.perf_counter()-inicio,"max_archivo_bytes":max((p.stat().st_size for p in archivos),default=0)}
     informe["memoria_pico_mib_linux"]=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024
     args.salida.parent.mkdir(parents=True,exist_ok=True)
     args.salida.write_text(json.dumps(informe,ensure_ascii=False,indent=2),encoding="utf-8")
