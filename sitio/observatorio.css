@@ -15,3 +15,9 @@
 .obs table {width:100%;border-collapse:collapse}
 .obs th,.obs td {text-align:left;padding:8px;border-bottom:1px solid var(--linea)}
 @media(max-width:600px){.obs-cifras{grid-template-columns:1fr;gap:8px}.obs-cifras div{padding:14px}}
+
+.obs-comparacion{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:24px}
+.obs-perfil{border:1px solid var(--linea);border-radius:16px;padding:20px;overflow-wrap:anywhere}
+.obs-comparacion-fila{display:grid;grid-template-columns:4rem repeat(2,minmax(0,1fr));gap:12px;border-bottom:1px solid var(--linea);padding:12px 0}
+.obs-comparacion-fila div{display:grid;gap:4px;font-size:.95rem;overflow-wrap:anywhere}
+@media(max-width:600px){.obs-comparacion,.obs-comparacion-fila{grid-template-columns:1fr}}
