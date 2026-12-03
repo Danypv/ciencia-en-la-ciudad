@@ -25,6 +25,18 @@ def presente(valor):
         return bool(valor.strip())
     return valor is not None and valor is not False
 
+def cobertura_doi(fichas):
+    """Disponibilidad por año de publicación, no fecha de asignación del DOI."""
+    grupos = defaultdict(Counter)
+    for f in fichas:
+        g = grupos[str(f.get("anio") or "sin dato")]
+        g["total"] += 1
+        g["con_doi"] += int(presente(f.get("doi")))
+    return {k: {"total": v["total"], "con_doi": v["con_doi"],
+                "sin_doi": v["total"]-v["con_doi"],
+                "porcentaje": round(100*v["con_doi"]/v["total"], 2)}
+            for k,v in sorted(grupos.items())}
+
 def perfil(fichas, oa):
     n = len(fichas)
     campos = {}
@@ -33,6 +45,7 @@ def perfil(fichas, oa):
         campos[campo] = {"presentes": cantidad, "ausentes": n-cantidad,
                          "porcentaje": round(100*cantidad/n, 2) if n else None}
     return {"publicaciones": n, "campos": campos,
+            "doi_por_anio": cobertura_doi(fichas),
             "openalex_coincidente": sum(clave_ficha(f) in oa for f in fichas),
             "por_anio": dict(sorted(Counter(str(f.get("anio") or "sin dato") for f in fichas).items())),
             "por_idioma": dict(sorted(Counter(f.get("idioma") or "sin dato" for f in fichas).items()))}
@@ -52,7 +65,7 @@ def auditar(datos, portales, reglas):
         grupos[f.get("institucion") or "Sin dato"].append(f)
         revistas[(f.get("portal", ""), f.get("revista_ruta", ""), f.get("revista", ""))].append(f)
     return {
-        "esquema": 1, "generado_utc": datetime.now(timezone.utc).isoformat(),
+        "esquema": 2, "generado_utc": datetime.now(timezone.utc).isoformat(),
         "universo": {"cosechados": len(crudos), "seleccion_editorial": len(seleccion),
                      "borrados_en_seleccion": sum(bool(f.get("borrado")) for f in seleccion),
                      "descartes": dict(descartes), "publicables": len(fichas)},
@@ -80,6 +93,12 @@ def main():
               "| Campo | Presentes | Ausentes | % |", "|---|---:|---:|---:|"]
     for k,v in informe["global"]["campos"].items():
         lineas.append(f"| {k} | {v['presentes']} | {v['ausentes']} | {v['porcentaje']} |")
+    lineas += ["", "## Disponibilidad de DOI por año de publicación", "",
+               "La ausencia de DOI no excluye publicaciones ni mide su calidad.",
+               "El año de publicación no equivale al año de asignación del DOI.", "",
+               "| Año | Total | Con DOI | Sin DOI | % con DOI |", "|---|---:|---:|---:|---:|"]
+    for k,v in informe["global"]["doi_por_anio"].items():
+        lineas.append(f"| {k} | {v['total']} | {v['con_doi']} | {v['sin_doi']} | {v['porcentaje']} |")
     texto = "\n".join(lineas)+"\n"
     (args.salida/"auditoria.md").write_text(texto, encoding="utf-8")
     print(texto)
