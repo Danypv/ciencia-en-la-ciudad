@@ -212,3 +212,43 @@ activo = true
 modo = "todo"
 excluir = []
 nota = "Incluida por decisión del proyecto (3 dic 2026). Portal editorial oficial https://revistas.unac.edu.co/index.php/index/es: UNACIENCIA (ISSN 2027-3916, 2711-0303) y TeoRel (ISSN 2981-4022). Endpoint OAI pendiente de prueba real. Sin restricción por DOI o indexación."
+
+[[portal]]
+id = "amigo"
+institucion = "Universidad Católica Luis Amigó"
+municipio = "Medellín"
+oai = "https://revistas.ucatolicaluisamigo.edu.co/index.php/index/oai"
+activo = true
+modo = "todo"
+excluir = []
+nota = "Portal candidato con evidencia editorial https://revistas.ucatolicaluisamigo.edu.co/index.php; endpoint OAI inferido, pendiente de diagnóstico y revisión de conjuntos académicos antes de publicación."
+
+[[portal]]
+id = "remington"
+institucion = "Corporación Universitaria Remington"
+municipio = "Medellín"
+oai = "https://fer.uniremington.edu.co/index.php/index/oai"
+activo = true
+modo = "todo"
+excluir = []
+nota = "Portal candidato con evidencia editorial https://www.uniremington.edu.co/investigacion/revistas/; endpoint OAI inferido, pendiente de diagnóstico y revisión de conjuntos académicos antes de publicación."
+
+[[portal]]
+id = "colmayor"
+institucion = "Institución Universitaria Colegio Mayor de Antioquia"
+municipio = "Medellín"
+oai = "https://sinergia.colmayor.edu.co/index.php/index/oai"
+activo = true
+modo = "todo"
+excluir = []
+nota = "Portal candidato con evidencia editorial https://www.colmayor.edu.co/investigacion/; endpoint OAI inferido, pendiente de diagnóstico y revisión de conjuntos académicos antes de publicación."
+
+[[portal]]
+id = "escolme"
+institucion = "Institución Universitaria Escolme"
+municipio = "Medellín"
+oai = "https://revista.escolme.edu.co/index.php/index/oai"
+activo = true
+modo = "todo"
+excluir = []
+nota = "Portal candidato con evidencia editorial https://www.escolme.edu.co/cies/; endpoint OAI inferido, pendiente de diagnóstico y revisión de conjuntos académicos antes de publicación."
