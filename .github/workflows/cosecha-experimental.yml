@@ -27,7 +27,8 @@ jobs:
             echo "=== $portal ==="
             timeout 300 python -m cosechador.cosechar --completo --solo "$portal" > "informe-experimental/$portal.log" 2>&1
             codigo=$?
-            echo "$portal: salida $codigo" >> informe-experimental/ejecuciones.txt
+            echo "$portal: salida $codigo" | tee -a informe-experimental/ejecuciones.txt
+            tail -n 12 "informe-experimental/$portal.log"
           done
         shell: bash {0}
       - name: Auditar registros recuperados
@@ -35,6 +36,9 @@ jobs:
         run: |
           if compgen -G 'datos/registros/*.gz' > /dev/null; then
             python -m observatorio.auditoria --datos datos --salida informe-experimental/auditoria
+            python -c 'import json; a=json.load(open("informe-experimental/auditoria/auditoria.json")); print(json.dumps({k:{"publicaciones":v["publicaciones"],"por_anio":v["por_anio"]} for k,v in a["instituciones_editoras"].items()},ensure_ascii=False,indent=2))' | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No se recuperaron archivos de registros" | tee -a "$GITHUB_STEP_SUMMARY"
           fi
       - uses: actions/upload-artifact@v4
         if: always()
