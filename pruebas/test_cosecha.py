@@ -316,7 +316,10 @@ class PruebaRobustez(unittest.TestCase):
 
     def test_rescata_los_registros_legibles_de_una_pagina_danada(self):
         r = self.cosechar("roto")
-        self.assertEqual(r["estado"], "ok")
+        self.assertEqual(r["estado"], "con errores")
+        pendientes = [v for v in self.estado["roto"]["revistas"].values() if v["resultado"] == "error"]
+        self.assertTrue(pendientes)
+        self.assertTrue(all("ultima_cosecha" not in v for v in pendientes))
         self.assertEqual(r["total"], 12)  # 13 menos el registro con la etiqueta sin cerrar
         self.assertNotIn("oai:roto.prueba:article/6", self.almacen.cargar("roto"))
         self.assertIn("oai:roto.prueba:article/10", self.almacen.cargar("roto"))  # siguió con la página siguiente
