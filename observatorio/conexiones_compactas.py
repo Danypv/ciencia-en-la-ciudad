@@ -16,7 +16,8 @@ def generar_compacto(fichas,destino,version,limite_documentos=100,umbral=0.15, m
     def registrar(k):
         i=ids[k]
         f=motor.fichas[k]
-        catalogo.setdefault(i[:2],{})[i]={campo:f.get(campo) for campo in ("titulo","anio","revista","institucion","url","autores")}
+        t=f.get("titulo") or {}
+        catalogo.setdefault(i[:2],{})[i]={"titulo":t.get("es") or next(iter(t.values()),""),"anio":f.get("anio"),"revista":f.get("revista"),"institucion":f.get("institucion"),"url":f.get("url") or ("https://doi.org/"+f["doi"] if f.get("doi") else "")}
     for k in elegidas:
         i=ids[k]
         relaciones=motor.relacionados(k,umbral=umbral)
