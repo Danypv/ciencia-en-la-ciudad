@@ -354,6 +354,7 @@ async function mostrarMas() {
   const lote = busqueda.results.slice(estado.mostrados, estado.mostrados + POR_PAGINA);
   const datos = await Promise.all(lote.map((r) => r.data()));
   $("resultados").insertAdjacentHTML("beforeend", datos.map(tarjeta).join(""));
+  activarConexiones($("resultados"));
   estado.mostrados += lote.length;
   $("mas").hidden = estado.mostrados >= busqueda.results.length;
 }
@@ -398,6 +399,7 @@ function tarjeta(r) {
       <button type="button" data-accion="resumen" aria-expanded="false">Resumen y datos</button>
       <label class="marcar"><input type="checkbox" data-accion="seleccionar"${marcado}> En mi selección</label>
       ${doi}
+      ${/^[a-f0-9]{64}$/.test(m.conexion_id || "") ? `<a data-conexion="${m.conexion_id}" href="conectado.html?id=${m.conexion_id}" hidden>Explorar conexiones</a>` : ""}
     </div>
     <div class="panel panel-cita" hidden></div>
     <div class="panel panel-resumen" hidden>
@@ -725,3 +727,23 @@ async function exportarResultados(formato) {
 }
 
 iniciar();
+
+const cacheConexiones = new Map();
+function datosConexiones(ruta) {
+  if (!cacheConexiones.has(ruta)) cacheConexiones.set(ruta, fetch("./datos/conexiones/"+ruta).then(r=>{if(!r.ok)throw Error("No disponible");return r.json();}).catch(()=>null));
+  return cacheConexiones.get(ruta);
+}
+async function activarConexiones(contenedor) {
+  const enlaces=[...contenedor.querySelectorAll("a[data-conexion][hidden]")];
+  if(!enlaces.length)return;
+  const m=await datosConexiones("manifest.json");
+  if(!m || !m.completo || !Array.isArray(m.fragmentos_redes))return;
+  const resumen=await fetch("./datos/resumen.json").then(r=>r.ok?r.json():null).catch(()=>null);
+  if(!resumen || !resumen.version || !resumen.version.version_sha256 || m.version_documental!==resumen.version.version_sha256)return;
+  await Promise.all(enlaces.map(async a=>{
+    const id=a.dataset.conexion,p=id.slice(0,2);
+    if(!m.fragmentos_redes.includes(p))return;
+    const f=await datosConexiones("redes/"+p+".json");
+    if(f && f.version_documental===m.version_documental && Array.isArray(f.datos?.[id]) && f.datos[id].length && a.isConnected)a.hidden=false;
+  }));
+}
