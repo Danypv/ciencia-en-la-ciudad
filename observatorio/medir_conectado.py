@@ -35,6 +35,27 @@ def main():
             r=motor.relacionados(k)
             tiempos.append(time.perf_counter()-t);cantidades.append(len(r))
         informe["grupos"][nombre]={"universo":len(grupo),"muestra":len(tiempos),"mediana_segundos":statistics.median(tiempos) if tiempos else None,"max_segundos":max(tiempos,default=None),"sin_resultados":cantidades.count(0)}
+    # Misma muestra para todos los umbrales; grupos pueden solaparse.
+    grupos["solo_titulo"]=[k for k in claves if not any(motor.fichas[k].get("resumen",{}).values()) and not any(motor.fichas[k].get("palabras_clave",{}).values())]
+    informe["calibracion"]={}
+    ejemplos=[]
+    for nombre,grupo in grupos.items():
+        muestra=random.Random(2026).sample(grupo,min(30,len(grupo)))
+        resultados={}
+        for umbral in (0.10,0.15,0.20,0.25,0.30):
+            cantidades=[]
+            for k in muestra:
+                r=motor.relacionados(k,umbral=umbral)
+                cantidades.append(len(r))
+                if umbral==0.20:
+                    def breve(id):
+                        f=motor.fichas[id]
+                        return {"id":id,"titulo":f.get("titulo"),"anio":f.get("anio"),"url":f.get("url")}
+                    ejemplos.append({"grupo":nombre,"origen":breve(k),"relaciones":[{**x,**breve(x["id"])} for x in r[:5]]})
+            resultados[str(umbral)]={"muestra":len(muestra),"sin_conexiones":cantidades.count(0),"mediana_conexiones":statistics.median(cantidades) if cantidades else None,"total_conexiones":sum(cantidades)}
+        informe["calibracion"][nombre]=resultados
+    args.salida.parent.mkdir(parents=True,exist_ok=True)
+    (args.salida.parent/"muestra_revision.json").write_text(json.dumps(ejemplos,ensure_ascii=False,indent=2),encoding="utf-8")
     informe["memoria_pico_mib_linux"]=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024
     args.salida.parent.mkdir(parents=True,exist_ok=True)
     args.salida.write_text(json.dumps(informe,ensure_ascii=False,indent=2),encoding="utf-8")
