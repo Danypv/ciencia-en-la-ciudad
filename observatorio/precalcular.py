@@ -7,12 +7,12 @@ from observatorio.conectado import Conectado
 def identificador(clave):
     return hashlib.sha256(clave.encode("utf-8")).hexdigest()
 
-def generar(fichas, destino, version, limite_documentos=100, limite=15):
+def generar(fichas, destino, version, limite_documentos=100, limite=15, umbral=0.15, muestra=None, motor=None):
     destino=Path(destino)
     destino.mkdir(parents=True,exist_ok=True)
-    motor=Conectado(fichas)
+    motor=motor if motor is not None else Conectado(fichas)
     claves=sorted(motor.fichas)
-    elegidas=claves if limite_documentos is None else claves[:limite_documentos]
+    elegidas=sorted(muestra) if muestra is not None else claves if limite_documentos is None else claves[:limite_documentos]
     def ficha(k):
         f=motor.fichas[k]
         t=f.get("titulo") or {}
@@ -22,7 +22,7 @@ def generar(fichas, destino, version, limite_documentos=100, limite=15):
         ruta=destino/id[:2]
         ruta.mkdir(exist_ok=True)
         relacionados=[]
-        for r in motor.relacionados(k,limite=limite):
+        for r in motor.relacionados(k,limite=limite,umbral=umbral):
             relacionados.append({**r,**ficha(r["id"])})
         d={"version_documental":version,"metodo":"tfidf-coseno-v1","origen":ficha(k),"relacionados":relacionados}
         (ruta/(id+".json")).write_text(json.dumps(d,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
