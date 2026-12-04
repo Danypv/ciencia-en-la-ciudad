@@ -8,7 +8,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-from cosechador import configuracion, editorial
+from cosechador import configuracion, editorial, subareas
 from cosechador.almacen import Almacen
 from cosechador.construir_indice import publicables, datos_openalex, clave_ficha
 
@@ -65,12 +65,19 @@ def auditar(datos, portales, reglas):
     descartes, motivos = Counter(), Counter()
     fichas = publicables(seleccion, descartes)
     oa = datos_openalex(datos, fichas, motivos)
+    reglas_area = subareas.cargar(configuracion.RAIZ / "config" / "subareas.toml")
+    cobertura = defaultdict(Counter)
+    for f in fichas:
+        c = reglas_area.clasificar(oa.get(clave_ficha(f), {}), f.get("revista", ""))
+        g = cobertura[(f.get("portal", ""), f.get("revista_ruta", ""), f.get("revista", ""))]
+        g["total"] += 1
+        g[c.origen if c.area else "sin_area"] += 1
     grupos, revistas = defaultdict(list), defaultdict(list)
     for f in fichas:
         grupos[f.get("institucion") or "Sin dato"].append(f)
         revistas[(f.get("portal", ""), f.get("revista_ruta", ""), f.get("revista", ""))].append(f)
     return {
-        "esquema": 6, "afiliaciones": indicadores_afiliacion(fichas, oa), "calidad": evaluar(fichas), "version": versionar(fichas, oa, portales, reglas), "indicadores": construir_indicadores(fichas), "generado_utc": datetime.now(timezone.utc).isoformat(),
+        "esquema": 7, "cobertura_disciplinar": [{"portal": k[0], "ruta": k[1], "revista": k[2], "total": v["total"], "openalex": v["openalex"], "editorial": v["revista"], "sin_area": v["sin_area"]} for k,v in sorted(cobertura.items())], "afiliaciones": indicadores_afiliacion(fichas, oa), "calidad": evaluar(fichas), "version": versionar(fichas, oa, portales, reglas), "indicadores": construir_indicadores(fichas), "generado_utc": datetime.now(timezone.utc).isoformat(),
         "universo": {"cosechados": len(crudos), "seleccion_editorial": len(seleccion),
                      "borrados_en_seleccion": sum(bool(f.get("borrado")) for f in seleccion),
                      "descartes": dict(descartes), "publicables": len(fichas)},
@@ -107,6 +114,9 @@ def main():
                "| Año | Total | Con DOI | Sin DOI | % con DOI |", "|---|---:|---:|---:|---:|"]
     for k,v in informe["global"]["doi_por_anio"].items():
         lineas.append(f"| {k} | {v['total']} | {v['con_doi']} | {v['sin_doi']} | {v['porcentaje']} |")
+    lineas += ["", "## Cobertura disciplinar por revista", "", "| Portal | Revista | Total | OpenAlex | Editorial | Sin área |", "|---|---|---:|---:|---:|---:|"]
+    for v in sorted(informe["cobertura_disciplinar"], key=lambda x: (-x["sin_area"], x["portal"], x["ruta"])):
+        lineas.append(f"| {v['portal']} | {v['revista'].replace(chr(124), '/')} | {v['total']} | {v['openalex']} | {v['editorial']} | {v['sin_area']} |")
     texto = "\n".join(lineas)+"\n"
     (args.salida/"auditoria.md").write_text(texto, encoding="utf-8")
     print(texto)
