@@ -32,3 +32,5 @@ jobs:
               raise SystemExit("No se pudo verificar la respuesta de OpenAlex") from None
           print("OpenAlex: HTTP 200; consulta autenticada con resultados.")
           PY
+
+# Segunda comprobación tras registrar el secreto del repositorio.
