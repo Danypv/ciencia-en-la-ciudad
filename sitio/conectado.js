@@ -15,7 +15,12 @@ async function fragmento(tipo,id){
   return f.datos;
 }
 async function ficha(id){return (await fragmento("catalogo",id))[id];}
-function enlace(id){const a=document.createElement("a");a.href="?id="+id;return a;}
+const retorno=new URLSearchParams(location.search).get("volver")||"";
+const consultaRetorno=retorno.startsWith("?")?new URLSearchParams(retorno):new URLSearchParams();
+const rutaRetorno="./"+(consultaRetorno.size?"?"+consultaRetorno.toString():"");
+if($("volver-busqueda"))$("volver-busqueda").href=rutaRetorno;
+function rutaNodo(id){const p=new URLSearchParams({id});if(consultaRetorno.size)p.set("volver","?"+consultaRetorno.toString());return "?"+p.toString();}
+function enlace(id){const a=document.createElement("a");a.href=rutaNodo(id);return a;}
 function titulo(f){return f.titulo||"Sin título";}
 function render(){
   $("red").replaceChildren();$("resultados").replaceChildren();
@@ -25,7 +30,7 @@ function render(){
     const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");
     svg.setAttribute("viewBox","0 0 360 280");svg.setAttribute("role","img");svg.setAttribute("aria-label","Red de publicaciones relacionadas; enlaces accesibles en la lista inferior");
     function nodo(tag,attrs,txt){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(txt)e.textContent=txt;return e;}
-    orden.forEach((r,i)=>{const a=2*Math.PI*i/orden.length-Math.PI/2,x=180+140*Math.cos(a),y=140+108*Math.sin(a);svg.append(nodo("line",{x1:180,y1:140,x2:x,y2:y,stroke:"#b5a16d"}));const link=nodo("a",{href:"?id="+r.id,"aria-label":titulo(r.f)});link.append(nodo("circle",{cx:x,cy:y,r:14,fill:"#ffb600"}),nodo("text",{x,y:y+4,"text-anchor":"middle","font-size":11,fill:"#171717"},String(i+1)));svg.append(link);});
+    orden.forEach((r,i)=>{const a=2*Math.PI*i/orden.length-Math.PI/2,x=180+140*Math.cos(a),y=140+108*Math.sin(a);svg.append(nodo("line",{x1:180,y1:140,x2:x,y2:y,stroke:"#b5a16d"}));const link=nodo("a",{href:rutaNodo(r.id),"aria-label":titulo(r.f)});link.append(nodo("circle",{cx:x,cy:y,r:14,fill:"#ffb600"}),nodo("text",{x,y:y+4,"text-anchor":"middle","font-size":11,fill:"#171717"},String(i+1)));svg.append(link);});
     svg.append(nodo("circle",{cx:180,cy:140,r:27,fill:"#171717"}),nodo("text",{x:180,y:144,"text-anchor":"middle","font-size":11,fill:"#fff"},"Origen"));$("red").append(svg);
   }
   for(const r of orden){const li=document.createElement("li"),a=enlace(r.id);a.textContent=titulo(r.f);const p=document.createElement("p");p.textContent=[r.f.anio||"Sin año",r.f.revista,r.f.institucion].filter(Boolean).join(" · ");const evidencia=document.createElement("p");evidencia.textContent="Términos compartidos: "+r.terminos.join(", ");li.append(a,p,evidencia);if(/^https?:\/\//i.test(r.f.url||"")){const externo=document.createElement("a");externo.href=r.f.url;externo.textContent="Consultar publicación";externo.target="_blank";externo.rel="noopener noreferrer";li.append(externo);} $("resultados").append(li);}
