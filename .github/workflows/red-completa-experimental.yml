@@ -25,3 +25,8 @@ jobs:
           set -o pipefail
           python -m observatorio.generar_red_completa --datos corpus-red --salida red-experimental --version "$(git -C corpus-red rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
       - run: python -m observatorio.validar_conexiones red-experimental
+      - uses: actions/upload-artifact@v4
+        with:
+          name: informe-red-completa
+          path: red-experimental/manifest.json
+          retention-days: 3
