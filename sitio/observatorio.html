@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El conocimiento en el tiempo · Ciencia en la ciudad</title>
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="observatorio.css">
+<link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="salto" href="#explorar">Ir al explorador</a>
+<header class="cabecera"><div class="contenedor navegacion">
+<a class="marca" href="https://somosdemas.com/lab/"><img src="marca/isotipo-blanco-amarillo.svg" alt="DE+" width="62" height="49"><span class="laboratorio">Lab</span></a>
+<a class="obs-volver" href="./">Volver al buscador</a>
+</div></header>
+<nav class="rutas-academicas" aria-label="Herramientas de Ciencia en la ciudad"><a href="./">Buscar publicaciones</a><a href="observatorio.html" aria-current="page">Explorar por áreas y años</a><a href="comparar.html">Comparar instituciones</a><a href="metodo.html">Fuentes y metodología</a></nav>
+<section class="introduccion"><div class="contenedor introduccion-interior">
+<div><p class="etiqueta">Ciencia en la ciudad · Observatorio</p><h1>El conocimiento <span>en el tiempo</span></h1></div>
+<p class="bajada">Explora la trayectoria editorial de las revistas académicas de Medellín y sus alrededores.</p>
+</div></section>
+<main id="explorar" class="contenedor obs">
+<nav class="rutas-secundarias" aria-label="Formas de explorar"><a href="observatorio.html">En el tiempo</a><a href="campos.html">Por campos del conocimiento</a></nav>
+<p id="estado" role="status">Cargando datos del corpus…</p>
+<section id="panel" hidden>
+<label for="institucion">Institución editora</label>
+<select id="institucion"><option value="">Todas las instituciones</option></select>
+<div class="obs-cifras"><div><strong id="total"></strong><span>Publicaciones</span></div><div><strong id="periodo"></strong><span>Años observados</span></div><div><strong id="sin-anio"></strong><span>Sin año identificado</span></div></div>
+<h2>Publicaciones por año</h2>
+<p>Selecciona un año para consultar sus publicaciones en el buscador.</p>
+<div id="serie" class="obs-serie"></div>
+<details><summary>Consultar tabla de datos</summary><table><thead><tr><th>Año</th><th>Publicaciones</th></tr></thead><tbody id="tabla"></tbody></table></details>
+<p id="version" class="obs-nota"></p>
+<p class="obs-nota">Los indicadores describen el corpus editorial recuperado, no la producción total de las instituciones. Se incluyen publicaciones con y sin DOI. Un año sin registros no demuestra ausencia de actividad editorial.</p>
+</section>
+</main>
+<script type="module" src="observatorio.js"></script>
+</body></html>

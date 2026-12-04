@@ -245,7 +245,7 @@ async function buscar(conPausa = false) {
   }
   if (busqueda === null || turno !== estado.turno) return; // la superó una búsqueda más reciente
 
-  Object.assign(estado, { busqueda, mostrados: 0, consulta, filtros, orden });
+  Object.assign(estado, { busqueda, mostrados: 0, consulta, filtros, orden, fechaConsulta: new Date().toISOString(), direccionConsulta: location.href });
   $("resultados").replaceChildren();
   mostrarPanorama(busqueda);
   await mostrarMas();
@@ -274,6 +274,7 @@ function guardarEnDireccion(consulta, orden) {
   }
   if (orden !== ORDEN_POR_DEFECTO) p.set("orden", orden);
   history.replaceState(null, "", p.toString() ? `?${p}` : location.pathname);
+  estado.direccionConsulta = location.href;
 }
 
 function mostrarPanorama(busqueda) {
@@ -354,6 +355,7 @@ async function mostrarMas() {
   const lote = busqueda.results.slice(estado.mostrados, estado.mostrados + POR_PAGINA);
   const datos = await Promise.all(lote.map((r) => r.data()));
   $("resultados").insertAdjacentHTML("beforeend", datos.map(tarjeta).join(""));
+  activarConexiones($("resultados"));
   estado.mostrados += lote.length;
   $("mas").hidden = estado.mostrados >= busqueda.results.length;
 }
@@ -398,6 +400,7 @@ function tarjeta(r) {
       <button type="button" data-accion="resumen" aria-expanded="false">Resumen y datos</button>
       <label class="marcar"><input type="checkbox" data-accion="seleccionar"${marcado}> En mi selección</label>
       ${doi}
+      ${/^[a-f0-9]{64}$/.test(m.conexion_id || "") ? `<a data-conexion="${m.conexion_id}" href="conectado.html?id=${m.conexion_id}&amp;volver=${encodeURIComponent(location.search)}" hidden>Explorar conexiones</a>` : ""}
     </div>
     <div class="panel panel-cita" hidden></div>
     <div class="panel panel-resumen" hidden>
@@ -672,17 +675,24 @@ function registroDeBusqueda() {
     `${resumen.nombre || "La ciencia en la ciudad"} — registro de búsqueda`,
     `Base de datos: ${resumen.nombre || "La ciencia en la ciudad"}${resumen.version ? `, versión ${resumen.version}` : ""}${resumen.sitio ? ` (${resumen.sitio})` : ""}`,
     `Cobertura: ${resumen.publicaciones ?? "?"} publicaciones de ${resumen.revistas ?? "?"} revistas; índice actualizado el ${resumen.actualizado ?? "?"}`,
-    `Fecha y hora de la búsqueda: ${new Date().toLocaleString("es-CO")}`,
+    `Fecha y hora de la búsqueda (UTC): ${estado.fechaConsulta || "no registrada"}`,
+    `Fecha de exportación (UTC): ${new Date().toISOString()}`,
+    `Versión documental: ${resumen.version_documental?.version_sha256 || "no disponible"}`,
+    `Huella del índice: ${resumen.version_documental?.indice_sha256 || "no disponible"}`,
+    `Huella de facetas: ${resumen.version_documental?.facetas_sha256 || "no disponible"}`,
     `Búsqueda: ${estado.consulta ? `"${estado.consulta}"` : "(sin texto, solo filtros)"}`,
     ...(estado.busqueda.avanzada ? [`Interpretada como: ${estado.busqueda.interpretacion} (operadores de búsqueda avanzada)`] : []),
     `Campos: título, resumen y palabras clave (en todos los idiomas publicados), autores, revista e institución`,
     `Filtros: ${descripcionBusqueda()}`,
-    `Orden: ${$("orden").selectedOptions[0].textContent}`,
+    `Orden: ${estado.orden}`,
+    `Filtros efectivos (JSON): ${JSON.stringify(estado.filtros)}`,
     `Resultados: ${estado.busqueda.results.length}`,
     ...(resumen.indexacion?.publindex || resumen.indexacion?.scopus
       ? [`Indexación de las revistas: ${[resumen.indexacion.publindex, resumen.indexacion.scopus].filter(Boolean).join("; ")}`] : []),
     ...(resumen.en_openalex ? [`Datos de OpenAlex: ${resumen.en_openalex} de ${resumen.publicaciones} publicaciones del índice (consulta hasta ${resumen.openalex_consultado || "?"})`] : []),
-    `Dirección para repetirla: ${location.href}`,
+    `Dirección para repetirla: ${estado.direccionConsulta || location.href}`,
+    "La dirección repite la consulta sobre el índice disponible; no recupera una versión histórica.",
+    `Límite de exportación bibliográfica: ${MAX_EXPORTAR} registros por operación.`,
     "",
   ].join("\r\n");
 }
@@ -718,3 +728,24 @@ async function exportarResultados(formato) {
 }
 
 iniciar();
+
+const cacheConexiones = new Map();
+function datosConexiones(ruta) {
+  if (!cacheConexiones.has(ruta)) cacheConexiones.set(ruta, fetch("./datos/conexiones/"+ruta).then(r=>{if(!r.ok)throw Error("No disponible");return r.json();}).catch(()=>null));
+  return cacheConexiones.get(ruta);
+}
+async function activarConexiones(contenedor) {
+  const enlaces=[...contenedor.querySelectorAll("a[data-conexion][hidden]")];
+  if(!enlaces.length)return;
+  const m=await datosConexiones("manifest.json");
+  if(!m || !m.completo || !Array.isArray(m.fragmentos_redes))return;
+  const resumen=await fetch("./datos/resumen.json").then(r=>r.ok?r.json():null).catch(()=>null);
+  if(!resumen || !resumen.version_documental || !resumen.version_documental.version_sha256 || m.version_documental!==resumen.version_documental.version_sha256)return;
+  await Promise.all(enlaces.map(async a=>{
+    const id=a.dataset.conexion,p=id.slice(0,2);
+    if(!m.fragmentos_redes.includes(p))return;
+    const f=await datosConexiones((m.disponibilidad?"disponibilidad/":"redes/")+p+".json");
+    const existe=m.disponibilidad?Array.isArray(f?.ids)&&f.ids.includes(id):Array.isArray(f?.datos?.[id])&&f.datos[id].length>0;
+    if(f && f.version_documental===m.version_documental && existe && a.isConnected)a.hidden=false;
+  }));
+}

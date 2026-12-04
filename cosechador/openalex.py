@@ -394,18 +394,24 @@ def datos_para_ficha(ficha: dict, cache: CacheOpenAlex, motivos: Counter | None 
     dominio_en = (tema.get("domain") or {}).get("display_name", "")
 
     procedencias, paises, orcids = set(), set(), []
+    afiliaciones = []
     for autoria in obra.get("authorships", []):
         autor = autoria.get("author") or {}
         if autor.get("orcid"):
             orcids.append(f"{autor.get('display_name', '')}|{autor['orcid'].rsplit('/', 1)[-1]}")
         instituciones = autoria.get("institutions") or []
+        vinculadas = []
         for inst in instituciones:
             completa = {**inst, **cache.instituciones.get(inst.get("id"), {})}
+            vinculadas.append({"openalex_id": completa.get("id") or "", "ror": completa.get("ror") or "",
+                               "nombre": completa.get("display_name") or "", "pais": completa.get("country_code") or ""})
             p = procedencia(completa)
             if p:
                 procedencias.add(p)
             if completa.get("country_code"):
                 paises.add(completa["country_code"].upper())
+        afiliaciones.append({"autor_openalex_id": autor.get("id") or "", "nombre": autor.get("display_name") or "",
+                             "orcid": autor.get("orcid") or "", "instituciones": vinculadas})
         if not instituciones:
             # Sin institución identificada, OpenAlex a veces conserva al menos el país de la afiliación.
             for pais in autoria.get("countries") or []:
@@ -426,6 +432,8 @@ def datos_para_ficha(ficha: dict, cache: CacheOpenAlex, motivos: Counter | None 
         "procedencia": sorted(procedencias),
         "paises": sorted(paises),
         "orcids": orcids,
+        "afiliaciones": afiliaciones,
+        "fuente_afiliaciones": "OpenAlex",
         "consultado": entrada.get("consultado", ""),
     }
 

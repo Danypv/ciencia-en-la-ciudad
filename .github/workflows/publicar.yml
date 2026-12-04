@@ -8,6 +8,7 @@ on:
       - 'cosechador/**'
       - 'herramientas/restaurar_cosecha.py'
       - 'config/**'
+      - 'observatorio/**'
       - 'plantillas/**'
       - 'requirements.txt'
       - '.github/workflows/publicar.yml'
@@ -17,13 +18,14 @@ permissions:
   contents: write
 
 concurrency:
-  group: publicar-buscador
-  cancel-in-progress: true
+  group: ciencia-en-la-ciudad-produccion
+  cancel-in-progress: false
 
 jobs:
   construir:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 90
     steps:
       - name: Traer el código
         uses: actions/checkout@v6
@@ -48,9 +50,21 @@ jobs:
           python-version: '3.12'
           cache: pip
       - name: Instalar Pagefind
-        run: python -m pip install -r requirements.txt
-      - name: Construir el índice completo sin volver a cosechar
+        run: python -m pip install -r requirements.txt numpy scipy
+      - name: Incorporar nuevas fuentes si todavía no están en el corpus
+        run: |
+          for portal in unac ucc iudigital debora; do
+            if [ ! -s "datos/registros/$portal.jsonl.gz" ]; then
+              python -m cosechador.cosechar --completo --solo "$portal"
+              test -s "datos/registros/$portal.jsonl.gz"
+            fi
+          done
+      - name: Construir el índice completo
+        env:
+          DEMAS_CONEXIONES_COMPLETAS: '1'
         run: python -u -m cosechador.construir_indice
+      - name: Validar conexiones antes de publicar
+        run: python -m observatorio.validar_conexiones sitio/datos/conexiones
       - name: Resumir la construcción
         run: |
           python - <<'PYTHON'
@@ -62,6 +76,14 @@ jobs:
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
               f.write(texto)
           PYTHON
+      - name: Conservar corpus ampliado tras validación
+        run: |
+          anterior=$(git ls-remote origin refs/heads/datos | cut -f1)
+          export GIT_INDEX_FILE="$RUNNER_TEMP/indice-datos-publicacion"
+          git --work-tree=datos add -A
+          arbol=$(git write-tree)
+          commit=$(git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit-tree "$arbol" -m "Corpus validado para publicación")
+          git push --force-with-lease="refs/heads/datos:$anterior" origin "$commit:refs/heads/datos"
       - name: Preparar la página
         uses: actions/upload-pages-artifact@v5
         with:

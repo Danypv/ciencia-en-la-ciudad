@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 
 from cosechador.construir_indice import clave_de_fecha, publicables
-from cosechador.normalizar import NORMALIZADOR, datos_de_fuente, ficha, idioma_corto, limpiar, limpiar_doi
+from cosechador.normalizar import NORMALIZADOR, RegistroIncompleto, datos_de_fuente, ficha, idioma_corto, limpiar, limpiar_doi
 
 PORTAL = {"id": "prueba", "institucion": "Universidad de Prueba", "municipio": "Medellín"}
 CONJUNTOS = {"rev-a": "Revista de Prueba A", "rev-a:ART": "Artículos"}
@@ -91,6 +91,12 @@ class PruebaNormalizar(unittest.TestCase):
         f = ficha(borrado, PORTAL, CONJUNTOS)
         self.assertTrue(f["borrado"])
         self.assertEqual(f["revista_ruta"], "rev-a")
+
+    def test_metadatos_ausentes_no_son_borrado(self):
+        registro = ET.fromstring(REGISTRO)
+        registro.remove(registro.find("{http://www.openarchives.org/OAI/2.0/}metadata"))
+        with self.assertRaises(RegistroIncompleto):
+            ficha(registro, PORTAL, CONJUNTOS)
 
     def test_utilidades(self):
         self.assertEqual(idioma_corto("es_ES"), "es")

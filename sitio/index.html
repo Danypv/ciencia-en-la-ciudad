@@ -17,7 +17,7 @@
   <link rel="preload" as="font" type="font/woff2" href="fuentes/roboto-regular.woff2" crossorigin>
   <link rel="stylesheet" href="estilo.css">
 </head>
-<body>
+<body class="pagina-buscador">
   <a class="salto" href="#q">Ir al buscador</a>
 
   <header class="cabecera">
@@ -37,6 +37,7 @@
       </nav>
     </div>
   </header>
+<nav class="rutas-academicas" aria-label="Herramientas de Ciencia en la ciudad"><a href="./" aria-current="page">Buscar publicaciones</a><a href="observatorio.html">Explorar por áreas y años</a><a href="comparar.html">Comparar instituciones</a><a href="metodo.html">Fuentes y metodología</a></nav>
 
   <section class="introduccion" aria-labelledby="titulo">
     <div class="contenedor introduccion-interior">
@@ -55,7 +56,7 @@
   <main class="contenedor">
     <form class="busqueda" id="formulario" role="search">
       <div class="busqueda-cabecera">
-        <h2>Explora las publicaciones</h2>
+        <h2>Encuentra publicaciones académicas</h2>
       </div>
       <div class="principal">
         <label class="rotulo" for="q">Tema, concepto o palabra, en español o en inglés</label>
@@ -67,7 +68,7 @@
       </div>
 
       <details class="ayuda-busqueda">
-        <summary>Ayuda para buscar</summary>
+        <summary>Búsqueda especializada y operadores booleanos</summary>
         <div class="ayuda-contenido">
           <dl class="sintaxis">
             <dt><code>calidad del aire</code></dt><dd>Registros que tengan todas esas palabras, en cualquier orden.</dd>
@@ -76,15 +77,17 @@
             <dt><code>salud NO mental</code></dt><dd>Sin esa palabra. También <code>NOT</code> o <code>salud -mental</code>.</dd>
             <dt><code>ciudad Y memoria</code></dt><dd>Las dos, igual que escribirlas seguidas. También <code>AND</code>.</dd>
             <dt><code>(metro O cable) Y ladera</code></dt><dd>Los paréntesis agrupan.</dd>
+            <dt><code>("artificial intelligence" OR "inteligencia artificial") AND (ethics OR ética)</code></dt><dd>Combina términos en español e inglés en una misma consulta.</dd>
             <dt><code>educa*</code></dt><dd>Palabras que empiezan así: educación, educativo, educar…</dd>
           </dl>
           <p>Los operadores van en mayúsculas. En minúsculas, «y», «o» y «no» son palabras corrientes, para que una búsqueda como <code>violencia no letal</code> no cambie de sentido.</p>
-          <p>Los títulos, resúmenes y palabras clave en inglés también están en el índice: puedes buscar <code>"public policy"</code> o <code>entrepreneurship</code>. En inglés, el plural y el singular pueden dar resultados distintos; si te importa, búscalos juntos: <code>policy O policies</code>. Con «Ver en: inglés» ves los títulos y resúmenes en inglés cuando la revista los publicó.</p>
+          <p>Los títulos, resúmenes y palabras clave en inglés también están en el índice: puedes buscar <code>"public policy"</code> o <code>entrepreneurship</code>. En inglés, el plural y el singular pueden dar resultados distintos; si te importa, búscalos juntos: <code>policy O policies</code>. Con «Idioma de visualización: Inglés» ves los títulos y resúmenes en inglés cuando la revista los publicó.</p>
         </div>
       </details>
 
+      <details class="panel-consulta"><summary>Afina tu búsqueda</summary>
       <fieldset class="filtros">
-        <legend>Afina tu búsqueda</legend>
+        <legend class="solo-lectores">Filtros y preferencias de búsqueda</legend>
         <label>Institución <select id="f-institucion"><option value="">Todas</option></select></label>
         <label>Revista <select id="f-revista"><option value="">Todas</option></select></label>
         <label hidden>Área <select id="f-area"><option value="">Todas</option></select></label>
@@ -100,18 +103,20 @@
             <option value="antiguas">Más antiguas</option>
           </select>
         </label>
-        <label>Ver en
+        <label>Idioma de visualización
           <select id="vista">
             <option value="es">Español</option>
             <option value="en">Inglés</option>
           </select>
         </label>
       </fieldset>
+      </details>
     </form>
 
     <section class="panorama" id="panorama" hidden aria-label="Panorama de los resultados" tabindex="-1">
       <p class="total" id="total" aria-live="polite"></p>
       <p class="interpretacion" id="interpretacion" hidden></p>
+      <details class="panel-consulta"><summary>Analizar los resultados</summary>
       <div class="graficas">
         <figure>
           <figcaption>Publicaciones por año</figcaption>
@@ -149,6 +154,8 @@
           <ol class="lista-conteo" id="por-procedencia"></ol>
         </figure>
       </div>
+      </details>
+      <details class="panel-consulta"><summary>Exportar resultados y registrar la búsqueda</summary>
       <div class="exportar">
         <span>Exportar resultados</span>
         <button type="button" data-exportar="ris" title="Zotero, Mendeley, EndNote, Rayyan">RIS</button>
@@ -158,6 +165,7 @@
         <button type="button" data-exportar="registro" title="Para documentar la búsqueda en una revisión">Registro de la búsqueda</button>
         <span class="progreso" id="progreso" aria-live="polite"></span>
       </div>
+      </details>
     </section>
 
     <ol class="resultados" id="resultados" aria-label="Resultados de la búsqueda"></ol>

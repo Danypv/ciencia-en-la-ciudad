@@ -238,6 +238,7 @@ async def escribir_indice(fichas: list[dict], salida: Path, openalex: dict[str, 
                 resumen_en = f.get("resumen", {}).get("en", "")[:MAX_RESUMEN]
                 meta = {
                     "title": titulo,
+                    "conexion_id": __import__("hashlib").sha256(clave_ficha(f).encode("utf-8")).hexdigest(),
                     # Para la opción de ver títulos y resúmenes en inglés (solo si difieren de los principales).
                     "titulo_en": titulo_en if titulo_en != titulo else "",
                     "resumen_en": resumen_en if resumen_en != resumen else "",
@@ -526,9 +527,47 @@ def construir(carpeta_datos: Path, carpeta_sitio: Path, proyecto: dict | None = 
     }
     escribir = lambda nombre, contenido: (datos / nombre).write_text(
         json.dumps(contenido, ensure_ascii=False, indent=1), encoding="utf-8")
+    from observatorio.versionado import versionar, huella
+    version = versionar(fichas, openalex, portales or [], reglas_editoriales)
+    version["facetas_sha256"] = hashlib.sha256((datos / "facetas.json").read_bytes()).hexdigest()
+    version["indice_sha256"] = huella([
+        (str(p.relative_to(carpeta_sitio / "pagefind")), hashlib.sha256(p.read_bytes()).hexdigest())
+        for p in sorted((carpeta_sitio / "pagefind").rglob("*")) if p.is_file()
+    ])
+    resumen["version_documental"] = version
+    from observatorio.indicadores import construir_indicadores
+    indicadores = construir_indicadores(fichas)
+    from observatorio.campos import construir_campos
+    indicadores["campos"] = construir_campos(fichas, areas)
+    indicadores["version_documental"] = version
+    escribir("observatorio.json", indicadores)
+    from observatorio.conceptos import construir_conceptos
+    conceptos = construir_conceptos(fichas)
+    conceptos["version_documental"] = version
+    escribir("conceptos.json", conceptos)
     escribir("resumen.json", resumen)
     escribir("revistas.json", lista_revistas)
     escribir("tendencias.json", tendencias(fichas, openalex, areas))
+    from observatorio.validar import validar
+    escribir("estado-observatorio.json", validar(datos))
+    # Activación explícita mientras se valida el coste del cálculo completo.
+    import os
+    if os.environ.get("DEMAS_CONEXIONES_COMPLETAS") == "1":
+        from observatorio.conexiones_compactas import generar_compacto
+        from observatorio.validar_conexiones import validar as validar_redes
+        destino = datos / "conexiones"
+        temporal = datos / "conexiones-temporal"
+        shutil.rmtree(destino, ignore_errors=True)
+        shutil.rmtree(temporal, ignore_errors=True)
+        try:
+            generar_compacto(fichas, temporal, version["version_sha256"], limite_documentos=None, disperso=True)
+            validar_redes(temporal)
+            temporal.rename(destino)
+        except Exception as exc:
+            shutil.rmtree(temporal, ignore_errors=True)
+            print(f"Conexiones no disponibles para esta versión: {exc}")
+    else:
+        shutil.rmtree(datos / "conexiones", ignore_errors=True)
     return resumen
 
 

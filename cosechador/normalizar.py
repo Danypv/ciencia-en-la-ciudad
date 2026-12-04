@@ -177,12 +177,18 @@ def _anio(fecha: str) -> int | None:
     return anio if 1800 <= anio <= datetime.now().year + 1 else None
 
 
+class RegistroIncompleto(ValueError):
+    """Respuesta OAI insuficiente; no constituye una eliminación."""
+
+
 def ficha(registro: ET.Element, portal: dict, nombres_conjuntos: dict[str, str]) -> dict:
     """Ficha común a partir de un <record> OAI. `portal` es la entrada de fuentes.toml."""
     cabecera = registro.find(OAI + "header")
     if cabecera is None:
-        raise ValueError("Registro OAI sin cabecera.")
+        raise RegistroIncompleto("Registro OAI sin cabecera.")
     identificador = (cabecera.findtext(OAI + "identifier") or "").strip()
+    if not identificador:
+        raise RegistroIncompleto("Registro OAI sin identificador.")
     actualizado = (cabecera.findtext(OAI + "datestamp") or "").strip()
     conjuntos = [(s.text or "").strip() for s in cabecera.findall(OAI + "setSpec") if s.text]
 
@@ -211,8 +217,9 @@ def ficha(registro: ET.Element, portal: dict, nombres_conjuntos: dict[str, str])
 
     dc = registro.find(f"{OAI}metadata/{OAI_DC}dc")
     if dc is None:
-        # Registro sin Dublin Core: se guarda como borrado para no indexar algo vacío.
-        return {**base, "borrado": True, "nota": "sin metadatos oai_dc"}
+        raise RegistroIncompleto("Registro sin metadatos oai_dc.")
+    if not _valores(dc, "title"):
+        raise RegistroIncompleto("Registro sin título recuperable.")
 
     identificadores = [t for _, t in _valores(dc, "identifier")]
     relaciones = [t for _, t in _valores(dc, "relation")]

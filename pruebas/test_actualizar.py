@@ -115,6 +115,34 @@ class PruebaActualizacionSemanal(unittest.TestCase):
         informe = (self.tmp / "datos" / "informe.md").read_text(encoding="utf-8")
         self.assertIn("No se consultó: falta la clave en OPENALEX_API_KEY", informe)
 
+    def test_excepcion_inesperada_no_detiene_otras_fuentes(self):
+        self.assertEqual(self.correr(("normal", self.oai_de("normal"))), 0)
+        almacen = actualizar.Almacen(self.tmp / "datos")
+        previos = almacen.cargar("normal")
+        original = actualizar.cosechar.cosechar_portal
+        visitados = []
+        def simular(portal, proyecto, almacen, estado):
+            visitados.append(portal["id"])
+            if portal["id"] == "normal":
+                almacen.guardar("normal", {})
+                estado["normal"] = {"dañado": True}
+                raise RuntimeError("fallo simulado")
+            return original(portal, proyecto, almacen, estado)
+        with mock.patch.object(actualizar.cosechar, "cosechar_portal", side_effect=simular):
+            self.assertEqual(self.correr(("normal", self.oai_de("normal")),
+                                         ("otro", self.oai_de("normal"))), 0)
+        self.assertEqual(visitados, ["normal", "otro"])
+        self.assertEqual(almacen.cargar("normal"), previos)
+        self.assertNotIn("dañado", almacen.estado()["normal"])
+        self.assertIn("error inesperado", (self.tmp / "datos" / "informe.md").read_text())
+
+    def test_fallo_openalex_no_detiene_indice(self):
+        with mock.patch.object(actualizar, "completar_con_openalex", side_effect=RuntimeError("fallo")):
+            self.assertEqual(self.correr(("normal", self.oai_de("normal"))), 0)
+        resumen = json.loads((self.tmp / "sitio" / "datos" / "resumen.json").read_text())
+        self.assertEqual(resumen["publicaciones"], 13)
+        self.assertIn("Enriquecimiento interrumpido", (self.tmp / "datos" / "informe.md").read_text())
+
 
 if __name__ == "__main__":
     unittest.main()

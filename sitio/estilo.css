@@ -421,3 +421,37 @@ footer.pie-pagina a:hover { color: var(--amarillo); }
   .resultado { break-inside: avoid; border-color: #ccc; }
   .tabla-revistas { min-width: 0; }
 }
+
+/* Navegación académica compartida */
+.rutas-academicas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;max-width:1100px;margin:0 auto;padding:.75rem 1rem;}
+.rutas-academicas a,.rutas-secundarias a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:.65rem .8rem;border:1px solid #d5d5d5;border-radius:.45rem;color:#171717;background:#fff;text-decoration:none;font-weight:600;text-align:center;line-height:1.3;}
+.rutas-academicas a[aria-current=page]{background:#ffb600;border-color:#ffb600;}
+.rutas-academicas a:hover,.rutas-secundarias a:hover{border-color:#171717;text-decoration:underline;}
+.rutas-academicas a:focus-visible,.rutas-secundarias a:focus-visible{outline:3px solid #171717;outline-offset:3px;}
+.rutas-secundarias{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 1.25rem;}
+@media(max-width:720px){.rutas-academicas{grid-template-columns:repeat(2,minmax(0,1fr));}.rutas-academicas a{font-size:.95rem;}}
+
+.panel-consulta{margin:.75rem 0;border:1px solid #d5d5d5;border-radius:.5rem;padding:0 .8rem;min-width:0;}
+.panel-consulta>summary{cursor:pointer;min-height:44px;padding:.75rem 0;font-weight:600;line-height:1.4;}
+.panel-consulta>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px;}
+.panel-consulta[open]>summary{margin-bottom:.5rem;}
+.solo-lectores{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.panel-consulta .filtros{min-width:0;}
+@media(max-width:600px){.panel-consulta .filtros{grid-template-columns:minmax(0,1fr);}.panel-consulta select{max-width:100%;}.ayuda-contenido code{overflow-wrap:anywhere;}}
+
+/* Las páginas analíticas admiten títulos y etiquetas extensos sin ampliar el viewport. */
+.introduccion-interior > *, .rutas-academicas > *, .obs > *, .obs section > * {min-width:0;}
+.introduccion h1,.obs h2,.obs h3,.rutas-academicas a,.rutas-secundarias a{overflow-wrap:anywhere;}
+@media(max-width:720px){.introduccion-interior{grid-template-columns:minmax(0,1fr);}.obs select{min-width:0;width:100%;max-width:100%;}.obs-cifras strong{overflow-wrap:anywhere;}.obs-volver{white-space:normal;}}
+
+/* Portada móvil: priorizar la consulta sin reducir el tamaño de lectura. */
+@media screen and (max-width:720px){
+ .pagina-buscador .cabecera{position:relative;top:auto}
+ .pagina-buscador .navegacion{min-height:64px}
+ .pagina-buscador .introduccion{padding-top:24px;padding-bottom:64px}
+ .pagina-buscador .introduccion-interior{gap:14px}
+ .pagina-buscador .cifras{margin-top:8px}
+ .pagina-buscador .enlace-metodo{margin-top:8px}
+ .pagina-buscador .busqueda-cabecera{margin-bottom:12px}
+ .pagina-buscador #q{scroll-margin-top:16px}
+}

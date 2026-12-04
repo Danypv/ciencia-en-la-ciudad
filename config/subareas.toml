@@ -56,3 +56,12 @@ otras = "Otras humanidades"
 "Artes La Revista" = "Artes visuales y escénicas"
 "Revista Colombiana de Pensamiento Estético e Historia del Arte" = "Artes visuales y escénicas"
 "Mutatis Mutandis. Revista Latinoamericana de Traducción" = "Otras humanidades"
+
+# Ampliación conservadora: títulos exactos recuperados en la cosecha experimental.
+# Clasificación editorial, no clasificación individual del artículo.
+"TeoRel, Revista de Estudios Religiosos y Teológicos" = "Teología"
+
+["Psicología"]
+orden = ["Psicología general"]
+["Psicología".revistas]
+"Pensando Psicología" = "Psicología general"

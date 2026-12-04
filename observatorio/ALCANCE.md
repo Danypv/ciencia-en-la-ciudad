@@ -1,0 +1,3 @@
+# Alcance institucional
+
+Decisión del proyecto, 3 de diciembre de 2026: priorizar revistas académicas editadas por instituciones de educación superior de Medellín y alrededores. Incluye universidades, instituciones universitarias, tecnológicas y técnicas profesionales. Entidades con oferta de educación superior y régimen especial, como SENA, requieren comprobación de adscripción editorial y alcance antes de activación. No incluir por ahora colegios, academias independientes ni centros ajenos a este ámbito. En portales multicampus, seleccionar únicamente revistas con adscripción editorial territorial documentada. No exigir DOI ni indexación. Conservar archivos históricos. No equiparar institución editora con afiliación de autores.

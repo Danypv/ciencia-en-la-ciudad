@@ -156,10 +156,10 @@ id = "ucc"
 institucion = "Universidad Cooperativa de Colombia"
 municipio = "Medellín"
 oai = "https://revistas.ucc.edu.co/index.php/index/oai"
-activo = false
+activo = true
 modo = "sets"
-sets = []
-nota = "Portal nacional. Activar cuando se confirme qué revistas se editan en Medellín y ponerlas en «sets»."
+sets = ["pe"]
+nota = "Solo Pensando Psicología: Facultad de Psicología campus Medellín-Envigado y registro ISSN 2382-3984 con lugar Medellín; editorial central en Bogotá. Ruta OJS pe; set OAI pendiente de diagnóstico. Evidencia: https://ucc.edu.co/campus-medellin-envigado/nuestro-campus/facultad-de-psicologia ; https://portal.issn.org/resource/ISSN/2382-3984 . Revisión 2026-12-03."
 
 [[portal]]
 id = "usb"
@@ -202,3 +202,93 @@ activo = true
 modo = "todo"
 excluir = []
 nota = "El portal usa direcciones sin index.php; por eso hay una dirección alternativa."
+
+[[portal]]
+id = "unac"
+institucion = "Corporación Universitaria Adventista"
+municipio = "Medellín"
+oai = "https://revistas.unac.edu.co/index.php/index/oai"
+activo = true
+modo = "todo"
+excluir = []
+nota = "Incluida por decisión del proyecto (3 dic 2026). Portal editorial oficial https://revistas.unac.edu.co/index.php/index/es: UNACIENCIA (ISSN 2027-3916, 2711-0303) y TeoRel (ISSN 2981-4022). Endpoint OAI pendiente de prueba real. Sin restricción por DOI o indexación."
+
+[[portal]]
+id = "amigo"
+institucion = "Universidad Católica Luis Amigó"
+municipio = "Medellín"
+oai = "https://revistas.ucatolicaluisamigo.edu.co/index.php/index/oai"
+activo = true
+modo = "todo"
+excluir = []
+nota = "Portal candidato con evidencia editorial https://revistas.ucatolicaluisamigo.edu.co/index.php; endpoint OAI inferido, pendiente de diagnóstico y revisión de conjuntos académicos antes de publicación."
+
+[[portal]]
+id = "remington"
+institucion = "Corporación Universitaria Remington"
+municipio = "Medellín"
+oai = "https://fer.uniremington.edu.co/index.php/index/oai"
+activo = true
+modo = "todo"
+excluir = []
+nota = "Portal candidato con evidencia editorial https://www.uniremington.edu.co/investigacion/revistas/; endpoint OAI inferido, pendiente de diagnóstico y revisión de conjuntos académicos antes de publicación."
+
+[[portal]]
+id = "colmayor"
+institucion = "Institución Universitaria Colegio Mayor de Antioquia"
+municipio = "Medellín"
+oai = "https://sinergia.colmayor.edu.co/index.php/index/oai"
+activo = true
+modo = "todo"
+excluir = []
+nota = "Portal candidato con evidencia editorial https://www.colmayor.edu.co/investigacion/; endpoint OAI inferido, pendiente de diagnóstico y revisión de conjuntos académicos antes de publicación."
+
+[[portal]]
+id = "escolme"
+institucion = "Institución Universitaria Escolme"
+municipio = "Medellín"
+oai = "https://revista.escolme.edu.co/index.php/index/oai"
+activo = true
+modo = "todo"
+excluir = []
+nota = "Portal candidato con evidencia editorial https://www.escolme.edu.co/cies/; endpoint OAI inferido, pendiente de diagnóstico y revisión de conjuntos académicos antes de publicación."
+
+[[portal]]
+id = "sena-antioquia"
+institucion = "Servicio Nacional de Aprendizaje (SENA), regional Antioquia"
+municipio = "Medellín"
+oai = "https://revistas.sena.edu.co/index.php/index/oai"
+activo = false
+modo = "sets"
+sets = ["Re_Mo", "CITEISA", "Encuentro"]
+nota = "Candidato: MODUM, CITEISA y Encuentro SENNOVA Oriente Antioqueño. Verificar adscripción editorial, naturaleza de revista académica, relación con educación superior, municipio por revista (Encuentro: Rionegro) y conjuntos OAI antes de activar. No incorporar portal nacional completo."
+
+[[portal]]
+id = "iudigital"
+institucion = "Institución Universitaria Digital de Antioquia"
+municipio = "Medellín"
+oai = "https://revistas.iudigital.edu.co/index.php/index/oai"
+activo = true
+modo = "sets"
+sets = ["ids"]
+nota = "Revista Innovación Digital y Desarrollo Sostenible, ISSN 2711-3760. OJS documentado en https://revistas.iudigital.edu.co/index.php/ids/article/download/143/112/335 . Endpoint y set pendientes de diagnóstico."
+
+[[portal]]
+id = "pascual"
+institucion = "Institución Universitaria Pascual Bravo"
+municipio = "Medellín"
+oai = "https://revistas.pascualbravo.edu.co/index.php/cintex/oai"
+activo = false
+modo = "sets"
+sets = ["cintex"]
+nota = "CINTEX, ISSN 0122-350X / 2422-2208. OJS y sede confirmados en https://revistas.pascualbravo.edu.co/index.php/cintex/about/contact . Mantener exclusión anterior hasta confirmar cambio de decisión; revisar números de memorias."
+
+[[portal]]
+id = "debora"
+institucion = "Tecnológico de Artes Débora Arango"
+municipio = "Envigado"
+oai = "https://revistaestesis.edu.co/index.php/revista/oai"
+activo = true
+modo = "todo"
+excluir = []
+nota = "Estesis, ISSN 2539-3995 / 2539-3987. OJS confirmado por https://www.editorial.deboraarango.edu.co/ y ruta histórica documentada en https://www.deboraarango.edu.co/inicio/talento-humano/recursos-digitales-de-acceso-publico/ . Endpoint inferido pendiente de prueba."

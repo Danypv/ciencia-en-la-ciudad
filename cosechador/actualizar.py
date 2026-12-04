@@ -19,6 +19,7 @@ quedan muchos menos registros que antes (más de un 10 %), se detiene sin constr
 from __future__ import annotations
 
 import argparse
+import copy
 import os
 import re
 import sys
@@ -95,7 +96,22 @@ def main(argv: list[str] | None = None) -> int:
     resumenes = []
     for portal in (x for x in portales if x["activo"]):
         print(f"Cosechando: {portal['id']} ({portal['institucion']})", flush=True)
-        r = cosechar.cosechar_portal(portal, proyecto, almacen, estado)
+        estado_previo = copy.deepcopy(estado)
+        registros_previos = almacen.cargar(portal["id"])
+        try:
+            r = cosechar.cosechar_portal(portal, proyecto, almacen, estado)
+        except Exception as error:
+            # Un fallo inesperado de una fuente no debe detener las demás.
+            # Si falla la restauración local, sí se detiene: no publicar datos dañados.
+            almacen.guardar(portal["id"], registros_previos)
+            estado.clear()
+            estado.update(estado_previo)
+            r = {"id": portal["id"], "estado": "error inesperado", "revistas": 0,
+                 "nuevos": 0, "actualizados": 0, "borrados": 0,
+                 "total": sum(not x.get("borrado") for x in registros_previos.values()),
+                 "avisos": ["Se restauraron los registros y el estado anteriores; se continúa con otros portales."],
+                 "errores": [type(error).__name__]}
+            print(f"  Aviso: {portal['id']}: {type(error).__name__}", file=sys.stderr)
         print(f"  → {r['estado']}: {r['nuevos']} nuevos, {r['actualizados']} actualizados, "
               f"{r['borrados']} borrados, {r['total']} guardados", flush=True)
         resumenes.append(r)
@@ -112,7 +128,11 @@ def main(argv: list[str] | None = None) -> int:
 
     # 2. OpenAlex
     print("Completando con OpenAlex…", flush=True)
-    texto_openalex = completar_con_openalex(datos, agente, args.maximo_openalex)
+    try:
+        texto_openalex = completar_con_openalex(datos, agente, args.maximo_openalex)
+    except Exception as error:
+        texto_openalex = (f"Enriquecimiento interrumpido ({type(error).__name__}); "
+                          "se continúa con los metadatos disponibles.")
     print(f"  → {texto_openalex}", flush=True)
 
     # 3. Índice

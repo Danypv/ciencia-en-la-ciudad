@@ -28,7 +28,7 @@ from urllib.parse import urlsplit
 
 from . import configuracion
 from .almacen import Almacen
-from .normalizar import NORMALIZADOR, ficha
+from .normalizar import NORMALIZADOR, RegistroIncompleto, ficha
 from .oai import SinConexion, TiempoAgotado, BloqueadoPorRobots, ClienteOAI, ErrorCosecha, RespuestaNoOAI
 
 
@@ -228,9 +228,14 @@ def cosechar_portal(portal: dict, proyecto: dict, almacen: Almacen, estado: dict
             previo = {**previo, "nombre": nombre}  # para los informes, que solo tienen la ruta
             print(f"  · {nombre}" + (f" (cambios desde {desde})" if desde else ""), flush=True)
             omitidos_antes, rescatadas_antes = cliente.registros_omitidos, cliente.paginas_rescatadas
+            incompletos = 0
             try:
                 for registro in cliente.list_records(formato, desde, ruta):
-                    nueva = ficha(registro, portal, conjuntos)
+                    try:
+                        nueva = ficha(registro, portal, conjuntos)
+                    except RegistroIncompleto:
+                        incompletos += 1
+                        continue
                     anterior = registros.get(nueva["id"])
                     if nueva["borrado"]:
                         if anterior and not anterior.get("borrado"):
@@ -253,10 +258,16 @@ def cosechar_portal(portal: dict, proyecto: dict, almacen: Almacen, estado: dict
             else:
                 # La fecha de una revista solo avanza si se leyó entera; en una muestra (--limite), nunca.
                 por_revista[clave] = {**previo, "resultado": "ok"}
-                if not limite:
+                if incompletos:
+                    resumen["errores"].append(f"{clave or 'portal'}: {incompletos} registros incompletos; se conservan fichas anteriores.")
+                    por_revista[clave]["resultado"] = "error"
+                elif not limite:
                     por_revista[clave]["ultima_cosecha"] = hoy
             finally:
                 omitidos = cliente.registros_omitidos - omitidos_antes
+                if omitidos:
+                    por_revista[clave] = {**previo, "resultado": "error"}
+                    resumen["errores"].append(f"{clave or 'portal'}: {omitidos} registros ilegibles; se repetirá la cosecha.")
                 if cliente.paginas_rescatadas > rescatadas_antes:
                     resumen["avisos"].append(
                         f"{clave or 'portal'}: {cliente.paginas_rescatadas - rescatadas_antes} página(s) con XML dañado; "
