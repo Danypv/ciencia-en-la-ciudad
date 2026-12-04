@@ -29,6 +29,7 @@ jobs:
             codigo=$?
             echo "$portal: salida $codigo" | tee -a informe-experimental/ejecuciones.txt
             tail -n 12 "informe-experimental/$portal.log"
+            if [ -f datos/informe.md ]; then cp datos/informe.md "informe-experimental/$portal-informe.md"; fi
           done
         shell: bash {0}
       - name: Auditar registros recuperados
@@ -55,5 +56,8 @@ jobs:
         if: always()
         with:
           name: cosecha-experimental-informe
-          path: informe-experimental/
+          path: |
+            informe-experimental/
+            datos/registros/*.gz
+            datos/estado.json
           retention-days: 3
