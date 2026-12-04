@@ -27,6 +27,9 @@ jobs:
       - run: python -m unittest discover -s pruebas -t .
       - run: node --test
       - run: python -m cosechador.construir_indice
+        env:
+          DEMAS_CONEXIONES_COMPLETAS: '1'
+      - run: python -m observatorio.validar_conexiones sitio/datos/conexiones
       - run: cat sitio/datos/estado-observatorio.json
       - run: pip install playwright
       - run: python -m playwright install --with-deps chromium
