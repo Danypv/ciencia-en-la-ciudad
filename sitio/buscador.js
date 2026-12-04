@@ -743,7 +743,8 @@ async function activarConexiones(contenedor) {
   await Promise.all(enlaces.map(async a=>{
     const id=a.dataset.conexion,p=id.slice(0,2);
     if(!m.fragmentos_redes.includes(p))return;
-    const f=await datosConexiones("redes/"+p+".json");
-    if(f && f.version_documental===m.version_documental && Array.isArray(f.datos?.[id]) && f.datos[id].length && a.isConnected)a.hidden=false;
+    const f=await datosConexiones((m.disponibilidad?"disponibilidad/":"redes/")+p+".json");
+    const existe=m.disponibilidad?Array.isArray(f?.ids)&&f.ids.includes(id):Array.isArray(f?.datos?.[id])&&f.datos[id].length>0;
+    if(f && f.version_documental===m.version_documental && existe && a.isConnected)a.hidden=false;
   }));
 }
