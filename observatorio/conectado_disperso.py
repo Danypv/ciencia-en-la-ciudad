@@ -25,3 +25,17 @@ def candidatos(motor,claves,matriz,origenes,umbral=.15,lote=8):
             fila=scores.getrow(i)
             # Margen para diferencias de redondeo en la suma.
             yield k,[claves[j] for j,s in zip(fila.indices,fila.data) if j!=posiciones[k] and s>=umbral-1e-10]
+
+def verificar(motor,k,cs,umbral=.15):
+    from heapq import nlargest
+    v=motor.vectores[k]
+    resultados=[]
+    for c in cs:
+        w=motor.vectores[c]
+        comunes=[t for t in v if t in w]
+        if len(comunes)<2: continue
+        s=sum(v[t]*w[t] for t in comunes)
+        if s>=umbral: resultados.append((c,s))
+    return [{"id":c,"similitud":round(min(1,s),6),"anio":motor.fichas[c].get("anio"),
+             "terminos_compartidos":sorted(v.keys() & motor.vectores[c].keys(),key=lambda t:(-v[t]*motor.vectores[c][t],t))[:8]}
+            for c,s in nlargest(15,resultados,key=lambda p:(p[1],p[0]))]
