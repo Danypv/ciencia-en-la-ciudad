@@ -7,6 +7,21 @@ from heapq import nlargest
 
 STOP=set("de la el los las un una unos unas en y o a por para con del al que se su sus es son como sobre entre the of and in to for with on is are a an by from as".split())
 
+# Palabras funcionales y verbos genéricos; conservar negaciones y conceptos disciplinares.
+STOP.update("""that this these those which who whom whose what when where how why
+it its they them their we our you your he she his her i me my
+was were been being be have has had having do does did doing
+will would shall should can could may might must
+make makes made making use uses used using get gets got
+also very more most some any each both such other another
+este esta estos estas ese esa esos esas aquel aquella aquellos aquellas
+ello ellos ellas nosotros vosotros usted ustedes me te le les nos
+cual cuales quien quienes cuyo cuya cuyos cuyas donde cuando cuanto
+ser sido siendo estar estado estaba estaban está están
+haber hay había han hemos hacer hace hacen hecho
+tener tiene tienen tenía tienen también muy más menos cada ambos
+otro otra otros otras mismo misma mismos mismas""".split())
+
 def tokens(texto):
     return [t for t in re.findall(r"[^\W\d_]+",unicodedata.normalize("NFC",texto).casefold()) if len(t)>2 and t not in STOP]
 
