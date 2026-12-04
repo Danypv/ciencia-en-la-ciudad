@@ -38,16 +38,16 @@ class Conectado:
     def relacionados(self,clave,desde=None,hasta=None,limite=MAX_CONEXIONES, umbral=UMBRAL_PROVISIONAL):
         if not 0 < umbral <= 1: raise ValueError('Umbral fuera de rango')
         limite=max(0,min(MAX_CONEXIONES,limite))
-        compartidos=Counter()
+        if not limite: return []
+        compartidos=defaultdict(int)
         scores=defaultdict(float)
         for t,x in self.vectores[clave].items():
             for k,y in self.postings[t]:
-                if k!=clave:
-                    scores[k]+=x*y
-                    compartidos[k]+=1
+                scores[k]+=x*y
+                compartidos[k]+=1
         def valido(k):
             a=self.fichas[k].get("anio")
             return (desde is None and hasta is None) or (isinstance(a,int) and (desde is None or a>=desde) and (hasta is None or a<=hasta))
-        mejores=nlargest(limite,((k,s) for k,s in scores.items() if s>=umbral and compartidos[k]>=2 and valido(k)),key=lambda p:(p[1],p[0]))
+        mejores=nlargest(limite,((k,s) for k,s in scores.items() if k!=clave and s>=umbral and compartidos[k]>=2 and valido(k)),key=lambda p:(p[1],p[0]))
         return [{"id":k,"similitud":round(min(1,s),6),"anio":self.fichas[k].get("anio"),
                  "terminos_compartidos":sorted(self.vectores[clave].keys() & self.vectores[k].keys(),key=lambda t:(-self.vectores[clave][t]*self.vectores[k][t],t))[:8]} for k,s in mejores]
