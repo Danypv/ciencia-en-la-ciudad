@@ -36,6 +36,8 @@ def generar_compacto(fichas,destino,version,limite_documentos=100,umbral=0.15, m
     for tipo,grupos in (("catalogo",catalogo),("redes",redes)):
         for prefijo,d in grupos.items():
             guardar(destino/tipo/(prefijo+".json"),{"version_documental":version,"datos":d})
-    informe={"esquema":1,"version_documental":version,"metodo":"tfidf-coseno-v1","umbral":umbral,"maximo":15,"universo":len(claves),"evaluadas":len(elegidas),"con_conexiones":sum(map(len,redes.values())),"completo":len(elegidas)==len(claves),"fragmentos_redes":sorted(redes),"fragmentos_catalogo":sorted(catalogo),"bytes":sum(p.stat().st_size for p in destino.rglob("*.json") if p.name!="manifest.json")}
+    for prefijo,d in redes.items():
+        guardar(destino/"disponibilidad"/(prefijo+".json"),{"version_documental":version,"ids":sorted(d)})
+    informe={"esquema":1,"disponibilidad":True,"version_documental":version,"metodo":"tfidf-coseno-v1","umbral":umbral,"maximo":15,"universo":len(claves),"evaluadas":len(elegidas),"con_conexiones":sum(map(len,redes.values())),"completo":len(elegidas)==len(claves),"fragmentos_redes":sorted(redes),"fragmentos_catalogo":sorted(catalogo),"bytes":sum(p.stat().st_size for p in destino.rglob("*.json") if p.name!="manifest.json")}
     guardar(destino/"manifest.json",informe)
     return informe
