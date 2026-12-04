@@ -1,0 +1,46 @@
+from functools import partial
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from threading import Thread
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+def main():
+    servidor=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory="sitio"))
+    Thread(target=servidor.serve_forever,daemon=True).start()
+    base=f"http://127.0.0.1:{servidor.server_port}/"
+    Path("capturas-navegacion").mkdir(exist_ok=True)
+    try:
+        with sync_playwright() as p:
+            browser=p.chromium.launch()
+            for ancho,alto in [(390,844),(1440,900)]:
+                page=browser.new_page(viewport={"width":ancho,"height":alto})
+                errores=[]
+                page.on("pageerror",lambda e:errores.append(str(e)))
+                page.goto(base)
+                page.locator(".rutas-academicas a").first.wait_for()
+                assert page.locator(".rutas-academicas a").count()==4
+                for consulta in ['educación AND ética','"artificial intelligence" OR "inteligencia artificial"']:
+                    page.locator("#q").fill(consulta)
+                    page.locator("#formulario button[type=submit]").click()
+                    page.locator("#panorama").wait_for(state="visible",timeout=90000)
+                    page.locator("#resultados li").first.wait_for(timeout=90000)
+                    assert page.locator("#total").inner_text().strip()
+                for titulo in ["Afina tu búsqueda","Analizar los resultados","Exportar resultados y registrar la búsqueda"]:
+                    panel=page.locator("summary").filter(has_text=titulo)
+                    panel.click()
+                    assert panel.evaluate("e=>e.parentElement.open")
+                    panel.click()
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+                page.screenshot(path=f"capturas-navegacion/busqueda-{ancho}.png",full_page=True)
+                for ruta in ["observatorio.html","campos.html","comparar.html","temas.html","metodo.html"]:
+                    page.goto(base+ruta)
+                    page.locator(".rutas-academicas a").first.wait_for()
+                    assert page.locator(".rutas-academicas a").count()==4
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),ruta
+                assert not errores,errores
+                page.close()
+            browser.close()
+    finally:
+        servidor.shutdown()
+if __name__=="__main__":
+    main()
