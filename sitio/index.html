@@ -85,8 +85,9 @@
         </div>
       </details>
 
+      <details class="panel-consulta"><summary>Afina tu búsqueda</summary>
       <fieldset class="filtros">
-        <legend>Afina tu búsqueda</legend>
+        <legend class="solo-lectores">Filtros y preferencias de búsqueda</legend>
         <label>Institución <select id="f-institucion"><option value="">Todas</option></select></label>
         <label>Revista <select id="f-revista"><option value="">Todas</option></select></label>
         <label hidden>Área <select id="f-area"><option value="">Todas</option></select></label>
@@ -109,11 +110,13 @@
           </select>
         </label>
       </fieldset>
+      </details>
     </form>
 
     <section class="panorama" id="panorama" hidden aria-label="Panorama de los resultados" tabindex="-1">
       <p class="total" id="total" aria-live="polite"></p>
       <p class="interpretacion" id="interpretacion" hidden></p>
+      <details class="panel-consulta"><summary>Analizar los resultados</summary>
       <div class="graficas">
         <figure>
           <figcaption>Publicaciones por año</figcaption>
@@ -151,6 +154,8 @@
           <ol class="lista-conteo" id="por-procedencia"></ol>
         </figure>
       </div>
+      </details>
+      <details class="panel-consulta"><summary>Exportar resultados y registrar la búsqueda</summary>
       <div class="exportar">
         <span>Exportar resultados</span>
         <button type="button" data-exportar="ris" title="Zotero, Mendeley, EndNote, Rayyan">RIS</button>
@@ -160,6 +165,7 @@
         <button type="button" data-exportar="registro" title="Para documentar la búsqueda en una revisión">Registro de la búsqueda</button>
         <span class="progreso" id="progreso" aria-live="polite"></span>
       </div>
+      </details>
     </section>
 
     <ol class="resultados" id="resultados" aria-label="Resultados de la búsqueda"></ol>
