@@ -40,6 +40,13 @@ def main():
                     enlace.click()
                     page.locator("#explorador").wait_for(timeout=90000)
                     assert 1<=page.locator("#resultados li").count()<=15
+                    url_red=page.url
+                    page.locator("#red svg a").first.click()
+                    page.locator("#seleccion-nodo").wait_for(state="visible")
+                    assert page.url==url_red
+                    assert page.locator("#seleccion-nodo h3").inner_text().strip()
+                    assert page.locator("#seleccion-nodo a").first.get_attribute("href").startswith("?id=")
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
                     page.screenshot(path=f"capturas-navegacion/conexiones-{ancho}.png",full_page=True)
                     page.locator("#volver-busqueda").click()
                     page.locator("#resultados li").first.wait_for(timeout=90000)
