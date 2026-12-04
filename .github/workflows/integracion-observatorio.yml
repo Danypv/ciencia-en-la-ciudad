@@ -17,11 +17,13 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
+      - run: pip install numpy scipy
       - uses: actions/checkout@v6
         with:
           ref: datos
           path: datos
       - run: python herramientas/restaurar_cosecha.py datos
+      - run: python -m unittest pruebas.test_conectado_disperso -v
       - run: python -m unittest discover -s pruebas -t .
       - run: node --test
       - run: python -m cosechador.construir_indice
