@@ -4,7 +4,7 @@ from pathlib import Path
 from observatorio.conectado import Conectado
 from observatorio.precalcular import identificador
 
-def generar_compacto(fichas,destino,version,limite_documentos=100,umbral=0.15, muestra=None, motor=None):
+def generar_compacto(fichas,destino,version,limite_documentos=100,umbral=0.15, muestra=None, motor=None, disperso=False):
     destino=Path(destino)
     destino.mkdir(parents=True,exist_ok=True)
     motor=motor if motor is not None else Conectado(fichas)
@@ -18,9 +18,14 @@ def generar_compacto(fichas,destino,version,limite_documentos=100,umbral=0.15, m
         f=motor.fichas[k]
         t=f.get("titulo") or {}
         catalogo.setdefault(i[:2],{})[i]={"titulo":t.get("es") or next(iter(t.values()),""),"anio":f.get("anio"),"revista":f.get("revista"),"institucion":f.get("institucion"),"url":f.get("url") or ("https://doi.org/"+f["doi"] if f.get("doi") else "")}
-    for k in elegidas:
+    if disperso:
+        from observatorio.conectado_disperso import preparar,candidatos,verificar
+        ks,matriz=preparar(motor)
+        resultados=((k,verificar(motor,k,cs,umbral)) for k,cs in candidatos(motor,ks,matriz,elegidas,umbral=umbral))
+    else:
+        resultados=((k,motor.relacionados(k,umbral=umbral)) for k in elegidas)
+    for k,relaciones in resultados:
         i=ids[k]
-        relaciones=motor.relacionados(k,umbral=umbral)
         if not relaciones: continue
         registrar(k)
         for r in relaciones: registrar(r["id"])
