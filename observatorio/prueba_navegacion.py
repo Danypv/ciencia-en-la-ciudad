@@ -32,11 +32,17 @@ def main():
                     panel.click()
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
                 page.screenshot(path=f"capturas-navegacion/busqueda-{ancho}.png",full_page=True)
+                incidencias=[]
                 for ruta in ["observatorio.html","campos.html","comparar.html","temas.html","metodo.html"]:
                     page.goto(base+ruta)
                     page.locator(".rutas-academicas a").first.wait_for()
                     assert page.locator(".rutas-academicas a").count()==4
-                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),ruta
+                    page.screenshot(path=f"capturas-navegacion/{ruta}-{ancho}.png",full_page=True)
+                    diagnostico=page.evaluate("""() => ({ancho:innerWidth,documento:document.documentElement.scrollWidth,elementos:[...document.querySelectorAll('body *')].map(e=>({tag:e.tagName,id:e.id,clase:String(e.className),rect:e.getBoundingClientRect().toJSON(),texto:e.textContent.slice(0,80)})).filter(e=>e.rect.width>0&&(e.rect.right>innerWidth+1||e.rect.left< -1)).slice(0,30)})""")
+                    if diagnostico["documento"]>ancho+1:
+                        print(ruta,diagnostico,flush=True)
+                        incidencias.append(ruta)
+                assert not incidencias,incidencias
                 assert not errores,errores
                 page.close()
             browser.close()
