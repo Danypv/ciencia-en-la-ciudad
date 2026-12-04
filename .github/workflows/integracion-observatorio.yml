@@ -57,3 +57,5 @@ jobs:
           retention-days: 3
 
 # Validación de la ficha contextual de Conocimiento conectado.
+
+# Recalcular redes con vocabulario funcional bilingüe depurado.
