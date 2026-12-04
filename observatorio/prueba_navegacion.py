@@ -32,6 +32,18 @@ def main():
                     panel.click()
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
                 page.screenshot(path=f"capturas-navegacion/busqueda-{ancho}.png",full_page=True)
+                if Path("sitio/datos/conexiones/manifest.json").exists():
+                    from urllib.parse import urlsplit, parse_qs
+                    enlace=page.locator("#resultados a[data-conexion]:visible").first
+                    enlace.wait_for(timeout=90000)
+                    consulta_original=parse_qs(urlsplit(page.url).query)
+                    enlace.click()
+                    page.locator("#explorador").wait_for(timeout=90000)
+                    assert 1<=page.locator("#resultados li").count()<=15
+                    page.screenshot(path=f"capturas-navegacion/conexiones-{ancho}.png",full_page=True)
+                    page.locator("#volver-busqueda").click()
+                    page.locator("#resultados li").first.wait_for(timeout=90000)
+                    assert parse_qs(urlsplit(page.url).query)==consulta_original
                 incidencias=[]
                 for ruta in ["observatorio.html","campos.html","comparar.html","temas.html","metodo.html"]:
                     page.goto(base+ruta)
