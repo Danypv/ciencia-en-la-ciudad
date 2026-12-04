@@ -31,7 +31,7 @@ jobs:
       - run: pip install playwright
       - run: python -m playwright install --with-deps chromium
       - run: python -m observatorio.prueba_navegacion
-        # Registra dimensiones y capturas de las páginas con desbordamiento.
+        # Comprueba también la adaptación de la huella documental SHA256.
       - uses: actions/upload-artifact@v4
         if: always()
         with:
