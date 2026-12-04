@@ -443,3 +443,15 @@ footer.pie-pagina a:hover { color: var(--amarillo); }
 .introduccion-interior > *, .rutas-academicas > *, .obs > *, .obs section > * {min-width:0;}
 .introduccion h1,.obs h2,.obs h3,.rutas-academicas a,.rutas-secundarias a{overflow-wrap:anywhere;}
 @media(max-width:720px){.introduccion-interior{grid-template-columns:minmax(0,1fr);}.obs select{min-width:0;width:100%;max-width:100%;}.obs-cifras strong{overflow-wrap:anywhere;}.obs-volver{white-space:normal;}}
+
+/* Portada móvil: priorizar la consulta sin reducir el tamaño de lectura. */
+@media screen and (max-width:720px){
+ .pagina-buscador .cabecera{position:relative;top:auto}
+ .pagina-buscador .navegacion{min-height:64px}
+ .pagina-buscador .introduccion{padding-top:24px;padding-bottom:64px}
+ .pagina-buscador .introduccion-interior{gap:14px}
+ .pagina-buscador .cifras{margin-top:8px}
+ .pagina-buscador .enlace-metodo{margin-top:8px}
+ .pagina-buscador .busqueda-cabecera{margin-bottom:12px}
+ .pagina-buscador #q{scroll-margin-top:16px}
+}
