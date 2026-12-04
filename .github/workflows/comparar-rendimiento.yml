@@ -16,11 +16,13 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt numpy scipy
       - uses: actions/checkout@v6
         with:
           ref: datos
           path: datos
       - run: python herramientas/restaurar_cosecha.py datos
       - run: python -m unittest discover -s pruebas -t .
-      - run: python -m observatorio.comparar_rendimiento --datos datos | tee -a "$GITHUB_STEP_SUMMARY"
+      - run: |
+          set -o pipefail
+          python -m observatorio.comparar_rendimiento --datos datos | tee -a "$GITHUB_STEP_SUMMARY"
