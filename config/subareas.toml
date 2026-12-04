@@ -59,4 +59,9 @@ otras = "Otras humanidades"
 
 # Ampliación conservadora: títulos exactos recuperados en la cosecha experimental.
 # Clasificación editorial, no clasificación individual del artículo.
-["Artes y humanidades".revistas."__placeholder__"]
+"TeoRel, Revista de Estudios Religiosos y Teológicos" = "Teología"
+
+["Psicología"]
+orden = ["Psicología general"]
+["Psicología".revistas]
+"Pensando Psicología" = "Psicología general"
