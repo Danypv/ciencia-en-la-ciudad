@@ -274,6 +274,7 @@ function guardarEnDireccion(consulta, orden) {
   }
   if (orden !== ORDEN_POR_DEFECTO) p.set("orden", orden);
   history.replaceState(null, "", p.toString() ? `?${p}` : location.pathname);
+  estado.direccionConsulta = location.href;
 }
 
 function mostrarPanorama(busqueda) {
@@ -399,7 +400,7 @@ function tarjeta(r) {
       <button type="button" data-accion="resumen" aria-expanded="false">Resumen y datos</button>
       <label class="marcar"><input type="checkbox" data-accion="seleccionar"${marcado}> En mi selección</label>
       ${doi}
-      ${/^[a-f0-9]{64}$/.test(m.conexion_id || "") ? `<a data-conexion="${m.conexion_id}" href="conectado.html?id=${m.conexion_id}" hidden>Explorar conexiones</a>` : ""}
+      ${/^[a-f0-9]{64}$/.test(m.conexion_id || "") ? `<a data-conexion="${m.conexion_id}" href="conectado.html?id=${m.conexion_id}&amp;volver=${encodeURIComponent(location.search)}" hidden>Explorar conexiones</a>` : ""}
     </div>
     <div class="panel panel-cita" hidden></div>
     <div class="panel panel-resumen" hidden>
