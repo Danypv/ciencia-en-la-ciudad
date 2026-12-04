@@ -17,6 +17,15 @@ def validar(base):
         grupos[tipo]=todos
     catalogo,redes=grupos["catalogo"],grupos["redes"]
     if len(redes)!=m["con_conexiones"]: raise ValueError("Total de redes inconsistente")
+    if m.get("disponibilidad"):
+        disponibles=set()
+        for prefijo in m["fragmentos_redes"]:
+            f=json.loads((base/"disponibilidad"/(prefijo+".json")).read_text())
+            ids=f["ids"]
+            if f["version_documental"]!=m["version_documental"] or len(ids)!=len(set(ids)) or any(not i.startswith(prefijo) for i in ids):
+                raise ValueError("Disponibilidad inválida")
+            disponibles.update(ids)
+        if disponibles!=set(redes): raise ValueError("Disponibilidad y redes inconsistentes")
     total=0
     for id,relaciones in redes.items():
         if id not in catalogo or not 1<=len(relaciones)<=15: raise ValueError("Red inválida")
