@@ -96,7 +96,7 @@ def render(sitio, data=None):
     ids=set(re.findall(r'\bid="([^"]+)"',method))
     label=str(data.get('navigation_label') or '')
     def labels(text):
-        return re.sub(r'(<a\b[^>]*href="metodo.html"[^>]*>)[\s\S]*?</a>',lambda m:m[0] if 'Fuentes y metodología' in m[0] else (m[1]+html.escape(label)+'</a>' if label else ''),text)
+        return re.sub(r'(<a\b[^>]*href="metodo.html"[^>]*>)[\s\S]*?</a>',lambda m:(m[0] if 'Fuentes y metodología' in m[0] else m[1]+html.escape(label)+'</a>') if label else '',text)
     if (sitio/'metodo.html').exists():(sitio/'metodo.html').write_text(anclas(labels(method),ids,True))
     if (sitio/'index.html').exists():
         index=(templates/'buscador.html').read_text()
