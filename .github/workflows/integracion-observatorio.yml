@@ -55,3 +55,5 @@ jobs:
             sitio/datos/estado-observatorio.json
             sitio/datos/resumen.json
           retention-days: 3
+
+# Validación de la ficha contextual de Conocimiento conectado.
