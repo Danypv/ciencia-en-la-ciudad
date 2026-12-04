@@ -8,6 +8,7 @@ on:
       - 'cosechador/**'
       - 'herramientas/restaurar_cosecha.py'
       - 'config/**'
+      - 'observatorio/**'
       - 'plantillas/**'
       - 'requirements.txt'
       - '.github/workflows/publicar.yml'
@@ -17,11 +18,12 @@ permissions:
   contents: write
 
 concurrency:
-  group: publicar-buscador
-  cancel-in-progress: true
+  group: ciencia-en-la-ciudad-produccion
+  cancel-in-progress: false
 
 jobs:
   construir:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -48,9 +50,13 @@ jobs:
           python-version: '3.12'
           cache: pip
       - name: Instalar Pagefind
-        run: python -m pip install -r requirements.txt
+        run: python -m pip install -r requirements.txt numpy scipy
       - name: Construir el índice completo sin volver a cosechar
+        env:
+          DEMAS_CONEXIONES_COMPLETAS: '1'
         run: python -u -m cosechador.construir_indice
+      - name: Validar conexiones antes de publicar
+        run: python -m observatorio.validar_conexiones sitio/datos/conexiones
       - name: Resumir la construcción
         run: |
           python - <<'PYTHON'
