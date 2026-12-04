@@ -21,3 +21,10 @@ class ConectadoTest(unittest.TestCase):
         self.assertEqual(len(m.relacionados("p/0",limite=100)),15)
         self.assertEqual(m.relacionados("p/aislado"),[])
         self.assertEqual(m.relacionados("p/0",limite=0),[])
+
+    def test_vocabulario_bilingue(self):
+        from observatorio.conectado import tokens
+        self.assertEqual(tokens("that make use this ética education también hacer"),["ética","education"])
+        self.assertEqual(tokens("no not justicia justice"),["not","justicia","justice"])
+        m=Conectado([{"portal":"p","id":"1","titulo":{"en":"that make use mineralogy"}},{"portal":"p","id":"2","titulo":{"en":"that make use theology"}}])
+        self.assertEqual(m.relacionados("p/1"),[])
