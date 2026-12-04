@@ -21,3 +21,6 @@
 .obs-comparacion-fila{display:grid;grid-template-columns:4rem repeat(2,minmax(0,1fr));gap:12px;border-bottom:1px solid var(--linea);padding:12px 0}
 .obs-comparacion-fila div{display:grid;gap:4px;font-size:.95rem;overflow-wrap:anywhere}
 @media(max-width:600px){.obs-comparacion,.obs-comparacion-fila{grid-template-columns:1fr}}
+
+/* Mantener íntegra y legible la huella documental en pantallas estrechas. */
+.obs-nota, .obs #version {overflow-wrap:anywhere; min-width:0; max-width:100%;}
