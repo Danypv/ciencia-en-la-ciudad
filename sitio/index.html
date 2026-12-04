@@ -37,7 +37,7 @@
       </nav>
     </div>
   </header>
-<nav class="rutas-academicas" aria-label="Herramientas de Ciencia en la ciudad"><a href="./" aria-current="page">Buscar publicaciones</a><a href="observatorio.html">Explorar el conocimiento</a><a href="comparar.html">Comparar instituciones</a><a href="metodo.html">Consultar los datos</a></nav>
+<nav class="rutas-academicas" aria-label="Herramientas de Ciencia en la ciudad"><a href="./" aria-current="page">Buscar publicaciones</a><a href="observatorio.html">Explorar por áreas y años</a><a href="comparar.html">Comparar instituciones</a><a href="metodo.html">Fuentes y metodología</a></nav>
 
   <section class="introduccion" aria-labelledby="titulo">
     <div class="contenedor introduccion-interior">
@@ -56,7 +56,7 @@
   <main class="contenedor">
     <form class="busqueda" id="formulario" role="search">
       <div class="busqueda-cabecera">
-        <h2>Explora las publicaciones</h2>
+        <h2>Encuentra publicaciones académicas</h2>
       </div>
       <div class="principal">
         <label class="rotulo" for="q">Tema, concepto o palabra, en español o en inglés</label>
@@ -68,7 +68,7 @@
       </div>
 
       <details class="ayuda-busqueda">
-        <summary>Ayuda para buscar</summary>
+        <summary>Búsqueda especializada y operadores booleanos</summary>
         <div class="ayuda-contenido">
           <dl class="sintaxis">
             <dt><code>calidad del aire</code></dt><dd>Registros que tengan todas esas palabras, en cualquier orden.</dd>
@@ -77,6 +77,7 @@
             <dt><code>salud NO mental</code></dt><dd>Sin esa palabra. También <code>NOT</code> o <code>salud -mental</code>.</dd>
             <dt><code>ciudad Y memoria</code></dt><dd>Las dos, igual que escribirlas seguidas. También <code>AND</code>.</dd>
             <dt><code>(metro O cable) Y ladera</code></dt><dd>Los paréntesis agrupan.</dd>
+            <dt><code>("artificial intelligence" OR "inteligencia artificial") AND (ethics OR ética)</code></dt><dd>Combina términos en español e inglés en una misma consulta.</dd>
             <dt><code>educa*</code></dt><dd>Palabras que empiezan así: educación, educativo, educar…</dd>
           </dl>
           <p>Los operadores van en mayúsculas. En minúsculas, «y», «o» y «no» son palabras corrientes, para que una búsqueda como <code>violencia no letal</code> no cambie de sentido.</p>
@@ -101,7 +102,7 @@
             <option value="antiguas">Más antiguas</option>
           </select>
         </label>
-        <label>Ver en
+        <label>Idioma de visualización
           <select id="vista">
             <option value="es">Español</option>
             <option value="en">Inglés</option>
