@@ -1,0 +1,27 @@
+name: Red documental completa experimental
+on:
+  push:
+    branches: [observatorio-v2]
+    paths: ['.github/workflows/red-completa-experimental.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  red:
+    if: github.ref == 'refs/heads/observatorio-v2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt numpy scipy
+      - uses: actions/checkout@v6
+        with:
+          ref: datos
+          path: corpus-red
+      - run: |
+          set -o pipefail
+          python -m observatorio.generar_red_completa --datos corpus-red --salida red-experimental --version "$(git -C corpus-red rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
+      - run: python -m observatorio.validar_conexiones red-experimental
