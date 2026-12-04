@@ -438,3 +438,8 @@ footer.pie-pagina a:hover { color: var(--amarillo); }
 .solo-lectores{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
 .panel-consulta .filtros{min-width:0;}
 @media(max-width:600px){.panel-consulta .filtros{grid-template-columns:minmax(0,1fr);}.panel-consulta select{max-width:100%;}.ayuda-contenido code{overflow-wrap:anywhere;}}
+
+/* Las páginas analíticas admiten títulos y etiquetas extensos sin ampliar el viewport. */
+.introduccion-interior > *, .rutas-academicas > *, .obs > *, .obs section > * {min-width:0;}
+.introduccion h1,.obs h2,.obs h3,.rutas-academicas a,.rutas-secundarias a{overflow-wrap:anywhere;}
+@media(max-width:720px){.introduccion-interior{grid-template-columns:minmax(0,1fr);}.obs select{min-width:0;width:100%;max-width:100%;}.obs-cifras strong{overflow-wrap:anywhere;}.obs-volver{white-space:normal;}}
