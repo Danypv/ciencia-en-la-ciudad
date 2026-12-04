@@ -31,7 +31,7 @@ jobs:
       - run: pip install playwright
       - run: python -m playwright install --with-deps chromium
       - run: python -m observatorio.prueba_navegacion
-        # Verifica la interfaz regenerada y el respeto a la configuración editorial.
+        # Verifica también el ajuste de las páginas analíticas a pantallas estrechas.
       - uses: actions/upload-artifact@v4
         if: always()
         with:
