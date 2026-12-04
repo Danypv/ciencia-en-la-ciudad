@@ -28,6 +28,15 @@ jobs:
       - run: node --test
       - run: python -m cosechador.construir_indice
       - run: cat sitio/datos/estado-observatorio.json
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m observatorio.prueba_navegacion
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas-navegacion
+          path: capturas-navegacion
+          retention-days: 3
       - uses: actions/upload-artifact@v4
         with:
           name: informe-integracion
