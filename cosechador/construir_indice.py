@@ -560,7 +560,7 @@ def construir(carpeta_datos: Path, carpeta_sitio: Path, proyecto: dict | None = 
         shutil.rmtree(destino, ignore_errors=True)
         shutil.rmtree(temporal, ignore_errors=True)
         try:
-            generar_compacto(fichas, temporal, version["version_sha256"], limite_documentos=None)
+            generar_compacto(fichas, temporal, version["version_sha256"], limite_documentos=None, disperso=True)
             validar_redes(temporal)
             temporal.rename(destino)
         except Exception as exc:
