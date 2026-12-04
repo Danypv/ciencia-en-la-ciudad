@@ -1,0 +1,26 @@
+name: Comparar rendimiento de conexiones
+on:
+  push:
+    branches: [observatorio-v2]
+    paths: ['.github/workflows/comparar-rendimiento.yml','observatorio/comparar_rendimiento.py']
+permissions:
+  contents: read
+jobs:
+  comparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/checkout@v6
+        with:
+          ref: datos
+          path: datos
+      - run: python herramientas/restaurar_cosecha.py datos
+      - run: python -m unittest discover -s pruebas -t .
+      - run: python -m observatorio.comparar_rendimiento --datos datos | tee -a "$GITHUB_STEP_SUMMARY"
