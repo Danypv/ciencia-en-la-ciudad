@@ -123,7 +123,8 @@ def titulo_para_citar(ficha: dict) -> str:
 
 def enlace(ficha: dict) -> str:
     if ficha.get("url"):
-        return ficha["url"]
+        from cosechador.normalizar import enlace_contexto_ojs
+        return enlace_contexto_ojs(ficha["url"], ficha.get("revista_ruta", ""))
     if ficha.get("doi"):
         return f"https://doi.org/{ficha['doi']}"
     return ""
