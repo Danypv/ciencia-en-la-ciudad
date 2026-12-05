@@ -540,6 +540,10 @@ def construir(carpeta_datos: Path, carpeta_sitio: Path, proyecto: dict | None = 
     from observatorio.campos import construir_campos
     indicadores["campos"] = construir_campos(fichas, areas)
     indicadores["version_documental"] = version
+    from observatorio.procedencia import construir_procedencia
+    procedencia = construir_procedencia(fichas, openalex)
+    procedencia["version_documental"] = version
+    escribir("procedencia.json", procedencia)
     escribir("observatorio.json", indicadores)
     from observatorio.conceptos import construir_conceptos
     conceptos = construir_conceptos(fichas)
