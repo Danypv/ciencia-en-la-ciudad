@@ -455,3 +455,20 @@ footer.pie-pagina a:hover { color: var(--amarillo); }
  .pagina-buscador .busqueda-cabecera{margin-bottom:12px}
  .pagina-buscador #q{scroll-margin-top:16px}
 }
+
+/* Acciones documentales y análisis adaptable, sin reducir la tipografía. */
+.acciones a[data-conexion]:not([hidden]) {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 15px;border:1px solid var(--amarillo);border-radius:var(--radio-control);background:var(--amarillo);color:var(--negro);font-weight:600;text-decoration:none;max-width:100%;text-align:center;}
+.acciones a[data-conexion]:hover {border-color:var(--negro);}
+.acciones a[data-conexion]:focus-visible {outline:3px solid var(--negro);outline-offset:3px;}
+.acciones a[data-conexion] svg {width:19px;height:19px;flex:none;}
+.graficas {grid-template-columns:minmax(0,2fr) minmax(0,1fr);}
+.graficas-openalex,.graficas-indexacion {grid-template-columns:repeat(2,minmax(0,1fr));}
+.graficas > *, .panorama, .panel-consulta, .lista-conteo li > * {min-width:0;max-width:100%;overflow-wrap:anywhere;}
+.lista-conteo .n {flex:none;}
+.barras .barra {min-width:0;}
+@media(max-width:720px){
+ .graficas,.graficas-openalex,.graficas-indexacion {grid-template-columns:minmax(0,1fr);gap:20px;}
+ .barras {gap:1px;}
+ .rutas-academicas {padding-block:16px;}
+ .nota-indexacion {margin:0;}
+}
