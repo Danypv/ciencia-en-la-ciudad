@@ -24,3 +24,5 @@
 
 /* Mantener íntegra y legible la huella documental en pantallas estrechas. */
 .obs-nota, .obs #version {overflow-wrap:anywhere; min-width:0; max-width:100%;}
+
+.procedencia-serie .obs-fila {grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:10px;align-items:center;overflow-wrap:anywhere;}
