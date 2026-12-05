@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import html
 import re
+from urllib.parse import urlsplit, urlunsplit
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
@@ -143,6 +144,17 @@ def _doi(identificadores: list[str]) -> str:
     return ""
 
 
+def enlace_contexto_ojs(url: str, revista_ruta: str) -> str:
+    """Restituye el contexto de revista indicado por el set OAI, sin cambiar el ID."""
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", revista_ruta or "") or revista_ruta == "index":
+        return url
+    u = urlsplit(url)
+    if u.scheme not in ("http", "https") or not u.hostname:
+        return url
+    ruta = re.sub(r"(/index\\.php/)index(/(?:[A-Za-z]{2,3}(?:[_-][A-Za-z]{2,4})?/)?article/view/[^/]+)", lambda m: m[1]+revista_ruta+m[2], u.path, count=1)
+    return urlunsplit((u.scheme,u.netloc,ruta,u.query,u.fragment))
+
+
 def _url_articulo(identificadores: list[str]) -> str:
     """Dirección de la página del artículo en su revista (no la del DOI)."""
     enlaces = [i for i in identificadores if i.startswith(("http://", "https://")) and "doi.org/" not in i]
@@ -251,7 +263,7 @@ def ficha(registro: ET.Element, portal: dict, nombres_conjuntos: dict[str, str])
         "tipo": _sin_repetir([t for _, t in _valores(dc, "type")]),
         "idioma": idioma_corto(next((t for _, t in _valores(dc, "language")), "")),
         "doi": _doi(identificadores),
-        "url": _url_articulo(identificadores),
+        "url": enlace_contexto_ojs(_url_articulo(identificadores), revista_ruta),
         "archivos": [r for r in relaciones if r.startswith(("http://", "https://")) and "/article/" in r],
         "issn": _sin_repetir([m for f in fuentes for m in RE_ISSN.findall(f)]),
         "fuente": texto_fuente,
