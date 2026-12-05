@@ -37,3 +37,40 @@ jobs:
           print({k:v for k,v in g.items() if isinstance(v,(int,float))})
           print("Paises:",len(g["paises"]),"Instituciones:",len(g["instituciones"]))
           PY
+
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+          from functools import partial
+          from threading import Thread
+          from playwright.sync_api import sync_playwright
+          server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory="sitio"))
+          Thread(target=server.serve_forever,daemon=True).start()
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for ancho in (390,1440):
+                  page=browser.new_page(viewport={"width":ancho,"height":844})
+                  errores=[]
+                  page.on("pageerror",lambda e: errores.append(str(e)))
+                  page.goto(f"http://127.0.0.1:{server.server_port}/observatorio.html")
+                  page.get_by_role("link",name="Procedencia y colaboración académica").click()
+                  page.locator("#panel").wait_for(state="visible")
+                  assert page.locator("#paises tbody tr").count()>0
+                  total=page.locator("#total").inner_text()
+                  page.locator("#editora").select_option(index=1)
+                  assert page.locator("#total").inner_text()!=total
+                  assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                  assert not errores, errores
+                  page.screenshot(path=f"procedencia-{ancho}.png",full_page=False)
+                  page.close()
+              browser.close()
+          server.shutdown()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas-procedencia
+          path: procedencia-*.png
+          retention-days: 3
