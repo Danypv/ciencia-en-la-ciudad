@@ -15,7 +15,7 @@ function pintar(d){
  $("total").textContent=fmt.format(p.total_corpus);
  $("cobertura").textContent=fmt.format(p.con_afiliacion_identificada)+" ("+(p.cobertura_porcentaje??0)+" %)";
  $("faltantes").textContent=fmt.format(p.sin_afiliacion_identificada);
- $("nota").textContent=fmt.format(p.con_pais_identificado)+" publicaciones con país identificado; "+fmt.format(p.colaboracion_internacional_observada)+" con afiliaciones en más de un país; "+fmt.format(p.coautoria_internacional_identificada)+" con coautoría internacional identificada. Recuentos no excluyentes.";
+ $("nota").textContent=fmt.format(p.con_pais_identificado)+" publicaciones con país identificado; "+fmt.format(p.colaboracion_internacional_observada)+" con afiliaciones en más de un país; "+fmt.format(p.coautoria_internacional_identificada)+" con coautoría internacional identificada. Estos recuentos no excluyentes no representan colaboraciones con la institución editora.";
  tabla("paises",Object.entries(p.paises).map(([c,n])=>[pais(c),n]));
  const lista=$("grafico-paises");lista.replaceChildren();
  const filas=Object.entries(p.paises).sort((a,b)=>b[1]-a[1]).slice(0,12);
