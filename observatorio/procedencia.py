@@ -1,6 +1,7 @@
 """Afiliaciones observadas por publicación; no nacionalidad ni producción total."""
 from collections import Counter, defaultdict
 from observatorio.afiliaciones import indicadores_afiliacion
+from observatorio.autoria import indicadores_autoria
 
 def construir_procedencia(fichas, oa):
     from cosechador.construir_indice import clave_ficha
@@ -31,6 +32,7 @@ def construir_procedencia(fichas, oa):
                     colaboracion_internacional_observada=internacional,
                     coautoria_interinstitucional_identificada=coautoria,
                     coautoria_internacional_identificada=coautoria_internacional)
+        base['autoria']=indicadores_autoria(fs)
         return base
     return {"esquema": 1, "global": perfil(fichas),
             "editoras": {k: perfil(v) for k,v in sorted(grupos.items())}}
