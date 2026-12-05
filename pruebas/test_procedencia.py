@@ -15,3 +15,15 @@ class TestProcedencia(unittest.TestCase):
         self.assertEqual(p["colaboracion_internacional_observada"],1)
         self.assertEqual(p["coapariciones"][0]["publicaciones"],1)
         self.assertEqual(r["editoras"]["Editora"],p)
+
+    def test_distinguir_coautoria(self):
+        f={"portal":"p","id":"1","institucion":"Editora"}
+        a={"openalex_id":"A","pais":"CO"}
+        b={"openalex_id":"B","pais":"MX"}
+        oa={"p/1":{"afiliaciones":[{"autor_openalex_id":"X","instituciones":[a,b]}]}}
+        p=construir_procedencia([f],oa)["global"]
+        self.assertEqual(p["colaboracion_internacional_observada"],1)
+        self.assertEqual(p["coautoria_internacional_identificada"],0)
+        oa["p/1"]["afiliaciones"].append({"autor_openalex_id":"Y","instituciones":[b]})
+        p=construir_procedencia([f],oa)["global"]
+        self.assertEqual(p["coautoria_internacional_identificada"],1)
