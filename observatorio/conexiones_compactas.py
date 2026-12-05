@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 from observatorio.conectado import Conectado
+from cosechador.normalizar import enlace_contexto_ojs
 from observatorio.precalcular import identificador
 
 def generar_compacto(fichas,destino,version,limite_documentos=100,umbral=0.15, muestra=None, motor=None, disperso=False):
@@ -17,7 +18,7 @@ def generar_compacto(fichas,destino,version,limite_documentos=100,umbral=0.15, m
         i=ids[k]
         f=motor.fichas[k]
         t=f.get("titulo") or {}
-        catalogo.setdefault(i[:2],{})[i]={"titulo":t.get("es") or next(iter(t.values()),""),"anio":f.get("anio"),"revista":f.get("revista"),"institucion":f.get("institucion"),"url":f.get("url") or ("https://doi.org/"+f["doi"] if f.get("doi") else "")}
+        catalogo.setdefault(i[:2],{})[i]={"titulo":t.get("es") or next(iter(t.values()),""),"anio":f.get("anio"),"revista":f.get("revista"),"institucion":f.get("institucion"),"url":enlace_contexto_ojs(f.get("url") or "", f.get("revista_ruta","")) or ("https://doi.org/"+f["doi"] if f.get("doi") else "")}
     if disperso:
         from observatorio.conectado_disperso import preparar,candidatos,verificar
         ks,matriz=preparar(motor)
