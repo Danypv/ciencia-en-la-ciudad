@@ -74,3 +74,6 @@ jobs:
           name: capturas-procedencia
           path: procedencia-*.png
           retention-days: 3
+      - name: Piloto limitado de afiliaciones sin DOI
+        timeout-minutes: 15
+        run: python -m observatorio.piloto_afiliaciones
