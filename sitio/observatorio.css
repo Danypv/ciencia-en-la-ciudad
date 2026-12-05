@@ -24,3 +24,16 @@
 
 /* Mantener íntegra y legible la huella documental en pantallas estrechas. */
 .obs-nota, .obs #version {overflow-wrap:anywhere; min-width:0; max-width:100%;}
+
+/* Adaptación de indicadores y comparaciones a pantallas estrechas. */
+.obs,.obs section,.obs form,.obs details,.obs-comparacion > *, .obs-perfil > *, .obs-cifras > * {min-width:0;max-width:100%;overflow-wrap:anywhere;}
+.obs input[type=search] {box-sizing:border-box;width:100%;min-width:0;max-width:100%;font:inherit;padding:12px;border:1px solid var(--linea);border-radius:12px;}
+.obs table {table-layout:fixed;overflow-wrap:anywhere;}
+.obs td,.obs th {overflow-wrap:anywhere;}
+.obs-fila {grid-template-columns:minmax(0,3.5rem) minmax(0,1fr) minmax(0,4.5rem);}
+@media(max-width:720px){
+ .obs-comparacion,.obs-cifras,.obs-comparacion-fila {grid-template-columns:minmax(0,1fr);}
+ .obs-perfil {padding:16px;}
+ .rutas-secundarias > a {flex:1 1 100%;min-width:0;}
+ .obs-comparacion-fila {gap:8px;}
+}
