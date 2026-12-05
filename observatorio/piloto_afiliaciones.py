@@ -1,5 +1,6 @@
-"""Piloto de solo lectura: máximo dos artículos sin DOI por portal."""
+"""Piloto de solo lectura: máximo diez artículos sin DOI por portal accesible."""
 import json
+from datetime import datetime, timezone
 import random
 import time
 import urllib.request
@@ -27,6 +28,8 @@ def main():
             grupos[f["portal"]].append(f)
     rng=random.Random(2026)
     informe=[]
+    evidencia=[]
+    accesibles={"unal","ces","itm","iue","ucn","unaula","eafit","iudigital"}
     robots={}
     detenidos=set()
     def pedir(url, limite):
@@ -38,10 +41,10 @@ def main():
             return contenido.decode(r.headers.get_content_charset() or "utf-8",errors="replace")
     for portal in portales:
         fs=grupos.get(portal["id"],[])
-        if not portal.get("activo") or not fs:
+        if not portal.get("activo") or not fs or portal["id"] not in accesibles:
             continue
         host=urlsplit(portal["oai"] if "oai" in portal else portal.get("endpoint","")).hostname
-        for f in rng.sample(sorted(fs,key=lambda x:x["id"]),min(2,len(fs))):
+        for f in rng.sample(sorted(fs,key=lambda x:x["id"]),min(10,len(fs))):
             u=urlsplit(f["url"])
             fila={"portal":portal["id"],"estado":"omitido","con_afiliacion":False}
             informe.append(fila)
@@ -60,10 +63,12 @@ def main():
                 if not robots[origen].can_fetch(nombre,f["url"]):
                     fila["estado"]="robots";continue
                 d=extraer(pedir(f["url"],2097152))
+                evidencia.append({"portal":f["portal"],"id":f["id"],"url":f["url"],"consultado":datetime.now(timezone.utc).isoformat(),"metadatos":d,"verificado":False})
                 fila.update(estado="leido",con_afiliacion=bool(d["afiliaciones_sin_autor"] or any(a["afiliaciones_declaradas"] for a in d["autores"])))
             except Exception as e:
                 fila["estado"]=f"error_{getattr(e,'code',type(e).__name__)}"
                 detenidos.add(u.netloc)
+    Path("evidencia-afiliaciones.json").write_text(json.dumps(evidencia,ensure_ascii=False,indent=2))
     print(json.dumps(informe,ensure_ascii=False))
     Path("piloto-afiliaciones.json").write_text(json.dumps(informe,ensure_ascii=False,indent=2))
 
