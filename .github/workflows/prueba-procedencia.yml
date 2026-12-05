@@ -39,6 +39,12 @@ jobs:
           assert 0 <= g["coautoria_interinstitucional_identificada"] <= g["con_afiliacion_identificada"]
           assert sum(e["total_corpus"] for e in p["editoras"].values()) == g["total_corpus"]
           print({k:v for k,v in g.items() if isinstance(v,(int,float))})
+          for perfil in [g,*p["editoras"].values()]:
+              a=perfil["autoria"]
+              assert sum(a[k] for k in ("una_firma","varias_firmas","sin_dato"))==perfil["total_corpus"]
+              for k in ("una_firma","varias_firmas","sin_dato"):
+                  assert sum(v[k] for v in a["por_anio"].values())==a[k]
+          print("Autoría:",{k:v for k,v in g["autoria"].items() if k!="por_anio"})
           print("Paises:",len(g["paises"]),"Instituciones:",len(g["instituciones"]))
           PY
 
@@ -64,6 +70,9 @@ jobs:
                   assert page.locator("#grafico-paises .obs-fila").count()>0
                   page.locator("summary").filter(has_text="Consultar todos los países").click()
                   assert page.locator("#paises tbody tr").count()>0
+                  page.get_by_text("Evolución anual de la autoría",exact=True).click()
+                  assert page.locator("#autoria-anual tr").count()>1
+                  assert page.locator("#varias-firmas").inner_text()
                   total=page.locator("#total").inner_text()
                   page.locator("#editora").select_option(index=1)
                   assert page.locator("#total").inner_text()!=total
