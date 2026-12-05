@@ -1,0 +1,39 @@
+name: Validar procedencia académica
+on:
+  push:
+    branches: [procedencia-academica]
+    paths: ['.github/workflows/prueba-procedencia.yml']
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/checkout@v6
+        with:
+          ref: datos
+          path: datos
+      - run: python herramientas/restaurar_cosecha.py datos
+      - run: python -m unittest discover -s pruebas -t .
+      - run: node --check sitio/procedencia.js
+      - run: python -m cosechador.construir_indice
+      - run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=Path("sitio/datos")
+          p=json.loads((d/"procedencia.json").read_text())
+          r=json.loads((d/"resumen.json").read_text())
+          g=p["global"]
+          assert g["total_corpus"]==r["publicaciones"]
+          assert g["con_afiliacion_identificada"]+g["sin_afiliacion_identificada"]==g["total_corpus"]
+          assert p["version_documental"]==r["version_documental"]
+          print({k:v for k,v in g.items() if isinstance(v,(int,float))})
+          print("Paises:",len(g["paises"]),"Instituciones:",len(g["instituciones"]))
+          PY
