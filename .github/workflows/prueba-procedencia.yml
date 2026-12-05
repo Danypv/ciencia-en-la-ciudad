@@ -3,6 +3,7 @@ on:
   push:
     branches: [procedencia-academica]
     paths: ['.github/workflows/prueba-procedencia.yml']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -34,6 +35,9 @@ jobs:
           assert g["total_corpus"]==r["publicaciones"]
           assert g["con_afiliacion_identificada"]+g["sin_afiliacion_identificada"]==g["total_corpus"]
           assert p["version_documental"]==r["version_documental"]
+          assert 0 <= g["coautoria_internacional_identificada"] <= g["colaboracion_internacional_observada"] <= g["con_pais_identificado"]
+          assert 0 <= g["coautoria_interinstitucional_identificada"] <= g["con_afiliacion_identificada"]
+          assert sum(e["total_corpus"] for e in p["editoras"].values()) == g["total_corpus"]
           print({k:v for k,v in g.items() if isinstance(v,(int,float))})
           print("Paises:",len(g["paises"]),"Instituciones:",len(g["instituciones"]))
           PY
@@ -77,10 +81,11 @@ jobs:
           path: procedencia-*.png
           retention-days: 3
       - name: Piloto limitado de afiliaciones sin DOI
+        if: github.event_name == 'workflow_dispatch'
         timeout-minutes: 15
         run: python -m observatorio.piloto_afiliaciones
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: github.event_name == 'workflow_dispatch' && always()
         with:
           name: evidencia-afiliaciones
           path: |
