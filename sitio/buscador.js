@@ -400,7 +400,7 @@ function tarjeta(r) {
       <button type="button" data-accion="resumen" aria-expanded="false">Resumen y datos</button>
       <label class="marcar"><input type="checkbox" data-accion="seleccionar"${marcado}> En mi selección</label>
       ${doi}
-      ${/^[a-f0-9]{64}$/.test(m.conexion_id || "") ? `<a data-conexion="${m.conexion_id}" href="conectado.html?id=${m.conexion_id}&amp;volver=${encodeURIComponent(location.search)}" hidden>Explorar conexiones</a>` : ""}
+      ${/^[a-f0-9]{64}$/.test(m.conexion_id || "") ? `<a data-conexion="${m.conexion_id}" href="conectado.html?id=${m.conexion_id}&amp;volver=${encodeURIComponent(location.search)}" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M7 7l10 5M7 17l10-5M7 7v10"/><circle cx="5" cy="6" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="12" r="3"/></svg>Explorar conexiones</a>` : ""}
     </div>
     <div class="panel panel-cita" hidden></div>
     <div class="panel panel-resumen" hidden>
