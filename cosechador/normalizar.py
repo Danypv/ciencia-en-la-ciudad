@@ -151,7 +151,7 @@ def enlace_contexto_ojs(url: str, revista_ruta: str) -> str:
     u = urlsplit(url)
     if u.scheme not in ("http", "https") or not u.hostname:
         return url
-    ruta = re.sub(r"(/index\\.php/)index(/(?:[A-Za-z]{2,3}(?:[_-][A-Za-z]{2,4})?/)?article/view/[^/]+)", lambda m: m[1]+revista_ruta+m[2], u.path, count=1)
+    ruta = re.sub(r"(/index\.php/)index(/(?:[A-Za-z]{2,3}(?:[_-][A-Za-z]{2,4})?/)?article/view/[^/]+)", lambda m: m[1]+revista_ruta+m[2], u.path, count=1)
     return urlunsplit((u.scheme,u.netloc,ruta,u.query,u.fragment))
 
 
