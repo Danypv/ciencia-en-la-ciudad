@@ -1,5 +1,7 @@
 """Piloto de solo lectura: máximo diez artículos sin DOI por portal accesible."""
 import json
+import argparse
+from observatorio.cache_afiliaciones import CacheAfiliaciones
 from datetime import datetime, timezone
 import random
 import time
@@ -18,13 +20,17 @@ class SinRedireccion(urllib.request.HTTPRedirectHandler):
         return None
 
 def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--cache',default='cache-editorial/afiliaciones.json')
+    args=parser.parse_args()
+    cache=CacheAfiliaciones(args.cache)
     proyecto, portales=leer()
     revisar_identificacion(proyecto)
     ua,nombre=agente(proyecto)
     opener=urllib.request.build_opener(SinRedireccion())
     grupos=defaultdict(list)
     for f in Almacen(Path("datos")).todos():
-        if not f.get("borrado") and not f.get("doi") and f.get("url"):
+        if not f.get("borrado") and not f.get("doi") and f.get("url") and cache.pendiente(f):
             grupos[f["portal"]].append(f)
     rng=random.Random(2026)
     informe=[]
@@ -64,6 +70,7 @@ def main():
                     fila["estado"]="robots";continue
                 d=extraer(pedir(f["url"],2097152))
                 evidencia.append({"portal":f["portal"],"id":f["id"],"url":f["url"],"consultado":datetime.now(timezone.utc).isoformat(),"metadatos":d,"verificado":False})
+                cache.guardar(f,evidencia[-1])
                 fila.update(estado="leido",con_afiliacion=bool(d["afiliaciones_sin_autor"] or any(a["afiliaciones_declaradas"] for a in d["autores"])))
             except Exception as e:
                 fila["estado"]=f"error_{getattr(e,'code',type(e).__name__)}"
