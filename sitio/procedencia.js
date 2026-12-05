@@ -17,6 +17,18 @@ function pintar(d){
  $("faltantes").textContent=fmt.format(p.sin_afiliacion_identificada);
  $("nota").textContent=fmt.format(p.con_pais_identificado)+" publicaciones con país identificado; "+fmt.format(p.colaboracion_internacional_observada)+" con afiliaciones en más de un país. Recuentos no excluyentes.";
  tabla("paises",Object.entries(p.paises).map(([c,n])=>[pais(c),n]));
+ const lista=$("grafico-paises");lista.replaceChildren();
+ const filas=Object.entries(p.paises).sort((a,b)=>b[1]-a[1]).slice(0,12);
+ const max=Math.max(1,...filas.map(x=>x[1]));
+ for(const [c,n] of filas){
+  const fila=document.createElement("div");fila.className="obs-fila";
+  const nombre=document.createElement("span");nombre.textContent=pais(c);
+  const pista=document.createElement("span");pista.className="obs-pista";
+  const barra=document.createElement("span");barra.className="obs-barra";barra.style.width=(100*n/max)+"%";pista.append(barra);
+  const cifra=document.createElement("span");cifra.textContent=fmt.format(n);
+  fila.append(nombre,pista,cifra);lista.append(fila);
+ }
+ if(!filas.length)lista.textContent="No hay países identificados.";
  tabla("instituciones",p.instituciones.map(i=>[i.nombre||i.id,i.publicaciones]));
  const nombres=new Map(p.instituciones.map(i=>[i.id,i.nombre||i.id]));
  tabla("pares",p.coapariciones.map(i=>[(nombres.get(i.a)||i.a)+" · "+(nombres.get(i.b)||i.b),i.publicaciones]));
