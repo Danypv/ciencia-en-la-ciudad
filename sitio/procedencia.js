@@ -16,6 +16,15 @@ function pintar(d){
  $("cobertura").textContent=fmt.format(p.con_afiliacion_identificada)+" ("+(p.cobertura_porcentaje??0)+" %)";
  $("faltantes").textContent=fmt.format(p.sin_afiliacion_identificada);
  $("nota").textContent=fmt.format(p.con_pais_identificado)+" publicaciones con país identificado; "+fmt.format(p.colaboracion_internacional_observada)+" con afiliaciones en más de un país; "+fmt.format(p.coautoria_internacional_identificada)+" con coautoría internacional identificada. Estos recuentos no excluyentes no representan colaboraciones con la institución editora.";
+ const a=p.autoria;
+ $("una-firma").textContent=fmt.format(a.una_firma);
+ $("varias-firmas").textContent=fmt.format(a.varias_firmas);
+ $("sin-firma").textContent=fmt.format(a.sin_dato);
+ const t=document.createElement("table");
+ for(const fila of [["Año","Una firma","Varias firmas","Sin dato"],...Object.entries(a.por_anio).map(([y,v])=>[y,fmt.format(v.una_firma),fmt.format(v.varias_firmas),fmt.format(v.sin_dato)])]){
+ const tr=document.createElement("tr");for(const v of fila){const td=document.createElement(t.rows.length?"td":"th");td.textContent=v;tr.append(td)}t.append(tr);
+ }
+ $("autoria-anual").replaceChildren(t);
  tabla("paises",Object.entries(p.paises).map(([c,n])=>[pais(c),n]));
  const lista=$("grafico-paises");lista.replaceChildren();
  const filas=Object.entries(p.paises).sort((a,b)=>b[1]-a[1]).slice(0,12);
