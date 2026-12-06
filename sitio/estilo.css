@@ -95,7 +95,7 @@ h1 span { color: var(--amarillo); }
 /* ---------- Búsqueda y filtros ---------- */
 main.contenedor { position: relative; padding: 0 0 64px; }
 .busqueda {
-  margin: -40px 0 32px; padding: 30px 32px; border: 1px solid var(--linea); border-radius: 18px;
+  margin: 16px 0 32px; padding: 30px 32px; border: 1px solid var(--linea); border-radius: 18px;
   background: var(--blanco); box-shadow: 0 8px 32px #00000008;
 }
 .busqueda-cabecera { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 24px; }
