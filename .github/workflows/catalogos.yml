@@ -1,0 +1,31 @@
+name: Auditoría por ISSN
+on:
+  push:
+    branches: [investigacion/doi-ikala-v2]
+    paths: ['herramientas/ampliar.py', '.github/workflows/catalogos.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: c85fff4d17e15a9a59419697131b1208494f675c
+          path: datos
+          persist-credentials: false
+      - run: python herramientas/restaurar_cosecha.py datos
+      - run: python -m herramientas.ampliar datos ensayo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lote-issn
+          path: |
+            inventario.csv
+            estado.csv
+            propuestas.csv
+          retention-days: 7
