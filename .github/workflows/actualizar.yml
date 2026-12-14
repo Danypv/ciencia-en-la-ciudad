@@ -19,10 +19,13 @@
 name: Actualización semanal
 
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/actualizar.yml']
   schedule:
-    # Lunes 04:17 UTC = domingo 11:17 p. m. en Colombia (UTC−5 todo el año).
+    # Lunes 04:15 UTC = domingo 11:15 p. m. en Colombia (UTC−5 todo el año).
     # GitHub puede retrasar unos minutos las ejecuciones programadas.
-    - cron: "17 4 * * 1"
+    - cron: "15 4 * * 1"
   workflow_dispatch: {} # botón «Run workflow», para correrla a mano
 
 permissions:
@@ -38,12 +41,11 @@ concurrency:
 jobs:
   actualizar:
     # La rama experimental nunca escribe en datos ni despliega Pages.
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'push' || github.event.head_commit.message == 'Recuperar cosecha semanal del 13 de diciembre de 2026')
     runs-on: ubuntu-latest
     timeout-minutes: 350
-    environment:
-      name: github-pages
-      url: ${{ steps.publicar.outputs.page_url }}
+    outputs:
+      alerta: ${{ steps.actualizar.outputs.alerta }}
     steps:
       - name: Traer el código
         uses: actions/checkout@v6
@@ -94,10 +96,6 @@ jobs:
           path: sitio
           retention-days: 1
 
-      - name: Publicar la página
-        id: publicar
-        uses: actions/deploy-pages@v5
-
       # GitHub apaga las tareas programadas de un repositorio público tras 60 días sin actividad en
       # la rama principal. Volver a activarla en cada ejecución reinicia esa cuenta.
       - name: Mantener activa la programación
@@ -107,12 +105,29 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method PUT "repos/${{ github.repository }}/actions/workflows/actualizar.yml/enable"
 
+  publicar:
+    needs: actualizar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.desplegar.outputs.page_url }}
+    steps:
+      - name: Comprobar la configuración de Pages
+        uses: actions/configure-pages@v5
+      - name: Publicar el buscador
+        id: desplegar
+        uses: actions/deploy-pages@v5
+
       # Si más de la mitad de los portales no respondió, la ejecución termina en rojo (después de
       # publicar lo que sí se pudo) y GitHub avisa por correo al dueño del repositorio.
       - name: Avisar si muchos portales no respondieron
-        if: steps.actualizar.outputs.alerta != ''
+        if: needs.actualizar.outputs.alerta != ''
         env:
-          ALERTA: ${{ steps.actualizar.outputs.alerta }}
+          ALERTA: ${{ needs.actualizar.outputs.alerta }}
         run: |
           echo "::error::$ALERTA"
           exit 1
