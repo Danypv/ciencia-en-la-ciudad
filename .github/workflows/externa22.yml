@@ -1,0 +1,32 @@
+name: Evaluar DOI 2.2 en tres revistas
+on:
+  push:
+    branches: [investigacion/doi-ikala-v2]
+    paths: ['.github/workflows/externa22.yml']
+permissions:
+  contents: read
+jobs:
+  ensayo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          python - <<'PY'
+          from herramientas.ikala_v21 import catalogo
+          import json
+          for revista,i in [('ces','2011-3080'),('itm','2145-7778'),('udea','2462-8433')]:
+              obras={o['DOI']:o for o in catalogo(i)}
+              print(revista,len(obras))
+              json.dump(obras,open(revista+'.json','w'))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalogos22
+          path: |
+            ces.json
+            itm.json
+            udea.json
+          retention-days: 7
