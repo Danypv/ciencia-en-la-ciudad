@@ -19,9 +19,6 @@
 name: Actualización semanal
 
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/actualizar.yml']
   schedule:
     # Lunes 04:15 UTC = domingo 11:15 p. m. en Colombia (UTC−5 todo el año).
     # GitHub puede retrasar unos minutos las ejecuciones programadas.
@@ -41,7 +38,7 @@ concurrency:
 jobs:
   actualizar:
     # La rama experimental nunca escribe en datos ni despliega Pages.
-    if: github.ref == 'refs/heads/main' && (github.event_name != 'push' || github.event.head_commit.message == 'Recuperar cosecha semanal del 13 de diciembre de 2026')
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 350
     outputs:
