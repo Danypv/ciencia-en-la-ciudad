@@ -23,6 +23,12 @@ on:
     # Lunes 04:15 UTC = domingo 11:15 p. m. en Colombia (UTC−5 todo el año).
     # GitHub puede retrasar unos minutos las ejecuciones programadas.
     - cron: "15 4 * * 1"
+    # Respaldos domingo 23:47 y lunes 06:35 en Colombia.
+    - cron: "47 4 * * 1"
+    - cron: "35 11 * * 1"
+  push:
+    branches: [main]
+    paths: ['.github/solicitud-cosecha.txt']
   workflow_dispatch: {} # botón «Run workflow», para correrla a mano
 
 permissions:
@@ -36,9 +42,50 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  actualizar:
-    # La rama experimental nunca escribe en datos ni despliega Pages.
+  comprobar:
     if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      run: ${{ steps.control.outputs.run }}
+    steps:
+      - name: Comprobar el corte semanal en la rama datos
+        id: control
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          REPORT=$(gh api "repos/$GITHUB_REPOSITORY/contents/informe.md?ref=datos" --jq '.content' | base64 -d)
+          export REPORT
+          python3 - <<'PY'
+          from datetime import datetime, timedelta
+          from zoneinfo import ZoneInfo
+          import os, re
+          now = datetime.now(ZoneInfo("America/Bogota"))
+          cut = (now - timedelta(days=(now.weekday()+1)%7)).replace(hour=23,minute=15,second=0,microsecond=0)
+          if now < cut:
+              cut -= timedelta(days=7)
+          match = re.match(r"# Actualización semanal — (\d{4}-\d\d-\d\d \d\d:\d\d)", os.environ["REPORT"])
+          if not match:
+              raise SystemExit("Informe de cosecha ausente o inválido")
+          last = datetime.strptime(match[1], "%Y-%m-%d %H:%M").replace(tzinfo=cut.tzinfo)
+          if last > now:
+              raise SystemExit("Fecha futura en el informe")
+          run = last < cut
+          print(f"Corte {cut}, último informe {last}, cosechar {run}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("run=" + str(run).lower(), file=out)
+          PY
+
+  actualizar:
+    needs: comprobar
+    # La rama experimental nunca escribe en datos ni despliega Pages.
+    if: github.ref == 'refs/heads/main' && needs.comprobar.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 350
     outputs:
