@@ -126,6 +126,16 @@ def main(argv: list[str] | None = None) -> int:
         almacen.guardar_informe(cosechar.informe_cosecha(resumenes, agente))
         return 1
 
+    from . import doi
+    try:
+        cliente = doi.Cliente(agente, proyecto["proyecto"]["contacto"],
+                              proyecto.get("cosecha", {}).get("pausa_segundos", 2))
+        informe_doi = doi.completar(almacen, portales, cliente,
+                                    proyecto.get("cosecha", {}).get("maximo_doi", 0))
+    except Exception as error:
+        informe_doi = f"Consulta interrumpida ({type(error).__name__})"
+    print(informe_doi, flush=True)
+
     # 2. OpenAlex
     print("Completando con OpenAlex…", flush=True)
     try:
@@ -156,6 +166,7 @@ def main(argv: list[str] | None = None) -> int:
         *([f"- **Alerta:** {aviso}"] if aviso else []),
         "",
         bajar(cosechar.informe_cosecha(resumenes, agente)),
+        "## DOI complementarios", "", informe_doi, "",
         "## OpenAlex",
         "",
         f"- {texto_openalex}",

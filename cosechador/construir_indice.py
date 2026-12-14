@@ -256,6 +256,8 @@ async def escribir_indice(fichas: list[dict], salida: Path, openalex: dict[str, 
                     "paginas": f.get("paginas", ""),
                     "issn": "; ".join(f.get("issn", [])),
                     "doi": f.get("doi", ""),
+                    "doi_fuente": f.get("doi_fuente", "OAI" if f.get("doi") else ""),
+                    "doi_consulta": f.get("doi_consulta", ""),
                     "fuente": f.get("fuente", ""),
                     "idioma": f.get("idioma", ""),
                     "licencia": f.get("licencia", ""),
@@ -506,6 +508,8 @@ def construir(carpeta_datos: Path, carpeta_sitio: Path, proyecto: dict | None = 
         "instituciones": len({f.get("institucion") for f in fichas}),
         "actualizado": configuracion.ahora().strftime("%Y-%m-%d"),
         "con_doi": sum(bool(f.get("doi")) for f in fichas),
+        "doi_editorial": sum(f.get("doi_fuente") == "editorial" for f in fichas),
+        "doi_crossref": sum(f.get("doi_fuente") == "crossref" for f in fichas),
         "en_openalex": len(openalex),
         # Áreas y subáreas (config/subareas.toml): cuántos artículos la toman de su revista por no
         # tener datos de OpenAlex, y el orden en que la página ofrece las subáreas de cada área.

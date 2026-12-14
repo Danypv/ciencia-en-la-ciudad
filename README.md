@@ -531,3 +531,30 @@ norma exigida, y hay detalles que conviene conocer:
 La edición de los textos completos de Ciencia en la ciudad se realiza en el Pages CMS de `Danypv/somosdemas-borradores`, entrada **Ciencia en la ciudad · Sobre el buscador** (`buscador_sobre`). Incluye los 16 apartados y sus editores visuales, además de las opciones de presentación de la tabla de revistas. El archivo editorial es `content/settings/buscador-sobre.json`.
 
 El publicador copia esa fuente completa al repositorio principal `de-mas-aprender-con-proposito`. La construcción integrada la aplica antes de generar la página de método y el buscador global. Los vaciados y eliminaciones se publican sin recuperar textos del repositorio del colector. Las cifras y las filas de revistas siguen siendo automáticas; la recolección del domingo a las 23:17 de Colombia conserva su configuración. El archivo de textos del repositorio del colector solo es una base técnica para su construcción independiente, cuya dirección pública remite a DE+.
+
+## Recuperación complementaria de DOI
+
+Antes de consultar OpenAlex, la actualización semanal revisa hasta 250 fichas
+sin DOI. Deja de iniciar fichas a los diez minutos. El límite se ajusta con
+`cosecha.maximo_doi` en proyecto.toml. Cero pausa la búsqueda y conserva los resultados.
+La cola ordena por fecha de consulta y reparte los empates por una huella del identificador.
+Los resultados negativos se revisan tras 90 días y los errores tras dos, según disponibilidad.
+
+El proceso consulta metadatos de la cabecera HTML del portal configurado, respetando
+robots.txt. Evita extraer identificadores del cuerpo o la bibliografía. Si no obtiene
+un candidato, busca el título en Crossref y examina hasta cinco respuestas. Exige
+coincidencia de título normalizado y año, además del apellido inicial y el ISSN
+(o nombre de revista cuando falta el ISSN). Los títulos muy cortos se omiten.
+Una discrepancia en la cabecera queda para revisión. Las coincidencias son automáticas.
+Un resultado vacío no prueba que la publicación carezca de DOI.
+
+El archivo doi_aux.json de la carpeta de datos conserva por portal e ID OAI el resultado,
+la fecha de consulta y una huella de la ficha. La fecha no indica cuándo se asignó el DOI.
+Al leer, se descartan las coincidencias cuya huella cambió o cuyo DOI se repite.
+Los DOI de OAI tienen prioridad. El índice informa cuántos DOI se aplicaron por fuente.
+Para comparar con los registros originales use `Almacen(ruta).todos(crudos=True)`.
+Conserve por separado el archivo auxiliar de cada corte de investigación.
+
+Para avanzar en el histórico sin desplegar el buscador, ejecute en una copia de los datos
+`python -m cosechador.doi RUTA_DE_LA_COPIA --limite 250 --segundos 600`.
+Cada ejecución continúa la cola. El comando solo escribe el archivo auxiliar.

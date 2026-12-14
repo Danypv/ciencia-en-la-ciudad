@@ -50,12 +50,15 @@ class Almacen:
                 f.write(json.dumps(registros[clave], ensure_ascii=False) + "\n")
         os.replace(temporal, ruta)
 
-    def todos(self) -> list[dict]:
+    def todos(self, *, crudos=False) -> list[dict]:
         """Todas las fichas de todos los portales."""
         salida = []
         for ruta in sorted((self.carpeta / "registros").glob("*.jsonl.gz")):
             salida.extend(self.cargar(ruta.name.removesuffix(".jsonl.gz")).values())
-        return salida
+        if crudos or not (self.carpeta / "doi_aux.json").exists():
+            return salida
+        from .doi import aplicar, leer
+        return aplicar(salida, leer(self.carpeta))
 
     # -------------------------------------------------------------- estado
 
