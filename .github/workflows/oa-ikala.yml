@@ -1,0 +1,25 @@
+name: Inventario OpenAlex Ikala
+on:
+  push:
+    branches: [investigacion/doi-ikala-v2]
+    paths: ['herramientas/oa_ikala.py', '.github/workflows/oa-ikala.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python -m herramientas.oa_ikala
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oa-ikala
+          path: |
+            oa.json
+          retention-days: 7
