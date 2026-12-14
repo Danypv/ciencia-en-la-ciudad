@@ -1,0 +1,825 @@
+{
+  "udea": {
+    "ultimo_resultado": "ok",
+    "registros": 33321,
+    "revistas": {
+      "fases": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "aracne": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "rua": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "rgf": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "rdet": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "debates": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "kogoro": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "cp": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "informetal": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "tempus": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "recp": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "experimenta": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "revistakaliban": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "estudios_de_filosofia": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "artesudea": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "educacionfisicaydeporte": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "CAA": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "trashumante": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "pensarh": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "viref": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "ingenieria": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "rccp": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "RIB": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "versiones": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "psicologia": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "elc": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "nutricion": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "materiales": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "Psyconex": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "boletin": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "revistaeyp": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "folios": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "revistraso": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "iatreia": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "iee": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "ingeso": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "hm": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "ikala": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "coyuntura": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "cont": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "odont": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "adversia": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "derypol": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "vitae": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "actbio": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "revistaudea": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "ceo": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "fnsp": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "estudiospoliticos": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "mutatismutandis": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "red": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "lyl": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "unip": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "lecturasdeeconomia": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "somospalabra": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "oikos": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "affectiosocietatis": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      }
+    },
+    "ultima_cosecha": "2026-11-30"
+  },
+  "unal": {
+    "ultima_cosecha": "2026-12-14",
+    "ultimo_resultado": "ok",
+    "registros": 8254,
+    "revistas": {
+      "dyna": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "DYNA"
+      },
+      "refame": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Revista Facultad Nacional de Agronomía Medellín"
+      },
+      "hisysoc": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Historia y sociedad"
+      },
+      "rbct": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Boletín de Ciencias de la Tierra"
+      },
+      "rfc": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Revista de la Facultad de Ciencias"
+      },
+      "ede": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Ensayos de Economía"
+      },
+      "historelo": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "HiSTOReLo. Revista de Historia Regional y Local"
+      },
+      "forum": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Forum. Revista Departamento de Ciencia Política"
+      },
+      "estetica": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Revista Colombiana de Pensamiento Estético e Historia del Arte"
+      }
+    }
+  },
+  "upb": {
+    "ultimo_resultado": "ok",
+    "registros": 7626,
+    "revistas": {
+      "analecta": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Analecta Política"
+      },
+      "comunicacion": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Comunicación"
+      },
+      "cuestiones": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Cuestiones Teológicas"
+      },
+      "escritos": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Escritos"
+      },
+      "informespsicologicos": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Informes Psicológicos"
+      },
+      "medicina": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Medicina UPB"
+      },
+      "derecho": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Revista de la Facultad de Derecho y Ciencias Políticas"
+      },
+      "ingenio": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Ingenio"
+      },
+      "revista-institucional": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Revista institucional | UPB"
+      },
+      "universitas": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Universitas Científica"
+      },
+      "trabajosocial": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Revista de la Facultad de Trabajo Social"
+      },
+      "textos": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Revista Textos"
+      },
+      "pensamiento-humanista": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Revista Pensamiento Humanista"
+      }
+    },
+    "ultima_cosecha": "2026-12-14"
+  },
+  "eafit": {
+    "ultima_cosecha": "2026-11-30",
+    "ultimo_resultado": "ok",
+    "registros": 4412,
+    "revistas": {
+      "administer": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "co-herencia": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "map": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "nuevo-foro-penal": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "gobernar": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "ricercare": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "revista-universidad-eafit": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "revista-catalejo": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "ingciencia": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "ecos-economia": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "ejil": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "rni": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      },
+      "forum-doctoral": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-11-30"
+      }
+    }
+  },
+  "udem": {
+    "ultimo_resultado": "ok",
+    "registros": 2857,
+    "revistas": {
+      "anagramas": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Anagramas Rumbos y Sentidos de la Comunicación"
+      },
+      "Ciencias_Sociales": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Ciencias Sociales y Educación"
+      },
+      "opinion": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Opinión Jurídica"
+      },
+      "ingenierias": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Revista Ingenierías Universidad de Medellín"
+      },
+      "economico": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Semestre Económico"
+      },
+      "ambiens": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "AMBIENS. Revista Iberoamericana Universitaria en Ambiente, Sociedad y Sustentabilidad. (Revista coeditada)"
+      },
+      "apropia": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Apropia"
+      },
+      "fragua": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Fragua"
+      }
+    },
+    "ultima_cosecha": "2026-12-14"
+  },
+  "itm": {
+    "ultima_cosecha": "2026-12-14",
+    "ultimo_resultado": "ok",
+    "registros": 1429,
+    "revistas": {
+      "revista-cea": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Revista CEA"
+      },
+      "trilogia": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Trilogía Ciencia Tecnología Sociedad"
+      },
+      "tecnologicas": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "TecnoLógicas"
+      }
+    }
+  },
+  "unilasallista": {
+    "ultima_cosecha": "2026-12-14",
+    "ultimo_resultado": "ok",
+    "registros": 1090,
+    "revistas": {
+      "rldi": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Revista Lasallista de Investigación"
+      },
+      "pl": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Producción + Limpia"
+      }
+    }
+  },
+  "unaula": {
+    "ultimo_resultado": "ok",
+    "registros": 1495,
+    "revistas": {
+      "circulodehumanidades": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-07",
+        "nombre": "Círculo de Humanidades"
+      },
+      "semilla": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-07",
+        "nombre": "Conocimiento Semilla"
+      },
+      "Pluriverso": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-07",
+        "nombre": "Pluriverso"
+      },
+      "indisciplinas": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-07",
+        "nombre": "Revista Indisciplinas"
+      },
+      "ratiojuris": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-07",
+        "nombre": "Ratio Juris (UNAULA)"
+      },
+      "VisionContable": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-07",
+        "nombre": "Revista Visión Contable"
+      },
+      "sociologiaUNAULA": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-07",
+        "nombre": "Sociología: Revista de la Facultad de Sociología de Unaula"
+      },
+      "revistaUNAULA": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-07",
+        "nombre": "UNAULA: Revista de la Universidad Autónoma Latinoamericana"
+      }
+    },
+    "ultima_cosecha": "2026-12-07"
+  },
+  "tdea": {
+    "ultima_cosecha": "2026-12-14",
+    "ultimo_resultado": "ok",
+    "registros": 1055,
+    "revistas": {
+      "encontexto": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Revista En-contexto"
+      },
+      "cuadernoactiva": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Cuaderno activa"
+      },
+      "senderos": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Revista Senderos Pedagógicos"
+      },
+      "mforenses": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Memorias Forenses"
+      },
+      "forenses": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Ciencias Forenses y de la Salud"
+      },
+      "agora": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Ágora Revista Virtual de Estudiantes"
+      },
+      "utopia": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Utopía"
+      }
+    }
+  },
+  "usb": {
+    "ultima_cosecha": "2026-12-14",
+    "ultimo_resultado": "ok",
+    "registros": 1257,
+    "revistas": {
+      "IngUSBmed": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Ingenierías USBMed"
+      },
+      "Agora": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "El Ágora USB"
+      },
+      "IJPR": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "International Journal of Psychological Research"
+      }
+    }
+  },
+  "iue": {
+    "ultimo_resultado": "ok",
+    "registros": 1031,
+    "revistas": {
+      "Psicoespacios": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Psicoespacios"
+      },
+      "nuevoderecho": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Nuevo Derecho"
+      },
+      "jeste": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "JESTE: Journal of Emerging and Sustainability Technologies for Engineering"
+      },
+      "katharsis": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Katharsis (Archivo histórico)"
+      }
+    },
+    "ultima_cosecha": "2026-12-14"
+  },
+  "uco": {
+    "ultima_cosecha": "2026-12-14",
+    "ultimo_resultado": "ok",
+    "registros": 421,
+    "revistas": {
+      "uco": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Revista Universidad Católica de Oriente"
+      },
+      "kenosis": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Kénosis"
+      }
+    }
+  },
+  "ces": {
+    "revistas": {
+      "psicologia": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-07",
+        "nombre": "Revista CES Psicología"
+      },
+      "derecho": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-07",
+        "nombre": "Revista CES Derecho"
+      },
+      "enfermeria": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-07",
+        "nombre": "CES Enfermería"
+      },
+      "medicina": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-07",
+        "nombre": "CES Medicina"
+      },
+      "mvz": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-07",
+        "nombre": "CES Medicina Veterinaria y Zootecnia"
+      },
+      "odontologia": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-07",
+        "nombre": "CES Odontología"
+      },
+      "spe": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-07",
+        "nombre": "Revista CES Salud Pública y Epidemiología"
+      },
+      "ces_salud_publica": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-07",
+        "nombre": "CES Salud Pública"
+      },
+      "movimientoysalud": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-07",
+        "nombre": "CES Movimiento y Salud"
+      }
+    },
+    "ultima_cosecha": "2026-12-07",
+    "ultimo_resultado": "ok",
+    "registros": 3188
+  },
+  "ucn": {
+    "revistas": {
+      "RevistaUCN": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Revista Virtual Universidad Católica del Norte"
+      },
+      "RevistaRyS": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Revista Reflexiones y Saberes"
+      },
+      "Renovacion": {
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14",
+        "nombre": "Revista Renovación"
+      }
+    },
+    "ultima_cosecha": "2026-12-14",
+    "ultimo_resultado": "ok",
+    "registros": 929
+  },
+  "unac": {
+    "revistas": {
+      "unaciencia": {
+        "nombre": "Unaciencia, Revista de Estudios e Investigaciones",
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14"
+      },
+      "teorel": {
+        "nombre": "TeoRel, Revista de Estudios Religiosos y Teológicos",
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14"
+      }
+    },
+    "ultima_cosecha": "2026-12-14",
+    "ultimo_resultado": "ok",
+    "registros": 359
+  },
+  "ucc": {
+    "revistas": {
+      "pe": {
+        "nombre": "Pensando Psicología",
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14"
+      }
+    },
+    "ultima_cosecha": "2026-12-14",
+    "ultimo_resultado": "ok",
+    "registros": 233
+  },
+  "iudigital": {
+    "revistas": {
+      "ids": {
+        "nombre": "Revista Innovación Digital y Desarrollo Sostenible (IDS)",
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14"
+      }
+    },
+    "ultima_cosecha": "2026-12-14",
+    "ultimo_resultado": "ok",
+    "registros": 141
+  },
+  "debora": {
+    "revistas": {
+      "revista": {
+        "nombre": "Revista Académica Estesis",
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-05"
+      }
+    },
+    "ultima_cosecha": "2026-12-05",
+    "ultimo_resultado": "ok",
+    "registros": 126
+  },
+  "elpoli": {
+    "revistas": {
+      "pol": {
+        "nombre": "Revista Politécnica",
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14"
+      },
+      "teu": {
+        "nombre": "Teuken Bidikay - Revista Latinoamericana de Investigación en Organizaciones, Ambiente y Sociedad",
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14"
+      },
+      "luc": {
+        "nombre": "Luciérnaga Comunicación",
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14"
+      },
+      "int": {
+        "nombre": "Revista Intersección.",
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14"
+      },
+      "kyn": {
+        "nombre": "Kynosarges",
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14"
+      },
+      "inv": {
+        "nombre": "ANUARIO DE INVESTIGACIÓN",
+        "resultado": "ok",
+        "ultima_cosecha": "2026-12-14"
+      }
+    },
+    "ultima_cosecha": "2026-12-14",
+    "ultimo_resultado": "ok",
+    "registros": 1335
+  }
+}
