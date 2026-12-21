@@ -283,7 +283,11 @@ class ClienteOAI:
                 self._ultima_peticion = time.monotonic()
                 if len(datos) > TAMANO_MAXIMO:
                     raise ErrorCosecha("La respuesta es demasiado grande para ser una página OAI.")
-                if codificacion == "gzip" or datos.startswith(b"\x1f\x8b"):
+                # Algunos intermediarios comprimen dos veces una respuesta OAI.
+                # Cada capa tiene el mismo límite de tamaño y como máximo se abren dos.
+                for capa in range(2):
+                    if not ((capa == 0 and codificacion == "gzip") or datos.startswith(b"\x1f\x8b")):
+                        break
                     try:
                         with gzip.GzipFile(fileobj=io.BytesIO(datos)) as flujo:
                             datos = flujo.read(TAMANO_MAXIMO + 1)
@@ -291,6 +295,8 @@ class ClienteOAI:
                         raise ErrorCosecha("Respuesta gzip inválida o incompleta.") from e
                     if len(datos) > TAMANO_MAXIMO:
                         raise ErrorCosecha("Respuesta OAI descomprimida demasiado grande.")
+                if datos.startswith(b"\x1f\x8b"):
+                    raise ErrorCosecha("Respuesta con más de dos capas gzip; se detiene.")
                 return datos
             except urllib.error.HTTPError as e:
                 self._ultima_peticion = time.monotonic()

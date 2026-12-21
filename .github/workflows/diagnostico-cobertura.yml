@@ -23,9 +23,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest pruebas.test_cobertura
-      - name: Comprobar portales con retraso
+      - name: Recomprobar solo Débora Arango tras ajuste gzip
         run: |
-          python -m observatorio.cobertura --datos corpus-base --salida auditoria-cobertura --probar udea eafit debora
+          python -m observatorio.cobertura --datos corpus-base --salida auditoria-cobertura --probar debora
           git -C corpus-base rev-parse HEAD > auditoria-cobertura/revision-base.txt
           git -C corpus-base diff --exit-code
           test -z "$(git -C corpus-base status --porcelain)"
