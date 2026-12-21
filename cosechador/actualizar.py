@@ -29,6 +29,7 @@ from . import editorial
 from . import configuracion, cosechar, openalex
 from .almacen import Almacen
 from .construir_indice import construir
+from observatorio import cobertura
 
 
 def carpetas(proyecto: dict) -> tuple[Path, Path]:
@@ -115,6 +116,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  → {r['estado']}: {r['nuevos']} nuevos, {r['actualizados']} actualizados, "
               f"{r['borrados']} borrados, {r['total']} guardados", flush=True)
         resumenes.append(r)
+        cobertura.registrar_intento(estado, r)
         almacen.guardar_estado(estado)
 
     # Salvaguarda: la cosecha solo añade o actualiza; si de pronto hay muchos menos registros que antes,
@@ -167,6 +169,9 @@ def main(argv: list[str] | None = None) -> int:
         *([f"- **Alerta:** {aviso}"] if aviso else []),
         "",
         bajar(cosechar.informe_cosecha(resumenes, agente)),
+        cobertura.markdown(cobertura.filas(portales, estado, {
+            r["id"]: r["total"] for r in resumenes
+        })),
         "## DOI complementarios", "", informe_doi, "",
         "## OpenAlex",
         "",

@@ -1,0 +1,37 @@
+name: Diagnóstico de cobertura (solo lectura)
+on:
+  push:
+    branches: [fase-3-cobertura]
+    paths: ['.github/workflows/diagnostico-cobertura.yml', 'observatorio/cobertura.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: datos
+          path: corpus-base
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m unittest pruebas.test_cobertura
+      - name: Comprobar portales con retraso
+        run: |
+          python -m observatorio.cobertura --datos corpus-base --salida auditoria-cobertura --probar udea eafit debora
+          git -C corpus-base rev-parse HEAD > auditoria-cobertura/revision-base.txt
+          git -C corpus-base diff --exit-code
+          test -z "$(git -C corpus-base status --porcelain)"
+          cat auditoria-cobertura/cobertura.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: auditoria-cobertura
+          path: auditoria-cobertura/
+          retention-days: 14
