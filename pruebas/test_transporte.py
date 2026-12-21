@@ -19,20 +19,24 @@ class Transporte(unittest.TestCase):
         with patch("urllib.request.urlopen", return_value=Respuesta(gzip.compress(b"<xml/>"))):
             self.assertEqual(cliente._descargar(cliente.endpoint), b"<xml/>")
 
-    def test_gzip_doble(self):
+    def test_gzip_con_crlf_sin_cabecera(self):
         cliente = ClienteOAI("https://example.org/oai", "bot", "bot", pausa=0)
-        with patch("urllib.request.urlopen", return_value=Respuesta(gzip.compress(gzip.compress(b"<xml/>")))):
+        respuesta = Respuesta(b"\r\n" + gzip.compress(b"<xml/>"))
+        respuesta.headers = {}
+        with patch("urllib.request.urlopen", return_value=respuesta):
             self.assertEqual(cliente._descargar(cliente.endpoint), b"<xml/>")
 
-    def test_gzip_tres_capas_se_rechaza(self):
+    def test_no_elimina_prefijo_arbitrario(self):
         cliente = ClienteOAI("https://example.org/oai", "bot", "bot", pausa=0)
-        with patch("urllib.request.urlopen", return_value=Respuesta(gzip.compress(gzip.compress(gzip.compress(b"<xml/>"))))):
-            with self.assertRaisesRegex(ErrorCosecha, "más de dos capas"):
-                cliente._descargar(cliente.endpoint)
+        datos = b"error" + gzip.compress(b"<xml/>")
+        respuesta = Respuesta(datos)
+        respuesta.headers = {}
+        with patch("urllib.request.urlopen", return_value=respuesta):
+            self.assertEqual(cliente._descargar(cliente.endpoint), datos)
 
-    def test_gzip_doble_limite_descomprimido(self):
+    def test_gzip_crlf_limite_descomprimido(self):
         cliente = ClienteOAI("https://example.org/oai", "bot", "bot", pausa=0)
-        contenido = gzip.compress(gzip.compress(b"x" * 5000))
+        contenido = b"\r\n" + gzip.compress(b"x" * 5000)
         with patch("urllib.request.urlopen", return_value=Respuesta(contenido)), patch("cosechador.oai.TAMANO_MAXIMO", 200):
             with self.assertRaisesRegex(ErrorCosecha, "descomprimida demasiado grande"):
                 cliente._descargar(cliente.endpoint)

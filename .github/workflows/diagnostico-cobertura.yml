@@ -2,7 +2,7 @@ name: Diagnóstico de cobertura (solo lectura)
 on:
   push:
     branches: [fase-3-cobertura]
-    paths: ['.github/workflows/diagnostico-cobertura.yml', 'observatorio/cobertura.py']
+    paths: ['.github/workflows/diagnostico-cobertura.yml', 'observatorio/cobertura.py', 'cosechador/oai.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest pruebas.test_cobertura
-      - name: Recomprobar solo Débora Arango tras ajuste gzip
+      - name: Recomprobar solo Débora Arango tras ajuste CRLF antes de gzip
         run: |
           python -m observatorio.cobertura --datos corpus-base --salida auditoria-cobertura --probar debora
           git -C corpus-base rev-parse HEAD > auditoria-cobertura/revision-base.txt
