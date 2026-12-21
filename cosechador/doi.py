@@ -169,6 +169,13 @@ class Cliente:
         return desde_crossref(f, datos["message"]["items"])
 
 
+def guardar_cache(carpeta, cache):
+    ruta = carpeta / "doi_aux.json"
+    temporal = ruta.with_suffix(".tmp")
+    temporal.write_text(json.dumps(cache, sort_keys=True, ensure_ascii=False, indent=1), encoding="utf8")
+    temporal.replace(ruta)
+
+
 def completar(almacen, portales, cliente, limite, segundos=600):
     if limite <= 0:
         return "Desactivado"
@@ -189,8 +196,13 @@ def completar(almacen, portales, cliente, limite, segundos=600):
         pendientes.append(((r or {}).get("fecha", ""), hashlib.sha256(clave(f).encode()).digest(), f))
     fin = time.monotonic() + segundos
     cuenta = Counter()
+    motivo = ""
     for _, _, f in sorted(pendientes, key=lambda t: t[:2])[:limite]:
         if time.monotonic() >= fin:
+            motivo = " Límite de tiempo alcanzado."
+            break
+        if isinstance(cliente, Cliente) and "api.crossref.org" in cliente.suspendidos:
+            motivo = " Crossref suspendido por respuesta del servidor; pendientes intactos."
             break
         try:
             doi, fuente = cliente.buscar(f, hosts[f["portal"]])
@@ -198,11 +210,10 @@ def completar(almacen, portales, cliente, limite, segundos=600):
             doi, fuente = "", "error"
         cuenta[fuente] += 1
         cache[clave(f)] = dict(doi=doi, fuente=fuente, fecha=hoy.isoformat(), firma=firma(f))
-    ruta = almacen.carpeta / "doi_aux.json"
-    temporal = ruta.with_suffix(".tmp")
-    temporal.write_text(json.dumps(cache, sort_keys=True, ensure_ascii=False, indent=1), encoding="utf8")
-    temporal.replace(ruta)
-    return f"Evaluadas {sum(cuenta.values())} de {len(pendientes)} pendientes. Resultados {dict(cuenta)}"
+        if sum(cuenta.values()) % 25 == 0:
+            guardar_cache(almacen.carpeta, cache)
+    guardar_cache(almacen.carpeta, cache)
+    return f"Evaluadas {sum(cuenta.values())} de {len(pendientes)} pendientes. Resultados {dict(cuenta)}{motivo}"
 
 
 def main():

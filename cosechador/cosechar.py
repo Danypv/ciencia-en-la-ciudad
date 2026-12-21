@@ -79,17 +79,19 @@ def conectar(portal: dict, proyecto: dict, **opciones) -> tuple[ClienteOAI, dict
         if servidor in sin_conexion:
             continue  # si el servidor no contestó, sus otras direcciones tampoco lo harán
         cliente = crear_cliente(endpoint, proyecto, **opciones)
-        if not cliente.robots_permite():
-            raise BloqueadoPorRobots(
-                f"El robots.txt de {servidor} no permite la ruta OAI a este cosechador. "
-                "Hay que pedir al portal que la habilite."
-            )
         try:
+            if not cliente.robots_permite():
+                raise BloqueadoPorRobots(
+                    f"El robots.txt de {servidor} no permite la ruta OAI a este cosechador. "
+                    "Hay que pedir al portal que la habilite."
+                )
             return cliente, cliente.identify()
+        except BloqueadoPorRobots:
+            raise
         except TiempoAgotado:
             raise
         except ErrorCosecha as e:
-            if isinstance(e, SinConexion):
+            if isinstance(e, SinConexion) or "robots.txt" in str(e) or any(f"HTTP {c}" in str(e) for c in (401, 403, 429, 503)):
                 sin_conexion.add(servidor)
             e.args = (f"{endpoint} → {e}",)
             errores.append(e)
@@ -199,17 +201,19 @@ def cosechar_portal(portal: dict, proyecto: dict, almacen: Almacen, estado: dict
                     completo: bool = False, limite: int | None = None) -> dict:
     resumen = {"id": portal["id"], "estado": "", "revistas": 0, "nuevos": 0, "actualizados": 0,
                "borrados": 0, "total": 0, "avisos": [], "errores": []}
+    registros = almacen.cargar(portal["id"])
+    resumen["total"] = sum(not r.get("borrado") for r in registros.values())
     try:
         cliente, _ = conectar(portal, proyecto)
         conjuntos = cliente.list_sets()
     except ErrorCosecha as e:
         resumen.update(estado=explicar(e), errores=[str(e)])
         _guardar_muestra(almacen, portal["id"], "", e, resumen)
+        estado.setdefault(portal["id"], {}).update(ultimo_resultado=resumen["estado"], registros=resumen["total"])
         return resumen
 
     rutas, resumen["avisos"] = revistas_del_portal(portal, conjuntos)
     resumen["revistas"] = len(rutas)
-    registros = almacen.cargar(portal["id"])
     formato = proyecto.get("cosecha", {}).get("formato", "oai_dc")
     estado_portal = estado.setdefault(portal["id"], {})
     por_revista = estado_portal.setdefault("revistas", {})

@@ -70,3 +70,16 @@ class PruebaDOI(unittest.TestCase):
             c.buscar.side_effect = TimeoutError
             self.assertIn("error", doi.completar(a, PORTALES, c, 1))
             self.assertFalse(a.todos()[0]["doi"])
+
+    def test_suspension_crossref_no_marca_pendientes(self):
+        with tempfile.TemporaryDirectory() as d:
+            a = Almacen(Path(d))
+            a.guardar("ces", {"1": F | {"id":"1"}, "2": F | {"id":"2"}})
+            c = doi.Cliente("bot", "test@example.org", 0)
+            def buscar(*args):
+                c.suspendidos.add("api.crossref.org")
+                raise OSError("HTTP 429")
+            c.buscar = Mock(side_effect=buscar)
+            self.assertIn("pendientes intactos", doi.completar(a, PORTALES, c, 10))
+            self.assertEqual(c.buscar.call_count, 1)
+            self.assertEqual(len(doi.leer(a.carpeta)), 1)

@@ -1,0 +1,47 @@
+name: Piloto de recuperación bibliográfica
+on:
+  push:
+    branches: [mejoras-cosecha-doi]
+    paths: ['.github/workflows/piloto-recuperacion.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: piloto-recuperacion-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  piloto:
+    if: github.ref == 'refs/heads/mejoras-cosecha-doi'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v6
+        with:
+          ref: datos
+          path: corpus-piloto
+          persist-credentials: false
+      - name: Restaurar y documentar versión de referencia
+        run: |
+          python herramientas/restaurar_cosecha.py corpus-piloto
+          mkdir -p informe-piloto
+          git -C corpus-piloto rev-parse HEAD > informe-piloto/base.txt
+      - name: Exploración de fuentes complementarias
+        run: |
+          python -m cosechador.recuperacion corpus-piloto informe-piloto/candidatos.json --portales udea unal-fche eafit eia amigo remington colmayor escolme debora --max-revistas 12
+      - name: Lote DOI en copia aislada
+        run: |
+          set -o pipefail
+          python -m cosechador.doi corpus-piloto --limite 1000 --segundos 2400 | tee informe-piloto/doi.txt
+          cp corpus-piloto/doi_aux.json informe-piloto/doi_aux.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: piloto-recuperacion
+          path: informe-piloto/
+          retention-days: 7
