@@ -19,6 +19,28 @@ class Transporte(unittest.TestCase):
         with patch("urllib.request.urlopen", return_value=Respuesta(gzip.compress(b"<xml/>"))):
             self.assertEqual(cliente._descargar(cliente.endpoint), b"<xml/>")
 
+    def test_gzip_con_crlf_sin_cabecera(self):
+        cliente = ClienteOAI("https://example.org/oai", "bot", "bot", pausa=0)
+        respuesta = Respuesta(b"\r\n" + gzip.compress(b"<xml/>"))
+        respuesta.headers = {}
+        with patch("urllib.request.urlopen", return_value=respuesta):
+            self.assertEqual(cliente._descargar(cliente.endpoint), b"<xml/>")
+
+    def test_no_elimina_prefijo_arbitrario(self):
+        cliente = ClienteOAI("https://example.org/oai", "bot", "bot", pausa=0)
+        datos = b"error" + gzip.compress(b"<xml/>")
+        respuesta = Respuesta(datos)
+        respuesta.headers = {}
+        with patch("urllib.request.urlopen", return_value=respuesta):
+            self.assertEqual(cliente._descargar(cliente.endpoint), datos)
+
+    def test_gzip_crlf_limite_descomprimido(self):
+        cliente = ClienteOAI("https://example.org/oai", "bot", "bot", pausa=0)
+        contenido = b"\r\n" + gzip.compress(b"x" * 5000)
+        with patch("urllib.request.urlopen", return_value=Respuesta(contenido)), patch("cosechador.oai.TAMANO_MAXIMO", 200):
+            with self.assertRaisesRegex(ErrorCosecha, "descomprimida demasiado grande"):
+                cliente._descargar(cliente.endpoint)
+
     def test_gzip_invalido(self):
         cliente = ClienteOAI("https://example.org/oai", "bot", "bot", pausa=0)
         with patch("urllib.request.urlopen", return_value=Respuesta(b"no gzip")):

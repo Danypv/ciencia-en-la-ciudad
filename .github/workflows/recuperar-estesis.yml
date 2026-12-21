@@ -1,0 +1,61 @@
+name: Recuperación experimental de Estesis
+on:
+  push:
+    branches: [fase-3-cobertura]
+    paths: ['.github/workflows/recuperar-estesis.yml']
+permissions:
+  contents: read
+jobs:
+  piloto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: datos
+          path: corpus-base
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Cosecha incremental sobre copia aislada
+        run: |
+          mkdir -p piloto-estesis/registros
+          cp corpus-base/registros/debora.jsonl.gz piloto-estesis/registros/
+          cp corpus-base/estado.json piloto-estesis/
+          git -C corpus-base rev-parse HEAD > piloto-estesis/base.txt
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          from cosechador import configuracion, cosechar
+          from cosechador.almacen import Almacen
+          proyecto, portales = configuracion.leer()
+          configuracion.revisar_identificacion(proyecto)
+          portal = next(p for p in portales if p["id"] == "debora")
+          a = Almacen(Path("piloto-estesis"))
+          antes = a.cargar("debora")
+          estado = a.estado()
+          r = cosechar.cosechar_portal(portal, proyecto, a, estado)
+          a.guardar_estado(estado)
+          despues = a.cargar("debora")
+          perdidos = sorted(k for k, ficha in antes.items() if not ficha.get("borrado")
+                            and (k not in despues or despues[k].get("borrado")))
+          informe = {"resultado": r, "antes": len(antes), "despues": len(despues),
+                     "perdidos": perdidos, "nuevos_ids": sorted(despues.keys()-antes.keys()),
+                     "ultima_cosecha_exitosa": estado.get("debora",{}).get("ultima_cosecha")}
+          Path("piloto-estesis/auditoria.json").write_text(json.dumps(informe,ensure_ascii=False,indent=2))
+          print(json.dumps(informe,ensure_ascii=False,indent=2))
+          if r["estado"] != "ok" or perdidos:
+              raise SystemExit("Cosecha pendiente de revisión; no se ha tocado la base original")
+          PY
+          git -C corpus-base diff --exit-code
+          test -z "$(git -C corpus-base status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: piloto-estesis
+          path: piloto-estesis/
+          retention-days: 14

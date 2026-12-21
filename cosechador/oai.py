@@ -283,6 +283,11 @@ class ClienteOAI:
                 self._ultima_peticion = time.monotonic()
                 if len(datos) > TAMANO_MAXIMO:
                     raise ErrorCosecha("La respuesta es demasiado grande para ser una página OAI.")
+                # Estesis incluye CRLF antes de la cabecera gzip. Solo se tolera
+                # un prefijo corto de espacio ASCII si le sigue la firma gzip.
+                sin_prefijo = datos.lstrip(b" \t\r\n")
+                if len(datos) - len(sin_prefijo) <= 16 and sin_prefijo.startswith(b"\x1f\x8b"):
+                    datos = sin_prefijo
                 if codificacion == "gzip" or datos.startswith(b"\x1f\x8b"):
                     try:
                         with gzip.GzipFile(fileobj=io.BytesIO(datos)) as flujo:
