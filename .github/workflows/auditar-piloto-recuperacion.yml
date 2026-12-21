@@ -1,0 +1,77 @@
+name: Auditoría del piloto bibliográfico
+on:
+  push:
+    branches: [mejoras-cosecha-doi]
+    paths: ['.github/workflows/auditar-piloto-recuperacion.yml']
+  workflow_dispatch:
+    inputs:
+      piloto:
+        description: ID de ejecución del piloto de recuperación
+        required: true
+        default: '50855902500'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: auditoria-piloto-recuperacion
+  cancel-in-progress: false
+jobs:
+  auditar:
+    if: github.ref == 'refs/heads/mejoras-cosecha-doi'
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    env:
+      PILOTO: ${{ inputs.piloto || '50855902500' }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Esperar el piloto y descargar su informe
+        id: piloto
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$PILOTO" =~ ^[0-9]+$ ]]
+          nombre=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PILOTO" --jq '.name')
+          [[ "$nombre" == "Piloto de recuperación bibliográfica" ]]
+          limite=$((SECONDS + 3600))
+          while :; do
+            estado=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PILOTO" --jq '[.status,.conclusion] | @tsv')
+            if [[ "$estado" == completed$'\t'* ]]; then
+              [[ "$estado" == completed$'\t'success ]]
+              break
+            fi
+            (( SECONDS < limite )) || exit 1
+            sleep 30
+          done
+          gh run download "$PILOTO" --repo "$GITHUB_REPOSITORY" --name piloto-recuperacion --dir resultado-piloto
+          sha=$(tr -d '[:space:]' < resultado-piloto/base.txt)
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ steps.piloto.outputs.sha }}
+          path: corpus-referencia
+          persist-credentials: false
+      - name: Restaurar corpus exacto y auditar sin escribir en datos
+        run: |
+          set -euo pipefail
+          python herramientas/restaurar_cosecha.py corpus-referencia
+          python -m cosechador.auditar_doi corpus-referencia resultado-piloto/doi_aux.json auditoria --por-fuente 30 | tee "$GITHUB_STEP_SUMMARY"
+      - name: Conservar informe de candidatos
+        if: always()
+        run: |
+          mkdir -p auditoria
+          if [ -f resultado-piloto/candidatos.json ]; then
+            cp resultado-piloto/candidatos.json auditoria/
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: auditoria-piloto-recuperacion
+          path: auditoria/
+          retention-days: 14

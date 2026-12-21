@@ -20,6 +20,8 @@ responsable = "Pérez Valencia, D."
 [cosecha]
 # DOI auxiliares por actualización. Cero detiene nuevas consultas.
 maximo_doi = 250
+# Presupuesto de tiempo del lote DOI (segundos); no aumentar la frecuencia de peticiones.
+segundos_doi = 600
 # Segundos de espera entre una petición y la siguiente al mismo portal.
 pausa_segundos = 2.0
 

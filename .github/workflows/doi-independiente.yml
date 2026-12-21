@@ -1,0 +1,51 @@
+name: Recuperación independiente de DOI
+on:
+  schedule:
+    # Miércoles 06:35 Colombia; la cosecha y publicación dominical se conservan.
+    - cron: '35 11 * * 3'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ciencia-en-la-ciudad-produccion
+  cancel-in-progress: false
+jobs:
+  recuperar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v6
+        with:
+          ref: datos
+          path: corpus
+      - name: Confirmar corpus restaurado y guardar referencia
+        run: |
+          test -d corpus/registros
+          test ! -f corpus/importacion.json
+          mkdir -p informe-doi
+          git -C corpus rev-parse HEAD > informe-doi/base.txt
+      - name: Recuperar y auditar DOI sin modificar registros originales
+        run: |
+          set -euo pipefail
+          python -m cosechador.doi_independiente corpus informe-doi/auditoria.json --limite 1000 --segundos 2400 | tee "$GITHUB_STEP_SUMMARY"
+      - name: Conservar únicamente caché DOI tras auditoría correcta
+        run: |
+          set -euo pipefail
+          if [ -z "$(git -C corpus status --porcelain)" ]; then exit 0; fi
+          [[ "$(git -C corpus status --porcelain)" == ' M doi_aux.json' || "$(git -C corpus status --porcelain)" == '?? doi_aux.json' ]]
+          git -C corpus add doi_aux.json
+          git -C corpus -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'Enriquecer DOI tras auditoría estructural'
+          git -C corpus push origin HEAD:refs/heads/datos
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: informe-doi-independiente
+          path: informe-doi/
+          retention-days: 30

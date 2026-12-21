@@ -21,6 +21,10 @@ Solo usa la biblioteca estándar de Python, para que sea fácil de revisar y de 
 from __future__ import annotations
 
 import html
+import gzip
+import io
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 import re
 import time
 import urllib.error
@@ -107,14 +111,17 @@ class ClienteOAI:
                                         tiempo_espera=min(self.tiempo_espera, 20.0))
         except TiempoAgotado:
             raise
-        except ErrorCosecha:
-            # Si el robots.txt no se puede leer, no hay una prohibición expresa.
-            # La petición OAI que sigue mostrará si el portal está accesible.
-            return True
+        except ErrorCosecha as e:
+            # Solo un 404 explícito permite continuar sin reglas. No asumir permiso
+            # ante fallos de red, restricciones o errores del servidor.
+            raise ErrorCosecha(f"No se pudieron comprobar las reglas robots.txt: {e}") from e
         if contenido is None:
             return True
         lector = urllib.robotparser.RobotFileParser()
-        lector.parse(contenido.decode("utf-8", errors="replace").splitlines())
+        texto = contenido.decode("utf-8", errors="replace")
+        if texto.lstrip().startswith("<"):
+            raise ErrorCosecha("robots.txt devolvió HTML/XML inesperado; no se cosecha.")
+        lector.parse(texto.splitlines())
         return lector.can_fetch(self.nombre_agente, self.endpoint + "?verb=Identify")
 
     # ------------------------------------------------------------------ verbos OAI
@@ -272,9 +279,18 @@ class ClienteOAI:
             try:
                 with urllib.request.urlopen(peticion, timeout=espera) as respuesta:
                     datos = respuesta.read(TAMANO_MAXIMO + 1)
+                    codificacion = respuesta.headers.get("Content-Encoding", "").lower().strip()
                 self._ultima_peticion = time.monotonic()
                 if len(datos) > TAMANO_MAXIMO:
                     raise ErrorCosecha("La respuesta es demasiado grande para ser una página OAI.")
+                if codificacion == "gzip" or datos.startswith(b"\x1f\x8b"):
+                    try:
+                        with gzip.GzipFile(fileobj=io.BytesIO(datos)) as flujo:
+                            datos = flujo.read(TAMANO_MAXIMO + 1)
+                    except (OSError, EOFError) as e:
+                        raise ErrorCosecha("Respuesta gzip inválida o incompleta.") from e
+                    if len(datos) > TAMANO_MAXIMO:
+                        raise ErrorCosecha("Respuesta OAI descomprimida demasiado grande.")
                 return datos
             except urllib.error.HTTPError as e:
                 self._ultima_peticion = time.monotonic()
@@ -284,7 +300,9 @@ class ClienteOAI:
                     # El servidor pide calma: se espera lo que diga Retry-After (con un tope).
                     pausa = _segundos(e.headers.get("Retry-After"), self.espera_reintento * intento)
                     ultimo_error = ErrorCosecha(f"HTTP {e.code}: el portal pidió esperar.")
-                    self._dormir(min(pausa, 300))
+                    if pausa > 300 or intento >= (intentos or self.intentos):
+                        raise ultimo_error
+                    self._dormir(pausa)
                     continue
                 if 500 <= e.code < 600:
                     ultimo_error = ErrorCosecha(f"HTTP {e.code}: error del servidor.")
@@ -298,8 +316,7 @@ class ClienteOAI:
                 if isinstance(razon, (TimeoutError,)) or "timed out" in str(razon):
                     razon = f"el servidor no respondió en {espera:.0f} s"
                 elif "CERTIFICATE_VERIFY_FAILED" in str(razon):
-                    razon = ("este computador no tiene instalados los certificados de seguridad (SSL). "
-                             "En Mac: abre Aplicaciones › Python 3.x › Install Certificates.command")
+                    razon = "falló la validación del certificado TLS; revisar cadena y vigencia sin desactivar la verificación"
                 ultimo_error = SinConexion(f"No se pudo conectar: {razon}")
                 if intento < (intentos or self.intentos):
                     self._dormir(self.espera_reintento * intento)
@@ -312,7 +329,13 @@ def _segundos(valor: str | None, por_defecto: float) -> float:
     try:
         return max(0.0, float(valor)) if valor is not None else por_defecto
     except ValueError:
-        return por_defecto
+        try:
+            fecha = parsedate_to_datetime(valor)
+            if fecha.tzinfo is None:
+                fecha = fecha.replace(tzinfo=timezone.utc)
+            return max(0.0, (fecha - datetime.now(timezone.utc)).total_seconds())
+        except (ValueError, TypeError, OverflowError):
+            return por_defecto
 
 
 # ---------------------------------------------------------------------- reparación de XML

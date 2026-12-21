@@ -131,7 +131,8 @@ def main(argv: list[str] | None = None) -> int:
         cliente = doi.Cliente(agente, proyecto["proyecto"]["contacto"],
                               proyecto.get("cosecha", {}).get("pausa_segundos", 2))
         informe_doi = doi.completar(almacen, portales, cliente,
-                                    proyecto.get("cosecha", {}).get("maximo_doi", 0))
+                                    proyecto.get("cosecha", {}).get("maximo_doi", 0),
+                                    segundos=proyecto.get("cosecha", {}).get("segundos_doi", 600))
     except Exception as error:
         informe_doi = f"Consulta interrumpida ({type(error).__name__})"
     print(informe_doi, flush=True)

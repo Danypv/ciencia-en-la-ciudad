@@ -250,9 +250,8 @@ class PruebaPortalMudo(unittest.TestCase):
         self.assertLess(time.monotonic() - inicio, 15)
         self.assertEqual(r["estado"], "error")
         self.assertIn("no respondió", r["detalle"])
-        # robots.txt (1 intento) + Identify (2 intentos en modo rápido); las alternativas del mismo
-        # servidor ya no se intentan.
-        self.assertEqual(len(pedidas), 3)
+        # Si robots.txt no responde no se presume permiso; tampoco se prueban alternativas del mismo servidor.
+        self.assertEqual(len(pedidas), 1)
         self.assertTrue(all("/otra/" not in u and "/mudo/index/oai" not in u for u in pedidas))
 
     def test_tiempo_maximo_por_portal(self):
@@ -271,7 +270,7 @@ class PruebaPortalMudo(unittest.TestCase):
         with mock.patch("urllib.request.urlopen", side_effect=falla):
             with self.assertRaises(ErrorCosecha) as ctx:
                 cliente.identify()
-        self.assertIn("Install Certificates", str(ctx.exception))
+        self.assertIn("certificado TLS", str(ctx.exception))
 
 
 class PruebaRobustez(unittest.TestCase):
